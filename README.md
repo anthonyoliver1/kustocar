@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon/icon.png" alt="Logo do KustoCar" width="128" height="128">
+  <img src="assets/icon/logo-rounded.svg" alt="Logo do KustoCar" width="128" height="128">
 </p>
 
 <h1 align="center">KustoCar</h1>
