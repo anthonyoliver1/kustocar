@@ -1,25 +1,68 @@
 {
   "expo": {
-    "name": "kustocar",
+    "name": "KustoCar",
     "slug": "kustocar",
-    "version": "1.0.0",
+    "scheme": "kustocar",
+    "version": "1.2.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "icon": "./assets/icon/icon.png",
+    "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anthonyoliveira.kustocar",
+      "icon": "./assets/icon/kustocar.icon",
+      "config": {
+        "usesNonExemptEncryption": false
+      }
     },
     "android": {
+      "package": "com.anthonyoliveira.kustocar",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/icon/android-foreground.png",
+        "backgroundColor": "#1A4FE0",
+        "monochromeImage": "./assets/icon/android-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-logo.png",
+          "imageWidth": 200,
+          "backgroundColor": "#1A4FE0",
+          "dark": {
+            "image": "./assets/splash-logo.png",
+            "backgroundColor": "#1A4FE0"
+          }
+        }
+      ],
+      "expo-sqlite",
+      "expo-asset",
+      "@react-native-community/datetimepicker",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O KustoCar usa suas fotos para anexar notas, recibos e a foto do veículo.",
+          "cameraPermission": "O KustoCar usa a câmera para fotografar notas, recibos e o veículo.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false,
+          "icon": "./assets/icon/android-monochrome.png",
+          "color": "#1A4FE0"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
