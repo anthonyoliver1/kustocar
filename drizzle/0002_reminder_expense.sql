@@ -1,0 +1,1 @@
+ALTER TABLE `reminders` ADD `expense_id` integer REFERENCES expenses(id) ON DELETE set null;
