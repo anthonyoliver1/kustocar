@@ -8,7 +8,7 @@ O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e 
 
 ### Adicionado
 
-- Comparação entre meses nos Relatórios: tocar numa barra do gráfico de gastos por mês mostra o total daquele mês ao lado do mês anterior, com a diferença em reais e em porcentagem e o valor de cada categoria nos dois meses. O mês atual vem selecionado, conta os gastos até hoje e é comparado com o mês anterior inteiro. Despesas com data depois de hoje ficam de fora, como nas barras.
+- Comparação entre meses nos Relatórios: tocar numa barra do gráfico de gastos por mês mostra o total daquele mês ao lado do mês anterior, com a diferença em reais e em porcentagem e o valor de cada categoria nos dois meses. Tocar de novo na mesma barra oculta a comparação. O mês atual conta os gastos até hoje e é comparado com o mês anterior inteiro. Despesas com data depois de hoje ficam de fora, como nas barras.
 
 ### Validação pendente
 

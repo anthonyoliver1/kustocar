@@ -196,7 +196,7 @@ function Report({
 /**
  * Totais, barras por mês, categorias, km e custo por km. Na tela larga, os totais ficam ao lado das
  * barras, e as categorias ao lado de km e custo por km. Tocar numa barra mostra, abaixo do gráfico,
- * os gastos daquele mês comparados com o mês anterior.
+ * os gastos daquele mês comparados com o mês anterior; tocar na mesma barra de novo oculta o quadro.
  */
 function ReportContent({
   report,
@@ -209,17 +209,20 @@ function ReportContent({
   today: Date;
   wide: boolean;
 }) {
-  // Começa no mês atual; ao trocar de período ou veículo, um mês que saiu do gráfico volta ao atual.
+  // Nenhum mês começa selecionado. Ao trocar de período, um mês que saiu do gráfico deixa de valer.
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const selected =
-    report.monthly.find((month) => month.key === selectedKey) ??
-    report.monthly[report.monthly.length - 1];
-  const comparison = compareMonth(expenses, selected.key, today);
+    report.monthly.find((month) => month.key === selectedKey) ?? null;
+  const comparison = selected
+    ? compareMonth(expenses, selected.key, today)
+    : null;
   const chart = (
     <MonthlyBarChart
       months={report.monthly}
-      selectedKey={selected.key}
-      onSelect={setSelectedKey}
+      selectedKey={selected?.key ?? null}
+      onSelect={(key) =>
+        setSelectedKey((current) => (current === key ? null : key))
+      }
     />
   );
 
@@ -262,7 +265,13 @@ function ReportContent({
             {chart}
           </>
         )}
-        <MonthComparison comparison={comparison} />
+        {comparison ? (
+          <MonthComparison comparison={comparison} />
+        ) : (
+          <Text variant="caption" color="textMuted" style={styles.hint}>
+            Toque num mês para comparar com o anterior.
+          </Text>
+        )}
       </Card>
 
       <Columns
@@ -356,4 +365,5 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   value: { minWidth: 92, textAlign: "right" },
+  hint: { textAlign: "center" },
 });

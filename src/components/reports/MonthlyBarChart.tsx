@@ -13,12 +13,15 @@ const MAX_BAR_WIDTH = 32;
 
 type MonthlyBarChartProps = {
   months: readonly MonthTotal[];
-  /** Mês em destaque ('yyyy-MM'). */
-  selectedKey: string;
+  /** Mês em destaque ('yyyy-MM'); null quando nenhum está selecionado. */
+  selectedKey: string | null;
   onSelect: (key: string) => void;
 };
 
-/** Barras mensais desenhadas em SVG; tocar numa barra (ou no nome do mês) coloca o mês em destaque. */
+/**
+ * Barras mensais desenhadas em SVG. Tocar numa barra (ou no nome do mês) chama `onSelect` com o mês;
+ * sem mês selecionado, todas as barras têm a mesma cor.
+ */
 export function MonthlyBarChart({ months, selectedKey, onSelect }: MonthlyBarChartProps) {
   const { colors } = useTheme();
   const [width, setWidth] = useState(0);
@@ -43,7 +46,7 @@ export function MonthlyBarChart({ months, selectedKey, onSelect }: MonthlyBarCha
                   width={barWidth}
                   height={height}
                   rx={Math.min(4, height / 2)}
-                  fill={month.key === selectedKey ? colors.primary : colors.primarySoft}
+                  fill={selectedKey === null || month.key === selectedKey ? colors.primary : colors.primarySoft}
                 />
               );
             })}
@@ -74,7 +77,11 @@ export function MonthlyBarChart({ months, selectedKey, onSelect }: MonthlyBarCha
             key={month.key}
             accessibilityRole="button"
             accessibilityLabel={`${month.label} ${formatCents(month.cents)}`}
-            accessibilityHint="Mostra os gastos do mês comparados com o mês anterior"
+            accessibilityHint={
+              month.key === selectedKey
+                ? 'Oculta a comparação com o mês anterior'
+                : 'Mostra os gastos do mês comparados com o mês anterior'
+            }
             accessibilityState={{ selected: month.key === selectedKey }}
             onPress={() => onSelect(month.key)}
             style={styles.flex}
