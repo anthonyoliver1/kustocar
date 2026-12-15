@@ -115,7 +115,7 @@ flowchart TD
 - **Formatação:** sempre pelas funções de `src/domain/format.ts` (`formatCents`, `formatKm`, `formatConsumption`…). Não formate números direto na tela.
 - **Comentários:** em português, explicando o porquê.
 - **Formatação de código:** sem Prettier. O projeto segue o ESLint do Expo.
-- **Pacotes:** instale com `npx expo install` para pegar a versão compatível com o SDK.
+- **Pacotes:** instale com `pnpm exec expo install` para pegar a versão compatível com o SDK.
 - **Acessibilidade:** botões têm `accessibilityRole` e `accessibilityLabel`. Áreas de toque têm no mínimo 44 pt (`minTouchSize`).
 
 ## Testes
@@ -148,4 +148,4 @@ flowchart TD
 
 ## Build
 
-O projeto usa `expo-dev-client`. Para gerar a development build, rode `npx expo run:ios` / `npx expo run:android` ou `eas build --profile development`. Mudanças no `app.json` ou em módulos nativos (splash, ícones, plugins) só aparecem depois de uma build nova. Perfis e publicação: [build-eas.md](build-eas.md).
+O projeto usa `expo-dev-client`. Para gerar a development build, rode `pnpm exec expo run:ios` / `pnpm exec expo run:android` ou `eas build --profile development`. Mudanças no `app.json` ou em módulos nativos (splash, ícones, plugins) só aparecem depois de uma build nova. Perfis e publicação: [build-eas.md](build-eas.md).

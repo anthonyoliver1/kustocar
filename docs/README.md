@@ -22,12 +22,12 @@ O KustoCar controla os gastos com veículos: despesas, abastecimentos e recargas
 
 | Comando | Para quê |
 |---|---|
-| `npx expo start` | Servidor de desenvolvimento |
-| `npm run android` / `npm run ios` | Compila e instala a development build |
-| `npm run lint` | ESLint (configuração do Expo) |
-| `npm run typecheck` | TypeScript sem gerar arquivos |
-| `npm test` | Testes com Jest (`jest-expo`) |
-| `npm run db:generate` | Gera a migração a partir de `src/db/schema.ts` |
-| `npx expo install <pacote>` | Instala pacotes na versão compatível com o SDK |
+| `pnpm exec expo start` | Servidor de desenvolvimento |
+| `pnpm android` / `pnpm ios` | Compila e instala a development build |
+| `pnpm lint` | ESLint (configuração do Expo) |
+| `pnpm typecheck` | TypeScript sem gerar arquivos |
+| `pnpm test` | Testes com Jest (`jest-expo`) |
+| `pnpm db:generate` | Gera a migração a partir de `src/db/schema.ts` |
+| `pnpm exec expo install <pacote>` | Instala pacotes na versão compatível com o SDK |
 
 Rode lint, typecheck e testes antes de considerar uma tarefa pronta.

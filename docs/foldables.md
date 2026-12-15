@@ -21,7 +21,7 @@ O design de referência está no projeto "App de despesas do carro", página "Do
   - Destrava a rotação quando o **menor lado** da janela tem 600 ou mais (`isLargeScreen`).
   - Fora disso, trava em retrato: celulares comuns e a tela externa dos dobráveis.
   - O Android 16 também pode ignorar a trava em tela grande. Por isso as telas dependem da largura, nunca da orientação.
-- **Mudar a orientação:** mexer no `app.json` só vale depois de uma build nova (`npx expo run:ios` / `run:android`).
+- **Mudar a orientação:** mexer no `app.json` só vale depois de uma build nova (`pnpm exec expo run:ios` / `run:android`).
 
 ## Navegação
 

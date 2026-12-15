@@ -216,7 +216,7 @@ As migrações são geradas a partir do schema e aplicadas na abertura do app po
 ### Como mudar o schema
 
 1. Altere `src/db/schema.ts`.
-2. Rode `npm run db:generate`. O `drizzle-kit` cria o `.sql`, o snapshot em `drizzle/meta` e atualiza o `_journal.json`.
+2. Rode `pnpm db:generate`. O `drizzle-kit` cria o `.sql`, o snapshot em `drizzle/meta` e atualiza o `_journal.json`.
 3. Confira se `drizzle/migrations.js` importa o novo arquivo. O `drizzle-kit` com `driver: 'expo'` gera esse arquivo.
 4. Se a mudança converte dados (como na `0003`), escreva o `UPDATE` no `.sql` gerado, com um comentário explicando.
 5. Atualize o backup (`src/domain/backup.ts`) se a nova coluna precisar ir para o arquivo, e os testes.

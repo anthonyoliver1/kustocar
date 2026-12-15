@@ -10,15 +10,15 @@ Expo ships breaking changes every SDK release. APIs you remember are likely rena
 
 ## Commands
 
-Use `bunx` instead of `npx` if the project uses bun (`bun.lock` present).
+This project uses pnpm (`pnpm-lock.yaml`, `.npmrc` with `node-linker=hoisted`). Use `pnpm exec` in place of `npx` and `pnpm dlx` for one-off CLIs. `pnpm-workspace.yaml` sets `minimumReleaseAge: 10080`: never install packages published less than 7 days ago.
 
 ```bash
-npx expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
-npx expo start              # start the dev server
-npx expo lint               # lint
-npx tsc --noEmit            # typecheck
-npx expo-doctor             # diagnose dependency and config issues
-npx expo install --fix      # fix incompatible package versions
+pnpm exec expo install <package>  # ALWAYS use instead of npm/yarn/pnpm/bun add — resolves SDK-compatible versions
+pnpm exec expo start              # start the dev server
+pnpm exec expo lint               # lint
+pnpm exec tsc --noEmit            # typecheck
+pnpm exec expo-doctor             # diagnose dependency and config issues
+pnpm exec expo install --fix      # fix incompatible package versions
 ```
 
 Run lint and typecheck before declaring any task done.
@@ -31,13 +31,13 @@ Run lint and typecheck before declaring any task done.
 
 ## Building with EAS
 
-Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `bunx eas-cli <command>` in Bun projects, or `npx eas-cli@latest <command>` otherwise; substitute that for bare `eas` in docs examples.
+Use EAS to build, sign, and submit the app in the cloud (`eas build`, `eas submit`) and to ship over-the-air updates (`eas update`) — no local Xcode or Android Studio required. Run EAS CLI as `pnpm dlx eas-cli@latest <command>`; substitute that for bare `eas` in docs examples.
 Docs: https://docs.expo.dev/eas/index.md
 
 ## Rules
 
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
-- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
+- Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `pnpm exec expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
 
 ## Perfil de release
@@ -46,6 +46,6 @@ Docs: https://docs.expo.dev/eas/index.md
 - **Política de versão:** política de apps da skill
 - **Fontes de versão:** `package.json` (version), `app.json` (expo.version)
 - **Números de build:** gerenciados pelo EAS (`appVersionSource: "remote"`, `autoIncrement` no perfil production) — não ficam no repositório
-- **Sincronização:** `ios/` e `android/` são gerados (CNG) e ignorados pelo Git; nunca editar nem recriar essas pastas para sincronizar versão. Na CLI do SDK 58 (conferido na 58.1.22), `expo prebuild` sem opções já apaga e recria as duas, como `--clean`: não rodar nenhum dos dois. Quando for preciso aplicar o `app.json` às pastas existentes, usar `npm run build:native` (`expo prebuild --no-install --no-clean`)
+- **Sincronização:** `ios/` e `android/` são gerados (CNG) e ignorados pelo Git; nunca editar nem recriar essas pastas para sincronizar versão. Na CLI do SDK 58 (conferido na 58.1.22), `expo prebuild` sem opções já apaga e recria as duas, como `--clean`: não rodar nenhum dos dois. Quando for preciso aplicar o `app.json` às pastas existentes, usar `pnpm build:native` (`expo prebuild --no-install --no-clean`)
 - **Notas no app:** `src/constants/releaseNotes.ts` — campos obrigatórios: version, date (`yyyy-MM-dd`), summary (uma frase, não vazia), highlights (lista não vazia). Entrada nova no topo da lista; texto em pt-BR, para quem usa o app, coerente com a seção do CHANGELOG. Aparece em Ajustes › Sobre › Versões.
-- **Verificações:** `npx jest src/constants`, `npx tsc --noEmit`, `npx expo lint`
+- **Verificações:** `pnpm exec jest src/constants`, `pnpm exec tsc --noEmit`, `pnpm exec expo lint`

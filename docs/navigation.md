@@ -2,7 +2,7 @@
 
 A navegação usa o **Expo Router**. As rotas ficam em `src/app/`: cada arquivo é uma tela e cada `_layout.tsx` define um navegador. Componentes, hooks e utilitários ficam nas outras pastas de `src/`, nunca dentro de `src/app/`.
 
-As rotas são tipadas (`experiments.typedRoutes` no `app.json`), e um caminho que não existe dá erro de tipo. Os tipos ficam em `.expo/types` e são regenerados pelo servidor de desenvolvimento. Se a pasta de rotas mudar, reinicie com `npx expo start --clear`.
+As rotas são tipadas (`experiments.typedRoutes` no `app.json`), e um caminho que não existe dá erro de tipo. Os tipos ficam em `.expo/types` e são regenerados pelo servidor de desenvolvimento. Se a pasta de rotas mudar, reinicie com `pnpm exec expo start --clear`.
 
 ## Mapa de rotas
 

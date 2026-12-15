@@ -37,54 +37,54 @@ A lista completa e as convenções estão em [docs/architecture.md](docs/archite
 
 ## Como rodar
 
-Requisitos: Node.js (versão LTS) e npm. Para compilar no próprio computador, Xcode (iOS) ou Android Studio (Android). Sem eles, a development build pode ser gerada na nuvem pelo EAS.
+Requisitos: Node.js (versão LTS) e pnpm. Para compilar no próprio computador, Xcode (iOS) ou Android Studio (Android). Sem eles, a development build pode ser gerada na nuvem pelo EAS.
 
 O app usa módulos nativos que não vêm no Expo Go, então precisa de uma development build (`expo-dev-client`).
 
 1. Instale as dependências:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 2. Compile e instale a development build num aparelho ou simulador (escolha o destino quando o comando perguntar):
 
    ```bash
-   npm run ios
+   pnpm ios
    ```
 
    ```bash
-   npm run android
+   pnpm android
    ```
 
    Ou gere a build pelo EAS (detalhes em [docs/build-eas.md](docs/build-eas.md)):
 
    ```bash
-   npx eas-cli@latest build --profile development --platform ios
+   pnpm dlx eas-cli@latest build --profile development --platform ios
    ```
 
 3. Com a build instalada, inicie o servidor de desenvolvimento:
 
    ```bash
-   npm start
+   pnpm start
    ```
 
 ## Comandos
 
 | Comando | Para quê |
 |---|---|
-| `npm start` | Servidor de desenvolvimento para a development build |
-| `npm run ios` / `npm run android` | Compila e instala a development build |
-| `npm run lint` | ESLint (configuração do Expo) |
-| `npm run typecheck` | TypeScript sem gerar arquivos |
-| `npm test` | Testes com Jest |
-| `npm run db:generate` | Gera a migração a partir de `src/db/schema.ts` |
-| `npm run build:native` | Aplica o `app.json` às pastas `ios/` e `android/` existentes, sem apagá-las |
-| `npx expo install <pacote>` | Instala um pacote na versão compatível com o SDK |
+| `pnpm start` | Servidor de desenvolvimento para a development build |
+| `pnpm ios` / `pnpm android` | Compila e instala a development build |
+| `pnpm lint` | ESLint (configuração do Expo) |
+| `pnpm typecheck` | TypeScript sem gerar arquivos |
+| `pnpm test` | Testes com Jest |
+| `pnpm db:generate` | Gera a migração a partir de `src/db/schema.ts` |
+| `pnpm build:native` | Aplica o `app.json` às pastas `ios/` e `android/` existentes, sem apagá-las |
+| `pnpm exec expo install <pacote>` | Instala um pacote na versão compatível com o SDK |
 
 Rode lint, typecheck e testes antes de considerar uma tarefa pronta.
 
-As pastas `ios/` e `android/` são geradas (Continuous Native Generation) e ficam fora do Git. Não as edite à mão: configure o comportamento nativo no `app.json` e nos config plugins. Não rode `expo prebuild` sem opções, porque ele apaga e recria as duas pastas; use `npm run build:native`.
+As pastas `ios/` e `android/` são geradas (Continuous Native Generation) e ficam fora do Git. Não as edite à mão: configure o comportamento nativo no `app.json` e nos config plugins. Não rode `expo prebuild` sem opções, porque ele apaga e recria as duas pastas; use `pnpm build:native`.
 
 ## Estrutura
 

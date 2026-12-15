@@ -116,6 +116,6 @@ Tocar no aviso abre a aba **Vencimentos filtrada no veículo do lembrete**, onde
 
 ## Testar
 
-- **Regras e envio:** `npx jest notificationPlan kmNotices reminderNotifications`.
+- **Regras e envio:** `pnpm exec jest notificationPlan kmNotices reminderNotifications`.
 - **Por km, no aparelho:** com um lembrete por km em aberto, salve um odômetro que cruze os 500 km antes do limite. Depois, salve outro que atinja o limite. Use um veículo de teste, porque o odômetro sobe.
 - **Por data, no aparelho:** crie um vencimento com data daqui a exatamente 7 dias e, em Ajustes › Avisos, escolha um horário alguns minutos à frente. O aviso de 7 dias chega nesse horário.
