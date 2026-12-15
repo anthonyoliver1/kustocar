@@ -2,14 +2,14 @@
 
 O app não tem um store central com todos os dados. Cada tipo de estado fica no lugar mais simples que resolve:
 
-| Estado | Onde fica | Ferramenta |
-|---|---|---|
-| Dados (veículos, despesas, abastecimentos, vencimentos) | SQLite | Drizzle + `useLiveQuery` |
-| Preferências (tema, horário dos avisos, boas-vindas vistas) | kv-store do `expo-sqlite` | zustand `persist` (`useSettingsStore`) |
-| Veículo ativo | kv-store | zustand `persist` (`useVehicleStore`) |
-| Formulários | memória da tela | `react-hook-form` + `zod` |
-| Estado da tela (filtros, período, veículo do relatório, página das boas-vindas) | memória do componente | `useState` |
-| Valores derivados (consumo, relatório, vencimentos agrupados) | calculados a cada render | funções puras de `src/domain` |
+| Estado                                                                          | Onde fica                 | Ferramenta                             |
+| ------------------------------------------------------------------------------- | ------------------------- | -------------------------------------- |
+| Dados (veículos, despesas, abastecimentos, vencimentos)                         | SQLite                    | Drizzle + `useLiveQuery`               |
+| Preferências (tema, horário dos avisos, boas-vindas vistas)                     | kv-store do `expo-sqlite` | zustand `persist` (`useSettingsStore`) |
+| Veículo ativo                                                                   | kv-store                  | zustand `persist` (`useVehicleStore`)  |
+| Formulários                                                                     | memória da tela           | `react-hook-form` + `zod`              |
+| Estado da tela (filtros, período, veículo do relatório, página das boas-vindas) | memória do componente     | `useState`                             |
+| Valores derivados (consumo, relatório, vencimentos agrupados)                   | calculados a cada render  | funções puras de `src/domain`          |
 
 O banco é a única fonte dos dados. Nada de copiar listas do banco para um store: as telas consultam e o `useLiveQuery` as mantém em dia.
 
@@ -42,18 +42,18 @@ O `persist` usa a API **síncrona** do `expo-sqlite/kv-store`, então o estado s
 
 ### `useSettingsStore` (chave `settings`)
 
-| Campo | Padrão | Uso |
-|---|---|---|
-| `themeMode` | `'auto'` | `'auto'`, `'light'` ou `'dark'`; lido por `useTheme()` e aplicado na UI nativa pelo layout raiz |
-| `notificationTime` | `'09:00'` | Horário (`"HH:mm"`) dos avisos de vencimento |
-| `welcomeSeen` | `false` | Boas-vindas já vistas ou puladas; não abrem mais sozinhas |
+| Campo              | Padrão    | Uso                                                                                             |
+| ------------------ | --------- | ----------------------------------------------------------------------------------------------- |
+| `themeMode`        | `'auto'`  | `'auto'`, `'light'` ou `'dark'`; lido por `useTheme()` e aplicado na UI nativa pelo layout raiz |
+| `notificationTime` | `'09:00'` | Horário (`"HH:mm"`) dos avisos de vencimento                                                    |
+| `welcomeSeen`      | `false`   | Boas-vindas já vistas ou puladas; não abrem mais sozinhas                                       |
 
 Cada campo tem o seu setter: `setThemeMode`, `setNotificationTime`, `setWelcomeSeen`.
 
 ### `useVehicleStore` (chave `vehicle`)
 
-| Campo | Padrão | Uso |
-|---|---|---|
+| Campo             | Padrão | Uso                                 |
+| ----------------- | ------ | ----------------------------------- |
 | `activeVehicleId` | `null` | Veículo dos lançamentos e do Início |
 
 Quem troca o veículo ativo:
@@ -81,12 +81,12 @@ Junta a lista de veículos (`useLiveQuery`) com o id do store. Se o id não exis
 
 Os formulários usam **react-hook-form** com **zod** (`zodResolver`). Os schemas ficam em `src/forms/`:
 
-| Arquivo | Formulário |
-|---|---|
-| `vehicleForm.ts` | Veículo: placa, anos, RENAVAM, motorização, tanque e bateria |
-| `expenseForm.ts` | Despesa |
-| `fuelingForm.ts` | Abastecimento e recarga: modo litros ou valor, uma ou duas linhas, desconto |
-| `fields.ts` | Peças comuns: `optionalText`, `optionalInteger`, `requiredInteger`, `requiredPositiveDecimal` |
+| Arquivo          | Formulário                                                                                    |
+| ---------------- | --------------------------------------------------------------------------------------------- |
+| `vehicleForm.ts` | Veículo: placa, anos, RENAVAM, motorização, tanque e bateria                                  |
+| `expenseForm.ts` | Despesa                                                                                       |
+| `fuelingForm.ts` | Abastecimento e recarga: modo litros ou valor, uma ou duas linhas, desconto                   |
+| `fields.ts`      | Peças comuns: `optionalText`, `optionalInteger`, `requiredInteger`, `requiredPositiveDecimal` |
 
 **Entrada e saída.** Cada schema tem tipos diferentes para o que a pessoa digita (`z.input`, quase sempre texto) e para o que é gravado (`z.output`, com números, centavos e `null`). O `useForm` recebe os dois:
 
@@ -99,12 +99,12 @@ const { control, handleSubmit } = useForm<ExpenseFormInput, unknown, ExpenseForm
 
 **Conversão do que se digita.** As conversões usam as funções de `src/domain/input.ts`:
 
-| Função | Entrada | Saída |
-|---|---|---|
+| Função           | Entrada    | Saída   |
+| ---------------- | ---------- | ------- |
 | `digitsToNumber` | `"48.102"` | `48102` |
-| `parseDecimal` | `"47,5"` | `47.5` |
-| `parseCents` | `"163,54"` | `16354` |
-| `parseMilli` | `"6,299"` | `6299` |
+| `parseDecimal`   | `"47,5"`   | `47.5`  |
+| `parseCents`     | `"163,54"` | `16354` |
+| `parseMilli`     | `"6,299"`  | `6299`  |
 
 `maskMoney` (`src/domain/input.ts`) formata o preço durante a digitação: `"599"` vira `"5,99"`. `maskKm` faz o mesmo com o odômetro: `"48320"` vira `"48.320"`. O `FormPriceField` e o `FormKmField` já as usam, sobre o `DigitsField` (veja [components.md](components.md)). Para preencher esses campos com um valor salvo, use `formatInputMoney`, que sempre inclui os centavos, e `formatInputKm` (`src/domain/format.ts`). Sem os centavos, apagar um dígito de `"120"` daria `"0,12"`.
 

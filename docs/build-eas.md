@@ -41,11 +41,11 @@ Os comandos usam `pnpm dlx eas-cli@latest`, sem instalar nada globalmente.
 
 ## 3. Perfis de build (`eas.json`)
 
-| Perfil | Para quê | Comando |
-| --- | --- | --- |
+| Perfil        | Para quê                                                                                                   | Comando                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | `development` | App de desenvolvimento com o `expo-dev-client`, para testar notificações e módulos nativos fora do Expo Go | `pnpm dlx eas-cli@latest build --profile development --platform android` (ou `ios`) |
-| `preview` | Teste interno (APK no Android, ad hoc no iOS), instalado por link | `pnpm dlx eas-cli@latest build --profile preview --platform all` |
-| `production` | Versão das lojas | `pnpm dlx eas-cli@latest build --profile production --platform all` |
+| `preview`     | Teste interno (APK no Android, ad hoc no iOS), instalado por link                                          | `pnpm dlx eas-cli@latest build --profile preview --platform all`                    |
+| `production`  | Versão das lojas                                                                                           | `pnpm dlx eas-cli@latest build --profile production --platform all`                 |
 
 - **iPhone físico** (`development` e `preview`): cadastre o aparelho antes com `pnpm dlx eas-cli@latest device:create`.
 - **Usar o build de desenvolvimento:** instale o app e rode `pnpm exec expo start --dev-client`.

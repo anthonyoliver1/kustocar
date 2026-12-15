@@ -2,35 +2,35 @@
 
 As regras ficam em `src/domain/`, em funções puras: recebem dados e devolvem resultados, sem React, banco ou data atual escondida (`today`/`now` chegam por parâmetro). Cada arquivo tem testes em `src/domain/__tests__/`. Para mudar uma regra, mude aqui e atualize o teste.
 
-| Arquivo | Assunto |
-|---|---|
-| `powertrain.ts` | O que cada motorização usa |
-| `fueling.ts` | Abastecimento, recarga, consumo, autonomia, etanol × gasolina |
-| `odometer.ts` | Validação do odômetro e km rodados |
-| `reminders.ts` | Lembretes automáticos, "Lembrar da próxima", edição de datas, selo do veículo |
-| `dueItems.ts` | Agrupamento e textos da tela Vencimentos |
-| `notificationPlan.ts` | Quais avisos agendar (veja [notifications.md](notifications.md)) |
-| `kmNotices.ts` | Quais avisos por km enviar (veja [notifications.md](notifications.md#avisos-por-km)) |
-| `period.ts` | Períodos, variação percentual, km rodados no período |
-| `reports.ts` | Relatório por veículo e período |
-| `costs.ts` | Custo por km |
-| `categories.ts` | Grupos de categoria e totais |
-| `expenseList.ts` | Filtro e agrupamento por mês da lista de despesas |
-| `vehicles.ts` | Próximo veículo ativo depois de uma remoção |
-| `images.ts` | Quais imagens estão sem uso (veja [export-and-backup.md](export-and-backup.md#imagens-fotos-e-comprovantes)) |
-| `layout.ts` | Tela larga e tela grande (veja [foldables.md](foldables.md)) |
-| `input.ts` | Conversão do texto digitado em números e máscaras de preço e odômetro |
-| `format.ts`, `labels.ts` | Formatação pt-BR e rótulos |
-| `backup.ts`, `csv.ts`, `reportHtml.ts` | Formatos de exportação (veja [export-and-backup.md](export-and-backup.md)) |
+| Arquivo                                | Assunto                                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `powertrain.ts`                        | O que cada motorização usa                                                                                   |
+| `fueling.ts`                           | Abastecimento, recarga, consumo, autonomia, etanol × gasolina                                                |
+| `odometer.ts`                          | Validação do odômetro e km rodados                                                                           |
+| `reminders.ts`                         | Lembretes automáticos, "Lembrar da próxima", edição de datas, selo do veículo                                |
+| `dueItems.ts`                          | Agrupamento e textos da tela Vencimentos                                                                     |
+| `notificationPlan.ts`                  | Quais avisos agendar (veja [notifications.md](notifications.md))                                             |
+| `kmNotices.ts`                         | Quais avisos por km enviar (veja [notifications.md](notifications.md#avisos-por-km))                         |
+| `period.ts`                            | Períodos, variação percentual, km rodados no período                                                         |
+| `reports.ts`                           | Relatório por veículo e período                                                                              |
+| `costs.ts`                             | Custo por km                                                                                                 |
+| `categories.ts`                        | Grupos de categoria e totais                                                                                 |
+| `expenseList.ts`                       | Filtro e agrupamento por mês da lista de despesas                                                            |
+| `vehicles.ts`                          | Próximo veículo ativo depois de uma remoção                                                                  |
+| `images.ts`                            | Quais imagens estão sem uso (veja [export-and-backup.md](export-and-backup.md#imagens-fotos-e-comprovantes)) |
+| `layout.ts`                            | Tela larga e tela grande (veja [foldables.md](foldables.md))                                                 |
+| `input.ts`                             | Conversão do texto digitado em números e máscaras de preço e odômetro                                        |
+| `format.ts`, `labels.ts`               | Formatação pt-BR e rótulos                                                                                   |
+| `backup.ts`, `csv.ts`, `reportHtml.ts` | Formatos de exportação (veja [export-and-backup.md](export-and-backup.md))                                   |
 
 ## Motorização
 
-| `powertrain` | Rótulo | Abastece (`usesFuel`) | Recarrega (`usesCharging`) |
-|---|---|---|---|
-| `combustao` | Combustão | sim | não |
-| `hibrido` | Híbrido | sim | não |
-| `hibrido_plugin` | Híbrido plug-in | sim | sim |
-| `eletrico` | Elétrico | não | sim |
+| `powertrain`     | Rótulo          | Abastece (`usesFuel`) | Recarrega (`usesCharging`) |
+| ---------------- | --------------- | --------------------- | -------------------------- |
+| `combustao`      | Combustão       | sim                   | não                        |
+| `hibrido`        | Híbrido         | sim                   | não                        |
+| `hibrido_plugin` | Híbrido plug-in | sim                   | sim                        |
+| `eletrico`       | Elétrico        | não                   | sim                        |
 
 O que muda conforme a motorização:
 
@@ -91,12 +91,12 @@ Aparece quando o veículo aceita os dois (`acceptsGasolineAndEthanol`).
 
 Só com lembretes ligados no veículo:
 
-| Campo do cadastro | Lembretes criados |
-|---|---|
-| Vencimento do IPVA, cota única | "IPVA <ano>" na data |
-| Vencimento do IPVA, parcelado | 3 parcelas mensais, "IPVA <ano> · parcela 1/3", "2/3", "3/3", a partir da data |
-| Vencimento do licenciamento | "Licenciamento <ano>" |
-| Fim da apólice | "Renovação do seguro" |
+| Campo do cadastro              | Lembretes criados                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------ |
+| Vencimento do IPVA, cota única | "IPVA <ano>" na data                                                           |
+| Vencimento do IPVA, parcelado  | 3 parcelas mensais, "IPVA <ano> · parcela 1/3", "2/3", "3/3", a partir da data |
+| Vencimento do licenciamento    | "Licenciamento <ano>"                                                          |
+| Fim da apólice                 | "Renovação do seguro"                                                          |
 
 ### Edição das datas no veículo (`vehicleReminderChanges`)
 
@@ -111,11 +111,11 @@ Só com lembretes ligados no veículo:
 
 Ao salvar uma despesa com essa opção, o app cria um lembrete com o mesmo título. A pessoa escolhe ser lembrada por **data**, por **km** ou pelos **dois** (vale o que vier primeiro). As sugestões (`defaultRemindMode`, `defaultNextDate`, `NEXT_KM`) são:
 
-| Opção | Sugestão | Regra |
-|---|---|---|
-| Lembrar por | os dois em `manutencao`; data nas demais | acompanha a categoria até a pessoa escolher |
-| Na data | 12 meses depois da despesa | acompanha a data da despesa até a pessoa escolher; precisa ser depois dela |
-| Daqui a (km) | 10.000 km | maior que zero. Conta a partir do odômetro da despesa ou, sem ele, do odômetro do veículo |
+| Opção        | Sugestão                                 | Regra                                                                                     |
+| ------------ | ---------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Lembrar por  | os dois em `manutencao`; data nas demais | acompanha a categoria até a pessoa escolher                                               |
+| Na data      | 12 meses depois da despesa               | acompanha a data da despesa até a pessoa escolher; precisa ser depois dela                |
+| Daqui a (km) | 10.000 km                                | maior que zero. Conta a partir do odômetro da despesa ou, sem ele, do odômetro do veículo |
 
 - **No formulário:** `remindBy` e `remindDate` ficam em `null` enquanto valem as sugestões. `nextReminderChoice` junta as escolhas e as sugestões. O schema devolve `nextReminder`, ou `null` com a opção desligada. Só são validados os campos do modo escolhido.
 - **Avisos:** pela data, 7 dias e 1 dia antes. Por km, ao registrar um odômetro perto do limite e ao atingi-lo (veja [notifications.md](notifications.md#avisos-por-km)). Os dois exigem os lembretes do veículo ligados. O formulário explica isso.
@@ -124,12 +124,12 @@ Ao salvar uma despesa com essa opção, o app cria um lembrete com o mesmo títu
 O tipo do lembrete depende da categoria:
 
 | Categoria da despesa | Tipo do lembrete |
-|---|---|
-| manutencao | `revisao` |
-| seguro | `seguro` |
-| ipva | `ipva` |
-| licenciamento | `licenciamento` |
-| outras | `outro` |
+| -------------------- | ---------------- |
+| manutencao           | `revisao`        |
+| seguro               | `seguro`         |
+| ipva                 | `ipva`           |
+| licenciamento        | `licenciamento`  |
+| outras               | `outro`          |
 
 O lembrete fica ligado à despesa (`expense_id`). Na edição de uma despesa que já tem lembrete, a opção não aparece.
 
@@ -152,11 +152,11 @@ O lembrete fica ligado à despesa (`expense_id`). Na edição de uma despesa que
 
 ### Selo do veículo (`vehicleStatus`)
 
-| Situação | Selo |
-|---|---|
-| Algum vencimento atrasado | "<título>: atrasado" |
+| Situação                          | Selo                                            |
+| --------------------------------- | ----------------------------------------------- |
+| Algum vencimento atrasado         | "<título>: atrasado"                            |
 | Próximo vencimento em até 60 dias | "<título>: em N dias" ou "<título>: vence hoje" |
-| Nenhum dos dois | "Em dia" |
+| Nenhum dos dois                   | "Em dia"                                        |
 
 ## Períodos e relatórios
 
@@ -180,14 +180,14 @@ O lembrete fica ligado à despesa (`expense_id`). Na edição de uma despesa que
 
 São 11 categorias em 6 grupos (`categoryGroup`, `totalsByGroup`), usados nos gráficos e nas cores:
 
-| Grupo | Categorias |
-|---|---|
-| Combustível | combustivel |
-| Recarga | recarga |
-| Manutenção | manutencao |
-| Seguro | seguro |
-| Impostos e pedágio | ipva, licenciamento, pedagio |
-| Outros | multa, estacionamento, lavagem, outros |
+| Grupo              | Categorias                             |
+| ------------------ | -------------------------------------- |
+| Combustível        | combustivel                            |
+| Recarga            | recarga                                |
+| Manutenção         | manutencao                             |
+| Seguro             | seguro                                 |
+| Impostos e pedágio | ipva, licenciamento, pedagio           |
+| Outros             | multa, estacionamento, lavagem, outros |
 
 ## Itens da despesa
 

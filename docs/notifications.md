@@ -2,13 +2,13 @@
 
 O app usa só **notificações locais** (`expo-notifications`), criadas no próprio aparelho para avisar dos vencimentos: as por data são agendadas, e as por km saem na hora. Não há notificações remotas: o plugin está com `enableRemoteNotifications: false` no `app.json`.
 
-| Arquivo | Papel |
-|---|---|
-| `src/domain/notificationPlan.ts` | Regra pura: quais avisos agendar, com data, título e texto (testada em `notificationPlan.test.ts`) |
-| `src/domain/kmNotices.ts` | Regra pura: quais avisos por km enviar depois de salvar (testada em `kmNotices.test.ts`) |
+| Arquivo                                      | Papel                                                                                                                        |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `src/domain/notificationPlan.ts`             | Regra pura: quais avisos agendar, com data, título e texto (testada em `notificationPlan.test.ts`)                           |
+| `src/domain/kmNotices.ts`                    | Regra pura: quais avisos por km enviar depois de salvar (testada em `kmNotices.test.ts`)                                     |
 | `src/notifications/reminderNotifications.ts` | Envio dos avisos por km (`saveWithKmNotices`) e agendamento por data: canal, permissão, cancelar e agendar, gravar as chaves |
-| `src/db/repositories/reminders.ts` | `notificationRemindersQuery()`, `kmRemindersQuery()` e `setNotificationKeys()` |
-| `src/store/useSettingsStore.ts` | `notificationTime` (padrão `'09:00'`) |
+| `src/db/repositories/reminders.ts`           | `notificationRemindersQuery()`, `kmRemindersQuery()` e `setNotificationKeys()`                                               |
+| `src/store/useSettingsStore.ts`              | `notificationTime` (padrão `'09:00'`)                                                                                        |
 
 ## Avisos por data
 
@@ -32,10 +32,10 @@ Cada vencimento com data gera **dois avisos**: **7 dias** e **1 dia** antes da d
 
 O app não acompanha a quilometragem sozinho. Os avisos saem **na hora em que um odômetro é salvo**, sem depender do horário de Ajustes:
 
-| Aviso | Quando | Texto |
-|---|---|---|
-| Perto do limite | faltam 500 km ou menos (`NOTIFY_KM_BEFORE`) | "Faltam 400 km para o limite de 45.000 km." |
-| No limite | o odômetro atinge ou passa do limite | "Chegou ao limite de 45.000 km." ou "Passou 120 km do limite de 45.000 km." |
+| Aviso           | Quando                                      | Texto                                                                       |
+| --------------- | ------------------------------------------- | --------------------------------------------------------------------------- |
+| Perto do limite | faltam 500 km ou menos (`NOTIFY_KM_BEFORE`) | "Faltam 400 km para o limite de 45.000 km."                                 |
+| No limite       | o odômetro atinge ou passa do limite        | "Chegou ao limite de 45.000 km." ou "Passou 120 km do limite de 45.000 km." |
 
 `saveWithKmNotices(vehicleId, save)` lê os lembretes do veículo, salva, lê de novo e envia o que `kmNotices` indicar.
 
@@ -68,16 +68,16 @@ As chamadas entram numa **fila** (uma promessa encadeada). Se duas mudanças seg
 
 Chame `syncReminderNotifications()` depois de qualquer mudança que afete vencimentos:
 
-| Onde | Motivo |
-|---|---|
-| `src/app/_layout.tsx` | Ao abrir o app (o dia mudou, avisos podem ter passado) |
+| Onde                               | Motivo                                                                |
+| ---------------------------------- | --------------------------------------------------------------------- |
+| `src/app/_layout.tsx`              | Ao abrir o app (o dia mudou, avisos podem ter passado)                |
 | `vehicle/new`, `vehicle/edit/[id]` | Lembretes criados ou datas alteradas; lembretes ligados ou desligados |
-| `(tabs)/vehicles` | Remoção de veículo (os lembretes saem em cascata) |
-| `expense/new`, `expense/edit/[id]` | "Lembrar da próxima" criou um lembrete |
-| `(tabs)/due-dates` | Marcar como pago, desfazer e reabrir |
-| `reminder/postpone/[id]` | Adiar |
-| `settings` | Novo horário dos avisos |
-| `src/export/dataTransfer.ts` | Depois de restaurar um backup |
+| `(tabs)/vehicles`                  | Remoção de veículo (os lembretes saem em cascata)                     |
+| `expense/new`, `expense/edit/[id]` | "Lembrar da próxima" criou um lembrete                                |
+| `(tabs)/due-dates`                 | Marcar como pago, desfazer e reabrir                                  |
+| `reminder/postpone/[id]`           | Adiar                                                                 |
+| `settings`                         | Novo horário dos avisos                                               |
+| `src/export/dataTransfer.ts`       | Depois de restaurar um backup                                         |
 
 A chamada é assíncrona e não precisa ser aguardada na tela: `void syncReminderNotifications()`.
 

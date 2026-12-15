@@ -37,19 +37,19 @@ Nas rotas `fueling/edit/[id]` e `charging/edit/[id]`, o `id` é o da **despesa**
 
 ## Stack raiz (`src/app/_layout.tsx`)
 
-| Rota | Apresentação | Título |
-|---|---|---|
-| `(tabs)` | tela comum, sem cabeçalho | — |
-| `settings`, `about` | push | Ajustes, Sobre o app |
-| `welcome` | `fullScreenModal`, sem cabeçalho | — |
-| `vehicle-picker` | `formSheet` com `sheetAllowedDetents: 'fitToContents'`, alça visível; no Android, `sheetCornerRadius: 28` | — (sem cabeçalho) |
-| `versions` | `formSheet` com `sheetAllowedDetents: [0.6, 1]` (abre em 60% e sobe até a tela toda), alça visível; no Android, `sheetCornerRadius: 28` | — (sem cabeçalho) |
-| `expense/[id]` | push | Despesa |
-| `expense/new`, `expense/edit/[id]` | `modal` | Nova despesa, Editar despesa |
-| `fueling/new`, `fueling/edit/[id]` | `modal` | Abastecimento, Editar abastecimento |
-| `charging/new`, `charging/edit/[id]` | `modal` | Recarga, Editar recarga |
-| `vehicle/new`, `vehicle/edit/[id]` | `modal` | Novo veículo, Editar veículo |
-| `reminder/postpone/[id]` | `modal` | Adiar vencimento |
+| Rota                                 | Apresentação                                                                                                                            | Título                              |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `(tabs)`                             | tela comum, sem cabeçalho                                                                                                               | —                                   |
+| `settings`, `about`                  | push                                                                                                                                    | Ajustes, Sobre o app                |
+| `welcome`                            | `fullScreenModal`, sem cabeçalho                                                                                                        | —                                   |
+| `vehicle-picker`                     | `formSheet` com `sheetAllowedDetents: 'fitToContents'`, alça visível; no Android, `sheetCornerRadius: 28`                               | — (sem cabeçalho)                   |
+| `versions`                           | `formSheet` com `sheetAllowedDetents: [0.6, 1]` (abre em 60% e sobe até a tela toda), alça visível; no Android, `sheetCornerRadius: 28` | — (sem cabeçalho)                   |
+| `expense/[id]`                       | push                                                                                                                                    | Despesa                             |
+| `expense/new`, `expense/edit/[id]`   | `modal`                                                                                                                                 | Nova despesa, Editar despesa        |
+| `fueling/new`, `fueling/edit/[id]`   | `modal`                                                                                                                                 | Abastecimento, Editar abastecimento |
+| `charging/new`, `charging/edit/[id]` | `modal`                                                                                                                                 | Recarga, Editar recarga             |
+| `vehicle/new`, `vehicle/edit/[id]`   | `modal`                                                                                                                                 | Novo veículo, Editar veículo        |
+| `reminder/postpone/[id]`             | `modal`                                                                                                                                 | Adiar vencimento                    |
 
 A opção padrão da Stack é `headerBackButtonDisplayMode: 'minimal'`, que mostra só a seta de voltar. Os modais de formulário põem um botão "Cancelar" (ícone `close`) no `headerLeft`.
 
@@ -62,13 +62,13 @@ As abas usam `NativeTabs` (`expo-router/native-tabs`) nas duas plataformas:
 
 A lista fica em `src/components/navigation/tabs.ts`:
 
-| Aba | Rota | Ícone iOS (SF Symbol) | Ícone Android (Material Symbol) |
-|---|---|---|---|
-| Início | `(home)` | `house.fill` | `home` |
-| Veículos | `vehicles` | `car.fill` | `directions_car` |
-| Despesas | `expenses` | `list.bullet.rectangle.portrait.fill` | `receipt_long` |
-| Vencimentos | `due-dates` | `calendar` | `event` |
-| Relatórios | `reports` | `chart.bar.fill` | `bar_chart` |
+| Aba         | Rota        | Ícone iOS (SF Symbol)                 | Ícone Android (Material Symbol) |
+| ----------- | ----------- | ------------------------------------- | ------------------------------- |
+| Início      | `(home)`    | `house.fill`                          | `home`                          |
+| Veículos    | `vehicles`  | `car.fill`                            | `directions_car`                |
+| Despesas    | `expenses`  | `list.bullet.rectangle.portrait.fill` | `receipt_long`                  |
+| Vencimentos | `due-dates` | `calendar`                            | `event`                         |
+| Relatórios  | `reports`   | `chart.bar.fill`                      | `bar_chart`                     |
 
 Os ícones do Android vêm do `expo-symbols` (tipo `AndroidSymbol`, nomes em snake_case). Os do iOS precisam existir no iOS 16.4 (veja [design-system.md](design-system.md#como-adicionar-um-ícone)).
 
@@ -78,10 +78,10 @@ Cada aba tem uma `Stack` própria com as opções de `useTabStackOptions()` (`sr
 
 Antes do iOS 26 não existe Liquid Glass, e o cabeçalho das abas ficava transparente sobre o conteúdo. Nessas versões, `useTabStackOptions()` acrescenta três opções:
 
-| Opção | Valor |
-|---|---|
-| `headerTransparent` | `true`: o conteúdo rola por baixo do cabeçalho |
-| `headerBlurEffect` | `systemChromeMaterialLight` no tema claro, `systemChromeMaterialDark` no escuro |
+| Opção                         | Valor                                                                                              |
+| ----------------------------- | -------------------------------------------------------------------------------------------------- |
+| `headerTransparent`           | `true`: o conteúdo rola por baixo do cabeçalho                                                     |
+| `headerBlurEffect`            | `systemChromeMaterialLight` no tema claro, `systemChromeMaterialDark` no escuro                    |
 | `headerStyle.backgroundColor` | `bgTranslucent`, o `bg` do app com transparência (veja [design-system.md](design-system.md#cores)) |
 
 - **iOS 26 em diante:** nada muda, e o próprio sistema desenha o cabeçalho com Liquid Glass.
@@ -106,17 +106,17 @@ No Android o FAB é absoluto. Por isso ele deve ser renderizado **fora** do `Scr
   iosIcon="plus"
   label="Nova despesa"
   onPress={() => router.push('/expense/new')}
-/>
+/>;
 ```
 
 ### Botão na barra vertical do iPhone Duo
 
 A partir do iOS 27.1, o sistema pode levar botões do cabeçalho para a barra vertical. Pelo [Tech Talk da Apple](https://developer.apple.com/videos/play/tech-talks/111462/) e por uma [resposta no fórum](https://developer.apple.com/forums/thread/847182), o padrão é:
 
-| Item | Onde fica |
-|---|---|
-| Com ícone | Barra vertical |
-| Só texto | Barra horizontal |
+| Item             | Onde fica        |
+| ---------------- | ---------------- |
+| Com ícone        | Barra vertical   |
+| Só texto         | Barra horizontal |
 | View customizada | Barra horizontal |
 
 - **Use `Stack.Toolbar.Button` com SF Symbol:** `headerRight` e `Stack.Toolbar.View` criam uma view customizada, e o botão fica no topo.

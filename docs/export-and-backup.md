@@ -2,21 +2,21 @@
 
 Como tudo fica no aparelho, o app oferece três saídas e uma entrada de dados:
 
-| Saída ou entrada | Onde fica na interface | Formato |
-|---|---|---|
-| Planilha | Ajustes › Seus dados › Exportar planilha (CSV) | `.csv` para Excel e Numbers em pt-BR |
-| Backup completo | Ajustes › Seus dados › Backup completo (JSON) | `.json` com dados e imagens |
-| Restauração | Ajustes › Seus dados › Restaurar backup | lê o `.json` do backup |
-| Relatório | Relatórios › botão de compartilhar | `.pdf` do que está na tela |
+| Saída ou entrada | Onde fica na interface                         | Formato                              |
+| ---------------- | ---------------------------------------------- | ------------------------------------ |
+| Planilha         | Ajustes › Seus dados › Exportar planilha (CSV) | `.csv` para Excel e Numbers em pt-BR |
+| Backup completo  | Ajustes › Seus dados › Backup completo (JSON)  | `.json` com dados e imagens          |
+| Restauração      | Ajustes › Seus dados › Restaurar backup        | lê o `.json` do backup               |
+| Relatório        | Relatórios › botão de compartilhar             | `.pdf` do que está na tela           |
 
-| Arquivo | Papel |
-|---|---|
-| `src/export/dataTransfer.ts` | CSV, backup, escolha do arquivo e restauração (efeitos: arquivos, compartilhamento) |
-| `src/export/reportPdf.ts` | Gera e compartilha o PDF do relatório |
-| `src/domain/csv.ts` | Monta o CSV (puro, testado) |
-| `src/domain/backup.ts` | Formato do backup, validação e preparo da restauração (puro, testado) |
-| `src/domain/reportHtml.ts` | HTML do relatório, período por extenso e nome do arquivo (puro, testado) |
-| `src/db/repositories/backup.ts` | Lê os dados dos veículos escolhidos e substitui tudo numa transação |
+| Arquivo                         | Papel                                                                               |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
+| `src/export/dataTransfer.ts`    | CSV, backup, escolha do arquivo e restauração (efeitos: arquivos, compartilhamento) |
+| `src/export/reportPdf.ts`       | Gera e compartilha o PDF do relatório                                               |
+| `src/domain/csv.ts`             | Monta o CSV (puro, testado)                                                         |
+| `src/domain/backup.ts`          | Formato do backup, validação e preparo da restauração (puro, testado)               |
+| `src/domain/reportHtml.ts`      | HTML do relatório, período por extenso e nome do arquivo (puro, testado)            |
+| `src/db/repositories/backup.ts` | Lê os dados dos veículos escolhidos e substitui tudo numa transação                 |
 
 ## Escolha dos veículos
 
@@ -111,11 +111,11 @@ Função: `exportReportPdf` (`src/export/reportPdf.ts`).
 
 CSV e JSON são gravados no cache (`Paths.cache`) e abertos na folha de compartilhamento do sistema (`expo-sharing`), com tipo MIME e UTI do iOS:
 
-| Arquivo | MIME | UTI |
-|---|---|---|
-| CSV | `text/csv` | `public.comma-separated-values-text` |
-| JSON | `application/json` | `public.json` |
-| PDF | `application/pdf` | `com.adobe.pdf` |
+| Arquivo | MIME               | UTI                                  |
+| ------- | ------------------ | ------------------------------------ |
+| CSV     | `text/csv`         | `public.comma-separated-values-text` |
+| JSON    | `application/json` | `public.json`                        |
+| PDF     | `application/pdf`  | `com.adobe.pdf`                      |
 
 Se algo falhar, a tela mostra "Não foi possível…" e "Tente de novo." e registra o erro com `console.warn`.
 

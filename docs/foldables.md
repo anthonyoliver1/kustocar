@@ -33,15 +33,15 @@ O design de referência está no projeto "App de despesas do carro", página "Do
 
 ## Telas
 
-| Tela | Layout largo |
-|---|---|
-| Início | Topo (veículo e botões) em largura total e fixo. Embaixo, duas colunas que rolam cada uma por conta própria. À esquerda: gastos do mês, consumo e custo por km. À direita: próximos vencimentos e últimas despesas |
-| Vencimentos | Filtros quebram em linhas. À esquerda: atrasados e próximos 60 dias. À direita: mais adiante |
-| Relatórios | Totais ao lado das barras. Por categoria à esquerda; km rodados e custo por km à direita |
-| Despesas | Lista + detalhe. Tocar numa despesa mostra o detalhe ao lado (`ExpenseDetailContent`), com Excluir, Duplicar e Editar no topo. Sem escolha, mostra a primeira da lista filtrada |
-| Veículos | Lista + detalhe. Tocar escolhe o veículo do painel; "Tornar ativo" troca o ativo. O painel mostra Editar, Remover, quatro números (odômetro, este mês, consumo, custo por km) e os vencimentos em aberto do veículo |
-| Abastecimento e recarga | Dados à esquerda: veículo, odômetro, linhas, detalhes, observações e comprovante. Resumo à direita: total, mistura, etanol × gasolina e resultado. O botão de salvar continua no rodapé |
-| Ajustes | Seções à esquerda (Aparência, Avisos, Seus dados, Sobre o app) e o conteúdo da escolhida à direita. Sobre o app mostra `AboutContent` |
+| Tela                    | Layout largo                                                                                                                                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Início                  | Topo (veículo e botões) em largura total e fixo. Embaixo, duas colunas que rolam cada uma por conta própria. À esquerda: gastos do mês, consumo e custo por km. À direita: próximos vencimentos e últimas despesas  |
+| Vencimentos             | Filtros quebram em linhas. À esquerda: atrasados e próximos 60 dias. À direita: mais adiante                                                                                                                        |
+| Relatórios              | Totais ao lado das barras. Por categoria à esquerda; km rodados e custo por km à direita                                                                                                                            |
+| Despesas                | Lista + detalhe. Tocar numa despesa mostra o detalhe ao lado (`ExpenseDetailContent`), com Excluir, Duplicar e Editar no topo. Sem escolha, mostra a primeira da lista filtrada                                     |
+| Veículos                | Lista + detalhe. Tocar escolhe o veículo do painel; "Tornar ativo" troca o ativo. O painel mostra Editar, Remover, quatro números (odômetro, este mês, consumo, custo por km) e os vencimentos em aberto do veículo |
+| Abastecimento e recarga | Dados à esquerda: veículo, odômetro, linhas, detalhes, observações e comprovante. Resumo à direita: total, mistura, etanol × gasolina e resultado. O botão de salvar continua no rodapé                             |
+| Ajustes                 | Seções à esquerda (Aparência, Avisos, Seus dados, Sobre o app) e o conteúdo da escolhida à direita. Sobre o app mostra `AboutContent`                                                                               |
 
 Na horizontal, as telas de lista + detalhe dão um pouco mais de largura ao detalhe (0,8 : 1,2), como no design.
 

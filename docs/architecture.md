@@ -14,22 +14,22 @@ Toda a interface está em português do Brasil.
 
 ## Stack
 
-| Área | Biblioteca |
-|---|---|
-| Framework | `expo` ~58.1, `react-native` 0.88, `react` 19.3 |
-| Navegação | `expo-router` (rotas por arquivo), abas nativas `expo-router/native-tabs`, `react-native-screens` |
-| Banco de dados | `expo-sqlite` + `drizzle-orm` (consultas e `useLiveQuery`), `drizzle-kit` (migrações) |
-| Estado global | `zustand` com `persist`, gravado no `expo-sqlite/kv-store` |
-| Formulários | `react-hook-form` + `zod` 4 (`@hookform/resolvers/zod`) |
-| Datas | `date-fns` 4 com locale `pt-BR` |
-| UI nativa | `@expo/ui` (menu SwiftUI no iOS e Jetpack Compose no Android), `expo-symbols` |
-| Ícones | `expo-symbols`: SF Symbols no iOS e Material Symbols no Android, nas telas e nas abas |
-| Fontes | `@expo-google-fonts/inter` e `@expo-google-fonts/space-grotesk` |
-| Gráficos | `react-native-svg` (barras mensais) |
-| Arquivos | `expo-file-system`, `expo-document-picker`, `expo-image-picker`, `expo-sharing`, `expo-print` |
-| Avisos | `expo-notifications` (só notificações locais) |
-| Orientação | `expo-screen-orientation` no Android (gira só em tela grande, veja [foldables.md](foldables.md)) |
-| Testes | `jest` + `jest-expo`, `@testing-library/react-native` |
+| Área           | Biblioteca                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------- |
+| Framework      | `expo` ~58.1, `react-native` 0.88, `react` 19.3                                                   |
+| Navegação      | `expo-router` (rotas por arquivo), abas nativas `expo-router/native-tabs`, `react-native-screens` |
+| Banco de dados | `expo-sqlite` + `drizzle-orm` (consultas e `useLiveQuery`), `drizzle-kit` (migrações)             |
+| Estado global  | `zustand` com `persist`, gravado no `expo-sqlite/kv-store`                                        |
+| Formulários    | `react-hook-form` + `zod` 4 (`@hookform/resolvers/zod`)                                           |
+| Datas          | `date-fns` 4 com locale `pt-BR`                                                                   |
+| UI nativa      | `@expo/ui` (menu SwiftUI no iOS e Jetpack Compose no Android), `expo-symbols`                     |
+| Ícones         | `expo-symbols`: SF Symbols no iOS e Material Symbols no Android, nas telas e nas abas             |
+| Fontes         | `@expo-google-fonts/inter` e `@expo-google-fonts/space-grotesk`                                   |
+| Gráficos       | `react-native-svg` (barras mensais)                                                               |
+| Arquivos       | `expo-file-system`, `expo-document-picker`, `expo-image-picker`, `expo-sharing`, `expo-print`     |
+| Avisos         | `expo-notifications` (só notificações locais)                                                     |
+| Orientação     | `expo-screen-orientation` no Android (gira só em tela grande, veja [foldables.md](foldables.md))  |
+| Testes         | `jest` + `jest-expo`, `@testing-library/react-native`                                             |
 
 ## Pastas
 
@@ -103,7 +103,7 @@ flowchart TD
    - em desenvolvimento (`__DEV__`), cria os dados de exemplo se o banco estiver vazio (`seedIfEmpty`);
    - sempre reagenda os avisos (`syncReminderNotifications`);
    - apaga as imagens sem uso (`cleanUnusedImages`).
-   O layout também trata o toque nos avisos de vencimento (`useReminderNotificationTaps`) e aplica a regra de orientação (`useOrientationPolicy`).
+     O layout também trata o toque nos avisos de vencimento (`useReminderNotificationTaps`) e aplica a regra de orientação (`useOrientationPolicy`).
 5. Com fontes e banco prontos, esconde a splash. Se a migração falhar, mostra a mensagem de erro no lugar do app.
 6. Monta o `ThemeProvider` do React Navigation com as cores e fontes do app e a `Stack` raiz (veja [navigation.md](navigation.md)).
 
