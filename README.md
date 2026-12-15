@@ -22,16 +22,16 @@ O histórico de cada versão está no [CHANGELOG.md](CHANGELOG.md).
 
 ## Stack
 
-| Área | Biblioteca |
-|---|---|
-| Framework | Expo SDK 58, React Native 0.88, React 19, TypeScript |
-| Navegação | Expo Router, com abas nativas |
-| Dados | `expo-sqlite` + Drizzle ORM (migrações em `drizzle/`) |
-| Estado | Zustand, persistido no `expo-sqlite/kv-store` |
-| Formulários | React Hook Form + Zod |
-| Gráficos | `react-native-svg` |
-| Avisos | `expo-notifications` (só notificações locais) |
-| Testes | Jest com `jest-expo` e Testing Library |
+| Área        | Biblioteca                                            |
+| ----------- | ----------------------------------------------------- |
+| Framework   | Expo SDK 58, React Native 0.88, React 19, TypeScript  |
+| Navegação   | Expo Router, com abas nativas                         |
+| Dados       | `expo-sqlite` + Drizzle ORM (migrações em `drizzle/`) |
+| Estado      | Zustand, persistido no `expo-sqlite/kv-store`         |
+| Formulários | React Hook Form + Zod                                 |
+| Gráficos    | `react-native-svg`                                    |
+| Avisos      | `expo-notifications` (só notificações locais)         |
+| Testes      | Jest com `jest-expo` e Testing Library                |
 
 A lista completa e as convenções estão em [docs/architecture.md](docs/architecture.md).
 
@@ -71,16 +71,16 @@ O app usa módulos nativos que não vêm no Expo Go, então precisa de uma devel
 
 ## Comandos
 
-| Comando | Para quê |
-|---|---|
-| `pnpm start` | Servidor de desenvolvimento para a development build |
-| `pnpm ios` / `pnpm android` | Compila e instala a development build |
-| `pnpm lint` | ESLint (configuração do Expo) |
-| `pnpm typecheck` | TypeScript sem gerar arquivos |
-| `pnpm test` | Testes com Jest |
-| `pnpm db:generate` | Gera a migração a partir de `src/db/schema.ts` |
-| `pnpm build:native` | Aplica o `app.json` às pastas `ios/` e `android/` existentes, sem apagá-las |
-| `pnpm exec expo install <pacote>` | Instala um pacote na versão compatível com o SDK |
+| Comando                           | Para quê                                                                    |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| `pnpm start`                      | Servidor de desenvolvimento para a development build                        |
+| `pnpm ios` / `pnpm android`       | Compila e instala a development build                                       |
+| `pnpm lint`                       | ESLint (configuração do Expo)                                               |
+| `pnpm typecheck`                  | TypeScript sem gerar arquivos                                               |
+| `pnpm test`                       | Testes com Jest                                                             |
+| `pnpm db:generate`                | Gera a migração a partir de `src/db/schema.ts`                              |
+| `pnpm build:native`               | Aplica o `app.json` às pastas `ios/` e `android/` existentes, sem apagá-las |
+| `pnpm exec expo install <pacote>` | Instala um pacote na versão compatível com o SDK                            |
 
 Rode lint, typecheck e testes antes de considerar uma tarefa pronta.
 
