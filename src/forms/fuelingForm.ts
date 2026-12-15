@@ -44,13 +44,25 @@ export const fuelingFormSchema = z
   .superRefine((values, ctx) => {
     values.lines.forEach((line, index) => {
       if ((parseMilli(line.price) ?? 0) <= 0) {
-        ctx.addIssue({ code: 'custom', path: ['lines', index, 'price'], message: 'Informe o preço.' });
+        ctx.addIssue({
+          code: 'custom',
+          path: ['lines', index, 'price'],
+          message: 'Informe o preço.',
+        });
       }
       if (values.mode === 'liters' && (parseDecimal(line.quantity) ?? 0) <= 0) {
-        ctx.addIssue({ code: 'custom', path: ['lines', index, 'quantity'], message: 'Informe a quantidade.' });
+        ctx.addIssue({
+          code: 'custom',
+          path: ['lines', index, 'quantity'],
+          message: 'Informe a quantidade.',
+        });
       }
       if (values.mode === 'amount' && (parseCents(line.amount) ?? 0) <= 0) {
-        ctx.addIssue({ code: 'custom', path: ['lines', index, 'amount'], message: 'Informe o valor pago.' });
+        ctx.addIssue({
+          code: 'custom',
+          path: ['lines', index, 'amount'],
+          message: 'Informe o valor pago.',
+        });
       }
     });
     if (values.discount.trim() !== '' && parseCents(values.discount) === null) {
@@ -72,7 +84,11 @@ export function fuelLinesFromForm(mode: FuelingMode, lines: readonly FuelLineInp
     if (!price) return [];
     const amount = parseCents(line.amount);
     const quantity =
-      mode === 'liters' ? parseDecimal(line.quantity) : amount === null ? null : litersFromAmount(amount, price);
+      mode === 'liters'
+        ? parseDecimal(line.quantity)
+        : amount === null
+          ? null
+          : litersFromAmount(amount, price);
     if (!quantity) return [];
     return [{ fuelType: line.fuelType, quantity, pricePerUnitMilli: price }];
   });
@@ -86,7 +102,10 @@ export function emptyFuelLine(fuelType: EnergyType): FuelLineInput {
  * Linhas ao passar para outro veículo: as de combustível aceito (`fuels`) ficam como estão. As
  * outras ficam em branco, no primeiro aceito: o preço e a quantidade eram de outro combustível.
  */
-export function linesForFuels(lines: readonly FuelLineInput[], fuels: readonly EnergyType[]): FuelLineInput[] {
+export function linesForFuels(
+  lines: readonly FuelLineInput[],
+  fuels: readonly EnergyType[],
+): FuelLineInput[] {
   return lines.map((line) =>
     fuels.includes(line.fuelType) ? line : emptyFuelLine(fuels[0] ?? 'gasolina_comum'),
   );
@@ -117,7 +136,11 @@ export function duplicateFuelingValues(
 }
 
 /** Valores do formulário a partir de um abastecimento salvo (modo edição). */
-export function fuelingToFormValues(expense: Expense, fueling: Fueling, lines: FuelingLine[]): FuelingFormInput {
+export function fuelingToFormValues(
+  expense: Expense,
+  fueling: Fueling,
+  lines: FuelingLine[],
+): FuelingFormInput {
   return {
     vehicleId: expense.vehicleId,
     odometerKm: expense.odometerKm === null ? '' : String(expense.odometerKm),

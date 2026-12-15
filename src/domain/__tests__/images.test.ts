@@ -22,24 +22,34 @@ describe('unusedImageNames', () => {
   it('mantém o arquivo em uso com espaço, acento ou símbolo no nome', () => {
     const names = ['1-minha foto.jpg', '2-caminhão.jpg', '3-nota #1.jpg', '4-100%.jpg'];
     const referenced = names.map((name) => `${folder}/${encodeURIComponent(name)}`);
-    expect(unusedImageNames([...names, '5-outra foto.jpg'], referenced)).toEqual(['5-outra foto.jpg']);
+    expect(unusedImageNames([...names, '5-outra foto.jpg'], referenced)).toEqual([
+      '5-outra foto.jpg',
+    ]);
   });
 
   it('decodifica uma vez só: o nome do arquivo pode ter "%20" (backup restaurado)', () => {
     const files = ['1-minha%20foto.jpg', '1-minha foto.jpg'];
-    expect(unusedImageNames(files, [`${folder}/1-minha%2520foto.jpg`])).toEqual(['1-minha foto.jpg']);
+    expect(unusedImageNames(files, [`${folder}/1-minha%2520foto.jpg`])).toEqual([
+      '1-minha foto.jpg',
+    ]);
   });
 
   it('trata como iguais as duas formas Unicode do mesmo acento', () => {
     const composed = '1-caminhão.jpg'.normalize('NFC');
     const decomposed = composed.normalize('NFD');
     expect(decomposed).not.toBe(composed);
-    expect(unusedImageNames([decomposed], [`${folder}/${encodeURIComponent(composed)}`])).toEqual([]);
-    expect(unusedImageNames([composed], [`${folder}/${encodeURIComponent(decomposed)}`])).toEqual([]);
+    expect(unusedImageNames([decomposed], [`${folder}/${encodeURIComponent(composed)}`])).toEqual(
+      [],
+    );
+    expect(unusedImageNames([composed], [`${folder}/${encodeURIComponent(decomposed)}`])).toEqual(
+      [],
+    );
   });
 
   it('com "%" solto na URI, compara o nome como está', () => {
-    expect(unusedImageNames(['1-100%.jpg', '2-antiga.jpg'], [`${folder}/1-100%.jpg`])).toEqual(['2-antiga.jpg']);
+    expect(unusedImageNames(['1-100%.jpg', '2-antiga.jpg'], [`${folder}/1-100%.jpg`])).toEqual([
+      '2-antiga.jpg',
+    ]);
   });
 
   it('sem registros, todos os arquivos estão sem uso', () => {

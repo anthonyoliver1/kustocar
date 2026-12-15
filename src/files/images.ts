@@ -47,7 +47,12 @@ export function cleanUnusedImages() {
     const folder = imagesFolder();
     if (!folder.exists) return;
     const files = folder.list().filter((entry) => entry instanceof File);
-    const unused = new Set(unusedImageNames(files.map((file) => file.name), referencedImageUris()));
+    const unused = new Set(
+      unusedImageNames(
+        files.map((file) => file.name),
+        referencedImageUris(),
+      ),
+    );
     for (const file of files) {
       if (unused.has(file.name)) file.delete();
     }

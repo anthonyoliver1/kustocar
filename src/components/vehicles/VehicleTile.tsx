@@ -25,7 +25,14 @@ export function VehicleTile({ vehicle, color = 'primary', background, size }: Ve
   const { photoUri } = vehicle;
 
   if (!photoUri || photoUri === failedUri) {
-    return <IconTile icon={vehicleIcons[vehicle.type]} color={color} background={background} size={size} />;
+    return (
+      <IconTile
+        icon={vehicleIcons[vehicle.type]}
+        color={color}
+        background={background}
+        size={size}
+      />
+    );
   }
 
   return (

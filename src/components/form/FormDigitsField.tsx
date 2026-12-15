@@ -39,7 +39,14 @@ function FormDigitsField<T extends FieldValues, TOutput extends FieldValues>({
 export function FormPriceField<T extends FieldValues, TOutput extends FieldValues>(
   props: Omit<FormDigitsFieldProps<T, TOutput>, 'format' | 'maxDigits' | 'placeholder'>,
 ) {
-  return <FormDigitsField {...props} format={maskMoney} maxDigits={MAX_MONEY_DIGITS} placeholder="0,00" />;
+  return (
+    <FormDigitsField
+      {...props}
+      format={maskMoney}
+      maxDigits={MAX_MONEY_DIGITS}
+      placeholder="0,00"
+    />
+  );
 }
 
 /** Odômetro com ponto de milhar (4-8-3-2-0 → 48.320). */

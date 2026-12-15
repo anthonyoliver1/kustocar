@@ -20,9 +20,23 @@ export function ImageField({ label, uri, onChange, variant = 'button' }: ImageFi
   const { colors } = useTheme();
   const choose = () => {
     Alert.alert(label, undefined, [
-      { text: 'Tirar foto', onPress: () => pick('camera').then((result) => result && onChange(result)) },
-      { text: 'Escolher da galeria', onPress: () => pick('library').then((result) => result && onChange(result)) },
-      ...(variant === 'tile' && uri ? [{ text: 'Remover foto', style: 'destructive' as const, onPress: () => onChange(null) }] : []),
+      {
+        text: 'Tirar foto',
+        onPress: () => pick('camera').then((result) => result && onChange(result)),
+      },
+      {
+        text: 'Escolher da galeria',
+        onPress: () => pick('library').then((result) => result && onChange(result)),
+      },
+      ...(variant === 'tile' && uri
+        ? [
+            {
+              text: 'Remover foto',
+              style: 'destructive' as const,
+              onPress: () => onChange(null),
+            },
+          ]
+        : []),
       { text: 'Cancelar', style: 'cancel' },
     ]);
   };
@@ -48,7 +62,11 @@ export function ImageField({ label, uri, onChange, variant = 'button' }: ImageFi
     <View style={styles.field}>
       {uri ? (
         <>
-          <Image source={{ uri: currentImageUri(uri) }} style={styles.preview} accessibilityLabel={label} />
+          <Image
+            source={{ uri: currentImageUri(uri) }}
+            style={styles.preview}
+            accessibilityLabel={label}
+          />
           <View style={styles.actions}>
             <View style={styles.flex}>
               <Button label="Trocar" variant="secondary" onPress={choose} />
@@ -75,7 +93,9 @@ async function pick(source: 'camera' | 'library'): Promise<string | null> {
   }
   const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 0.7 };
   const result =
-    source === 'camera' ? await ImagePicker.launchCameraAsync(options) : await ImagePicker.launchImageLibraryAsync(options);
+    source === 'camera'
+      ? await ImagePicker.launchCameraAsync(options)
+      : await ImagePicker.launchImageLibraryAsync(options);
   const asset = result.canceled ? undefined : result.assets[0];
   if (!asset) return null;
 

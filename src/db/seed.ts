@@ -63,8 +63,17 @@ export function seedIfEmpty() {
           { fuelType: 'gasolina_comum' as const, quantity: 20, pricePerUnitMilli: 6290 },
           { fuelType: 'etanol' as const, quantity: 15, pricePerUnitMilli: 4190 },
         ]
-      : [{ fuelType: 'gasolina_comum' as const, quantity: partial ? 15 : 34 + (i % 3), pricePerUnitMilli: 6190 + i * 10 }];
-    const amountCents = lines.reduce((sum, line) => sum + Math.round((line.quantity * line.pricePerUnitMilli) / 10), 0);
+      : [
+          {
+            fuelType: 'gasolina_comum' as const,
+            quantity: partial ? 15 : 34 + (i % 3),
+            pricePerUnitMilli: 6190 + i * 10,
+          },
+        ];
+    const amountCents = lines.reduce(
+      (sum, line) => sum + Math.round((line.quantity * line.pricePerUnitMilli) / 10),
+      0,
+    );
     createFueling({
       category: 'combustivel',
       expense: {

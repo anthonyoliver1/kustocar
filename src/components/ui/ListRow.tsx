@@ -20,7 +20,15 @@ type ListRowProps = {
   chevron?: boolean;
 };
 
-export function ListRow({ title, subtitle, leading, trailing, onPress, selected, chevron = !!onPress }: ListRowProps) {
+export function ListRow({
+  title,
+  subtitle,
+  leading,
+  trailing,
+  onPress,
+  selected,
+  chevron = !!onPress,
+}: ListRowProps) {
   const { colors } = useTheme();
 
   return (

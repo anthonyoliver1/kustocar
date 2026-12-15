@@ -1,20 +1,38 @@
-import { isInPeriod, kmInPeriod, monthToDate, percentChange, samePeriodPreviousMonth } from '../period';
+import {
+  isInPeriod,
+  kmInPeriod,
+  monthToDate,
+  percentChange,
+  samePeriodPreviousMonth,
+} from '../period';
 
 describe('períodos', () => {
   it('mês até hoje vai do dia 1 até hoje', () => {
-    expect(monthToDate(new Date(2026, 10, 26))).toEqual({ start: '2026-11-01', end: '2026-11-27' });
+    expect(monthToDate(new Date(2026, 10, 26))).toEqual({
+      start: '2026-11-01',
+      end: '2026-11-27',
+    });
   });
 
   it('mesmo período do mês anterior vai até o mesmo dia', () => {
-    expect(samePeriodPreviousMonth(new Date(2026, 10, 26))).toEqual({ start: '2026-10-01', end: '2026-10-27' });
+    expect(samePeriodPreviousMonth(new Date(2026, 10, 26))).toEqual({
+      start: '2026-10-01',
+      end: '2026-10-27',
+    });
   });
 
   it('limita ao último dia quando o mês anterior é mais curto', () => {
-    expect(samePeriodPreviousMonth(new Date(2026, 2, 31))).toEqual({ start: '2026-02-01', end: '2026-03-01' });
+    expect(samePeriodPreviousMonth(new Date(2026, 2, 31))).toEqual({
+      start: '2026-02-01',
+      end: '2026-03-01',
+    });
   });
 
   it('virada de ano', () => {
-    expect(samePeriodPreviousMonth(new Date(2027, 0, 10))).toEqual({ start: '2026-12-01', end: '2026-12-11' });
+    expect(samePeriodPreviousMonth(new Date(2027, 0, 10))).toEqual({
+      start: '2026-12-01',
+      end: '2026-12-11',
+    });
   });
 
   it('compara datas com hora com o intervalo', () => {

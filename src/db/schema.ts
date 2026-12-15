@@ -45,10 +45,7 @@ export type PaymentMethod = (typeof paymentMethods)[number];
 export type ReminderKind = (typeof reminderKinds)[number];
 export type ReminderStatus = (typeof reminderStatuses)[number];
 
-const createdAt = () =>
-  text('created_at')
-    .notNull()
-    .default(sql`(CURRENT_TIMESTAMP)`);
+const createdAt = () => text('created_at').notNull().default(sql`(CURRENT_TIMESTAMP)`);
 
 export const vehicles = sqliteTable('vehicles', {
   id: integer('id').primaryKey({ autoIncrement: true }),

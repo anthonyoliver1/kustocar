@@ -1,40 +1,36 @@
-import { useLiveQuery } from "drizzle-orm/expo-sqlite";
-import { router } from "expo-router";
-import { useMemo, useState } from "react";
-import { Alert, ScrollView, StyleSheet, View } from "react-native";
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { router } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
-import { ScreenAction } from "@/components/navigation/ScreenAction";
-import { MonthComparison } from "@/components/reports/MonthComparison";
-import { MonthlyBarChart } from "@/components/reports/MonthlyBarChart";
-import { Card } from "@/components/ui/Card";
-import { Chip } from "@/components/ui/Chip";
-import { Columns } from "@/components/ui/Columns";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { MoneyText } from "@/components/ui/MoneyText";
-import { ProgressBar } from "@/components/ui/ProgressBar";
-import { Screen } from "@/components/ui/Screen";
-import { SegmentedControl } from "@/components/ui/SegmentedControl";
-import { Text } from "@/components/ui/Text";
-import { expensesQuery } from "@/db/repositories/expenses";
-import type { Vehicle } from "@/db/schema";
-import { groupColors, groupLabels } from "@/domain/categories";
-import { formatKm, formatPercent } from "@/domain/format";
-import { vehicleName } from "@/domain/labels";
-import { reportPeriodLabel } from "@/domain/reportHtml";
-import {
-  buildReport,
-  compareMonth,
-  type ReportMonths,
-} from "@/domain/reports";
-import { exportReportPdf } from "@/export/reportPdf";
-import { useActiveVehicle } from "@/hooks/useActiveVehicle";
-import { useIsWide } from "@/hooks/useLayout";
-import { fonts, spacing, typography } from "@/theme/tokens";
+import { ScreenAction } from '@/components/navigation/ScreenAction';
+import { MonthComparison } from '@/components/reports/MonthComparison';
+import { MonthlyBarChart } from '@/components/reports/MonthlyBarChart';
+import { Card } from '@/components/ui/Card';
+import { Chip } from '@/components/ui/Chip';
+import { Columns } from '@/components/ui/Columns';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { MoneyText } from '@/components/ui/MoneyText';
+import { ProgressBar } from '@/components/ui/ProgressBar';
+import { Screen } from '@/components/ui/Screen';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
+import { Text } from '@/components/ui/Text';
+import { expensesQuery } from '@/db/repositories/expenses';
+import type { Vehicle } from '@/db/schema';
+import { groupColors, groupLabels } from '@/domain/categories';
+import { formatKm, formatPercent } from '@/domain/format';
+import { vehicleName } from '@/domain/labels';
+import { reportPeriodLabel } from '@/domain/reportHtml';
+import { buildReport, compareMonth, type ReportMonths } from '@/domain/reports';
+import { exportReportPdf } from '@/export/reportPdf';
+import { useActiveVehicle } from '@/hooks/useActiveVehicle';
+import { useIsWide } from '@/hooks/useLayout';
+import { fonts, spacing, typography } from '@/theme/tokens';
 
 const periodOptions = [
-  { value: "3", label: "3 meses" },
-  { value: "6", label: "6 meses" },
-  { value: "12", label: "12 meses" },
+  { value: '3', label: '3 meses' },
+  { value: '6', label: '6 meses' },
+  { value: '12', label: '12 meses' },
 ] as const satisfies readonly { value: `${ReportMonths}`; label: string }[];
 
 export default function RelatoriosScreen() {
@@ -42,14 +38,11 @@ export default function RelatoriosScreen() {
   const wide = useIsWide();
   // Veículo do relatório: começa no ativo e troca pelos chips, sem mudar o veículo ativo.
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const vehicle =
-    vehicles.find((item) => item.id === selectedId) ?? activeVehicle;
+  const vehicle = vehicles.find((item) => item.id === selectedId) ?? activeVehicle;
   const today = useMemo(() => new Date(), []);
-  const [period, setPeriod] = useState<`${ReportMonths}`>("6");
+  const [period, setPeriod] = useState<`${ReportMonths}`>('6');
   // Sem veículo, a consulta usa um id que não existe e volta vazia.
-  const { data: expenses } = useLiveQuery(expensesQuery(vehicle?.id ?? -1), [
-    vehicle?.id,
-  ]);
+  const { data: expenses } = useLiveQuery(expensesQuery(vehicle?.id ?? -1), [vehicle?.id]);
   const months = Number(period) as ReportMonths;
   const report = buildReport(expenses, today, months);
 
@@ -57,18 +50,15 @@ export default function RelatoriosScreen() {
   const confirmExport = (current: Vehicle) => {
     const vehicleLabel = `${vehicleName(current)} · ${current.plate}`;
     Alert.alert(
-      "Exportar relatório em PDF?",
+      'Exportar relatório em PDF?',
       `Será exportado o que você está vendo na tela: ${vehicleLabel}, últimos ${months} meses (${reportPeriodLabel(report)}).\n\nPara exportar todos os dados, vá em Início › Ajustes (engrenagem no topo) › Seus dados.`,
       [
-        { text: "Cancelar", style: "cancel" },
+        { text: 'Cancelar', style: 'cancel' },
         {
-          text: "Exportar",
+          text: 'Exportar',
           onPress: () => {
             exportReportPdf({ vehicleLabel, months, report }).catch(() =>
-              Alert.alert(
-                "Não foi possível exportar",
-                "Tente de novo em instantes.",
-              ),
+              Alert.alert('Não foi possível exportar', 'Tente de novo em instantes.'),
             );
           },
         },
@@ -118,9 +108,9 @@ export default function RelatoriosScreen() {
             title="Sem relatórios ainda"
             description="Cadastre um veículo e lance despesas para ver os gastos por mês e por categoria."
             action={{
-              label: "Cadastrar veículo",
-              icon: "add",
-              onPress: () => router.push("/vehicle/new"),
+              label: 'Cadastrar veículo',
+              icon: 'add',
+              onPress: () => router.push('/vehicle/new'),
             }}
           />
         )}
@@ -169,11 +159,7 @@ function Report({
           {vehicleName(vehicle)}
         </Text>
       ) : null}
-      <SegmentedControl
-        options={periodOptions}
-        value={period}
-        onChange={onPeriodChange}
-      />
+      <SegmentedControl options={periodOptions} value={period} onChange={onPeriodChange} />
 
       {report.totalCents === 0 ? (
         <EmptyState
@@ -182,12 +168,7 @@ function Report({
           description={`${vehicleName(vehicle)} não tem gastos nos últimos ${period} meses. Escolha um período maior ou lance uma despesa.`}
         />
       ) : (
-        <ReportContent
-          report={report}
-          expenses={expenses}
-          today={today}
-          wide={wide}
-        />
+        <ReportContent report={report} expenses={expenses} today={today} wide={wide} />
       )}
     </>
   );
@@ -211,18 +192,13 @@ function ReportContent({
 }) {
   // Nenhum mês começa selecionado. Ao trocar de período, um mês que saiu do gráfico deixa de valer.
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
-  const selected =
-    report.monthly.find((month) => month.key === selectedKey) ?? null;
-  const comparison = selected
-    ? compareMonth(expenses, selected.key, today)
-    : null;
+  const selected = report.monthly.find((month) => month.key === selectedKey) ?? null;
+  const comparison = selected ? compareMonth(expenses, selected.key, today) : null;
   const chart = (
     <MonthlyBarChart
       months={report.monthly}
       selectedKey={selected?.key ?? null}
-      onSelect={(key) =>
-        setSelectedKey((current) => (current === key ? null : key))
-      }
+      onSelect={(key) => setSelectedKey((current) => (current === key ? null : key))}
     />
   );
 
@@ -232,21 +208,13 @@ function ReportContent({
         <Text variant="caption" color="textMuted">
           Total no período
         </Text>
-        <MoneyText
-          cents={report.totalCents}
-          variant="heading"
-          style={styles.total}
-        />
+        <MoneyText cents={report.totalCents} variant="heading" style={styles.total} />
       </View>
       <View style={wide ? undefined : styles.flex}>
         <Text variant="caption" color="textMuted">
           Média mensal
         </Text>
-        <MoneyText
-          cents={report.averageCents}
-          variant="heading"
-          style={styles.total}
-        />
+        <MoneyText cents={report.averageCents} variant="heading" style={styles.total} />
       </View>
     </>
   );
@@ -290,11 +258,7 @@ function ReportContent({
                       <Text variant="caption" color="textMuted">
                         {formatPercent(item.share * 100)}
                       </Text>
-                      <MoneyText
-                        cents={item.cents}
-                        variant="label"
-                        style={styles.value}
-                      />
+                      <MoneyText cents={item.cents} variant="label" style={styles.value} />
                     </View>
                     <ProgressBar
                       value={item.share}
@@ -315,9 +279,7 @@ function ReportContent({
                 <Text variant="caption" color="textMuted">
                   Km rodados
                 </Text>
-                <Text variant="heading">
-                  {report.km === null ? "—" : formatKm(report.km)}
-                </Text>
+                <Text variant="heading">{report.km === null ? '—' : formatKm(report.km)}</Text>
               </Card>
             </View>
             <View style={styles.flex}>
@@ -347,8 +309,8 @@ const styles = StyleSheet.create({
   },
   contentWide: { paddingHorizontal: spacing.xxl },
   summaryWide: {
-    flexDirection: "row",
-    alignItems: "flex-end",
+    flexDirection: 'row',
+    alignItems: 'flex-end',
     gap: spacing.xl,
   },
   totalsWide: { width: 170, gap: spacing.md },
@@ -357,13 +319,13 @@ const styles = StyleSheet.create({
   chipScroll: { marginHorizontal: -spacing.lg, flexGrow: 0 },
   chips: { gap: spacing.sm, paddingHorizontal: spacing.lg },
   total: { fontFamily: fonts.groteskBold, fontSize: 26, lineHeight: 32 },
-  row: { flexDirection: "row", gap: spacing.md },
+  row: { flexDirection: 'row', gap: spacing.md },
   category: { gap: spacing.sm, paddingVertical: spacing.md },
   categoryHeader: {
-    flexDirection: "row",
-    alignItems: "baseline",
+    flexDirection: 'row',
+    alignItems: 'baseline',
     gap: spacing.sm,
   },
-  value: { minWidth: 92, textAlign: "right" },
-  hint: { textAlign: "center" },
+  value: { minWidth: 92, textAlign: 'right' },
+  hint: { textAlign: 'center' },
 });

@@ -8,9 +8,16 @@ import { IconButton } from '@/components/ui/IconButton';
 import { Screen } from '@/components/ui/Screen';
 import { createExpense, expenseItemsQuery, expenseQuery } from '@/db/repositories/expenses';
 import { nextReminderFor } from '@/domain/reminders';
-import { duplicateExpenseValues, emptyExpenseForm, type ExpenseFormOutput } from '@/forms/expenseForm';
+import {
+  duplicateExpenseValues,
+  emptyExpenseForm,
+  type ExpenseFormOutput,
+} from '@/forms/expenseForm';
 import { useActiveVehicle } from '@/hooks/useActiveVehicle';
-import { saveWithKmNotices, syncReminderNotifications } from '@/notifications/reminderNotifications';
+import {
+  saveWithKmNotices,
+  syncReminderNotifications,
+} from '@/notifications/reminderNotifications';
 
 /**
  * Nova despesa, no veículo ativo (dá para trocar no formulário quando há mais de um). Com
@@ -32,7 +39,11 @@ export default function NewExpenseScreen() {
     saveWithKmNotices(vehicle.id, () =>
       createExpense(
         // Pagamento e observações não estão no formulário: a cópia mantém os da original.
-        { ...expense, paymentMethod: source?.expense.paymentMethod, notes: source?.expense.notes },
+        {
+          ...expense,
+          paymentMethod: source?.expense.paymentMethod,
+          notes: source?.expense.notes,
+        },
         items,
         nextReminder ? nextReminderFor(expense, nextReminder, vehicle.odometerKm) : null,
       ),
@@ -45,7 +56,9 @@ export default function NewExpenseScreen() {
     <Screen>
       <Stack.Screen
         options={{
-          headerLeft: () => <IconButton icon="close" accessibilityLabel="Fechar" onPress={() => router.back()} />,
+          headerLeft: () => (
+            <IconButton icon="close" accessibilityLabel="Fechar" onPress={() => router.back()} />
+          ),
         }}
       />
       {activeVehicle ? (
@@ -69,7 +82,11 @@ export default function NewExpenseScreen() {
           icon="directions_car"
           title="Nenhum veículo cadastrado"
           description="Cadastre um veículo antes de lançar despesas."
-          action={{ label: 'Cadastrar veículo', icon: 'add', onPress: () => router.replace('/vehicle/new') }}
+          action={{
+            label: 'Cadastrar veículo',
+            icon: 'add',
+            onPress: () => router.replace('/vehicle/new'),
+          }}
         />
       )}
     </Screen>

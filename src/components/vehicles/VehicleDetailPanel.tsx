@@ -21,7 +21,8 @@ import { VehicleTile } from './VehicleTile';
 
 /** Ano, placa e motorização (exceto combustão), como no card do celular. */
 function vehicleMeta(vehicle: Vehicle): string {
-  const powertrain = vehicle.powertrain === 'combustao' ? '' : ` · ${powertrainLabels[vehicle.powertrain]}`;
+  const powertrain =
+    vehicle.powertrain === 'combustao' ? '' : ` · ${powertrainLabels[vehicle.powertrain]}`;
   return `${vehicle.yearManufacture}/${vehicle.yearModel} · ${vehicle.plate}${powertrain}`;
 }
 
@@ -103,7 +104,9 @@ export function VehicleDetailPanel({
   return (
     <>
       <View style={styles.titleRow}>
-        {vehicle.photoUri ? <VehicleTile vehicle={vehicle} background="surface2" size={96} /> : null}
+        {vehicle.photoUri ? (
+          <VehicleTile vehicle={vehicle} background="surface2" size={96} />
+        ) : null}
         <View style={styles.titleBlock}>
           <Text variant="heading">{vehicleName(vehicle)}</Text>
           <Text variant="caption" color="textMuted">
@@ -128,10 +131,18 @@ export function VehicleDetailPanel({
       </View>
       <View style={styles.stats}>
         <Stat label="Consumo">
-          <ConsumptionText powertrain={vehicle.powertrain} consumption={consumption} variant="heading" />
+          <ConsumptionText
+            powertrain={vehicle.powertrain}
+            consumption={consumption}
+            variant="heading"
+          />
         </Stat>
         <Stat label="Custo por km">
-          {costPerKmCents === null ? <Text variant="heading">—</Text> : <MoneyText cents={costPerKmCents} variant="heading" />}
+          {costPerKmCents === null ? (
+            <Text variant="heading">—</Text>
+          ) : (
+            <MoneyText cents={costPerKmCents} variant="heading" />
+          )}
         </Stat>
       </View>
 

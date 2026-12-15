@@ -20,7 +20,15 @@ export function IconTile({ icon, color, background = 'surface2', size = 40 }: Ic
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[styles.tile, { width: size, height: size, borderRadius: size * 0.3, backgroundColor: colors[background] }]}
+      style={[
+        styles.tile,
+        {
+          width: size,
+          height: size,
+          borderRadius: size * 0.3,
+          backgroundColor: colors[background],
+        },
+      ]}
     >
       <Icon name={icon} size={size / 2} color={colors[color]} />
     </View>

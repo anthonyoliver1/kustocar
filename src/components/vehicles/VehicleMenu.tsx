@@ -5,7 +5,14 @@ import {
   RNHostView,
   Text as ComposeText,
 } from '@expo/ui/jetpack-compose';
-import { Button, ContextMenu, Host, Image, Menu, RNHostView as SwiftRNHostView } from '@expo/ui/swift-ui';
+import {
+  Button,
+  ContextMenu,
+  Host,
+  Image,
+  Menu,
+  RNHostView as SwiftRNHostView,
+} from '@expo/ui/swift-ui';
 import {
   accessibilityLabel,
   buttonStyle,
@@ -55,7 +62,10 @@ function IosMenu({ vehicleName, onEdit, onRemove }: VehicleMenuProps) {
               systemName="ellipsis"
               size={20}
               color={colors.primary}
-              modifiers={[frame({ width: minTouchSize, height: minTouchSize }), contentShape(shapes.rectangle())]}
+              modifiers={[
+                frame({ width: minTouchSize, height: minTouchSize }),
+                contentShape(shapes.rectangle()),
+              ]}
             />
           }
           modifiers={[
@@ -85,7 +95,11 @@ function IosItems({ onEdit, onRemove }: Pick<VehicleActions, 'onEdit' | 'onRemov
  * Toque longo no card. iOS: menu de contexto nativo com as mesmas ações do "⋯".
  * Android: devolve o card como está; o toque longo abre o menu do "⋯" (expanded).
  */
-export function VehicleContextMenu({ children, onEdit, onRemove }: VehicleActions & { children: ReactElement }) {
+export function VehicleContextMenu({
+  children,
+  onEdit,
+  onRemove,
+}: VehicleActions & { children: ReactElement }) {
   // Dentro do RNHostView o card é medido sem largura definida e os flex: 1 seguem o texto.
   // Medimos a largura disponível aqui fora e fixamos no card.
   const [width, setWidth] = useState<number | null>(null);
@@ -112,7 +126,13 @@ export function VehicleContextMenu({ children, onEdit, onRemove }: VehicleAction
   );
 }
 
-function AndroidMenu({ vehicleName, onEdit, onRemove, expanded: expandedProp, onExpandedChange }: VehicleMenuProps) {
+function AndroidMenu({
+  vehicleName,
+  onEdit,
+  onRemove,
+  expanded: expandedProp,
+  onExpandedChange,
+}: VehicleMenuProps) {
   const { colors } = useTheme();
   const [expandedState, setExpandedState] = useState(false);
   const expanded = expandedProp ?? expandedState;
@@ -125,7 +145,11 @@ function AndroidMenu({ vehicleName, onEdit, onRemove, expanded: expandedProp, on
 
   return (
     <ComposeHost matchContents>
-      <DropdownMenu expanded={expanded} onDismissRequest={() => setExpanded(false)} color={colors.surface}>
+      <DropdownMenu
+        expanded={expanded}
+        onDismissRequest={() => setExpanded(false)}
+        color={colors.surface}
+      >
         <DropdownMenu.Trigger>
           <RNHostView matchContents>
             <IconButton
@@ -136,12 +160,18 @@ function AndroidMenu({ vehicleName, onEdit, onRemove, expanded: expandedProp, on
           </RNHostView>
         </DropdownMenu.Trigger>
         <DropdownMenu.Items>
-          <DropdownMenuItem elementColors={{ textColor: colors.text }} onClick={() => choose(onEdit)}>
+          <DropdownMenuItem
+            elementColors={{ textColor: colors.text }}
+            onClick={() => choose(onEdit)}
+          >
             <DropdownMenuItem.Text>
               <ComposeText>Editar veículo</ComposeText>
             </DropdownMenuItem.Text>
           </DropdownMenuItem>
-          <DropdownMenuItem elementColors={{ textColor: colors.danger }} onClick={() => choose(onRemove)}>
+          <DropdownMenuItem
+            elementColors={{ textColor: colors.danger }}
+            onClick={() => choose(onRemove)}
+          >
             <DropdownMenuItem.Text>
               <ComposeText>Remover veículo</ComposeText>
             </DropdownMenuItem.Text>

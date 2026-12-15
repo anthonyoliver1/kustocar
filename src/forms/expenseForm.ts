@@ -40,20 +40,36 @@ export const expenseFormSchema = z
   .superRefine(
     (values, ctx) => {
       if (values.items.length === 0 && values.amountCents <= 0) {
-        ctx.addIssue({ code: 'custom', path: ['amountCents'], message: 'Informe o valor.' });
+        ctx.addIssue({
+          code: 'custom',
+          path: ['amountCents'],
+          message: 'Informe o valor.',
+        });
       }
       values.items.forEach((item, index) => {
         if (item.description.trim() === '') {
-          ctx.addIssue({ code: 'custom', path: ['items', index, 'description'], message: 'Informe o item.' });
+          ctx.addIssue({
+            code: 'custom',
+            path: ['items', index, 'description'],
+            message: 'Informe o item.',
+          });
         }
         if ((parseCents(item.amount) ?? 0) <= 0) {
-          ctx.addIssue({ code: 'custom', path: ['items', index, 'amount'], message: 'Informe o valor.' });
+          ctx.addIssue({
+            code: 'custom',
+            path: ['items', index, 'amount'],
+            message: 'Informe o valor.',
+          });
         }
       });
       if (values.remindNext) {
         const { dueDate } = nextReminderChoice(values);
         if (dueDate !== null && dueDate <= values.date.slice(0, 10)) {
-          ctx.addIssue({ code: 'custom', path: ['remindDate'], message: 'Escolha uma data depois da despesa.' });
+          ctx.addIssue({
+            code: 'custom',
+            path: ['remindDate'],
+            message: 'Escolha uma data depois da despesa.',
+          });
         }
         const mode = values.remindBy ?? defaultRemindMode(values.category);
         if (mode !== 'date' && (values.remindKm ?? 0) <= 0) {
@@ -72,7 +88,9 @@ export const expenseFormSchema = z
     return {
       ...values,
       /** Escolha de "Lembrar da próxima"; null com a opção desligada. */
-      nextReminder: remindNext ? nextReminderChoice({ ...values, remindBy, remindDate, remindKm }) : null,
+      nextReminder: remindNext
+        ? nextReminderChoice({ ...values, remindBy, remindDate, remindKm })
+        : null,
       items: parsed,
       // Com itens, o total da despesa é a soma deles.
       amountCents: parsed.length > 0 ? itemsTotalCents(parsed) : values.amountCents,
@@ -120,7 +138,10 @@ export function emptyExpenseForm(vehicleId: number): ExpenseFormInput {
 }
 
 /** Valores do formulário a partir de uma despesa salva (modo edição). */
-export function expenseToFormValues(expense: Expense, items: readonly ExpenseItem[] = []): ExpenseFormInput {
+export function expenseToFormValues(
+  expense: Expense,
+  items: readonly ExpenseItem[] = [],
+): ExpenseFormInput {
   return {
     vehicleId: expense.vehicleId,
     amountCents: expense.amountCents,

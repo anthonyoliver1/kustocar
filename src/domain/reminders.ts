@@ -1,6 +1,12 @@
 import { addMonths, differenceInCalendarDays, format, parseISO } from 'date-fns';
 
-import type { ExpenseCategory, IpvaPayment, NewReminder, Reminder, ReminderKind } from '@/db/schema';
+import type {
+  ExpenseCategory,
+  IpvaPayment,
+  NewReminder,
+  Reminder,
+  ReminderKind,
+} from '@/db/schema';
 
 import { formatKm } from './format';
 
@@ -158,7 +164,11 @@ export function vehicleReminders(input: {
   }
   if (input.licensingDueDate) {
     const year = parseISO(input.licensingDueDate).getFullYear();
-    list.push({ kind: 'licenciamento', title: `Licenciamento ${year}`, dueDate: input.licensingDueDate });
+    list.push({
+      kind: 'licenciamento',
+      title: `Licenciamento ${year}`,
+      dueDate: input.licensingDueDate,
+    });
   }
   if (input.policyEndDate) {
     list.push({ kind: 'seguro', title: 'Renovação do seguro', dueDate: input.policyEndDate });
@@ -176,7 +186,10 @@ export function reminderDueText(reminder: Pick<Reminder, 'dueDate' | 'dueOdomete
   return 'Sem data definida';
 }
 
-type EditableReminder = Pick<Reminder, 'id' | 'kind' | 'title' | 'dueDate' | 'installments' | 'status'>;
+type EditableReminder = Pick<
+  Reminder,
+  'id' | 'kind' | 'title' | 'dueDate' | 'installments' | 'status'
+>;
 
 /** Datas da edição do veículo; null = campo vazio. */
 export type VehicleDueDates = {
@@ -188,7 +201,10 @@ export type VehicleDueDates = {
 const PARCEL_SEPARATOR = ' · parcela';
 
 /** O vencimento em aberto com data mais próxima daquele tipo (no IPVA parcelado, a próxima parcela). */
-function nextOpen<T extends EditableReminder>(reminders: readonly T[], kind: ReminderKind): T | null {
+function nextOpen<T extends EditableReminder>(
+  reminders: readonly T[],
+  kind: ReminderKind,
+): T | null {
   return (
     openReminders(reminders)
       .filter((reminder) => reminder.kind === kind && reminder.dueDate !== null)
@@ -206,7 +222,10 @@ export function openDueDates(reminders: readonly EditableReminder[]) {
 
 /** "IPVA 2026" → "IPVA 2027" quando a data muda de ano; títulos escritos à mão ficam como estão. */
 function retitle(title: string, dueDate: string): string {
-  return title.replace(/^(IPVA|Licenciamento) \d{4}$/, (_match, prefix: string) => `${prefix} ${dueDate.slice(0, 4)}`);
+  return title.replace(
+    /^(IPVA|Licenciamento) \d{4}$/,
+    (_match, prefix: string) => `${prefix} ${dueDate.slice(0, 4)}`,
+  );
 }
 
 /**
@@ -239,7 +258,10 @@ export function vehicleReminderChanges(input: {
     if (current && (current.installments ?? 0) >= 2 && parcelIndex >= 0) {
       const prefix = current.title.slice(0, parcelIndex);
       openReminders(reminders)
-        .filter((reminder) => reminder.kind === 'ipva' && reminder.title.startsWith(`${prefix}${PARCEL_SEPARATOR}`))
+        .filter(
+          (reminder) =>
+            reminder.kind === 'ipva' && reminder.title.startsWith(`${prefix}${PARCEL_SEPARATOR}`),
+        )
         .filter((reminder) => reminder.dueDate !== null && reminder.dueDate >= current.dueDate!)
         .sort((a, b) => a.dueDate!.localeCompare(b.dueDate!))
         .forEach((reminder, index) =>
@@ -250,16 +272,43 @@ export function vehicleReminderChanges(input: {
           }),
         );
     } else {
-      single('ipva', dueDate, vehicleReminders({ ipvaPayment, ipvaDueDate: dueDate, licensingDueDate: null, policyEndDate: null }));
+      single(
+        'ipva',
+        dueDate,
+        vehicleReminders({
+          ipvaPayment,
+          ipvaDueDate: dueDate,
+          licensingDueDate: null,
+          policyEndDate: null,
+        }),
+      );
     }
   }
   if (changed('licensingDueDate')) {
     const dueDate = next.licensingDueDate!;
-    single('licenciamento', dueDate, vehicleReminders({ ipvaPayment, ipvaDueDate: null, licensingDueDate: dueDate, policyEndDate: null }));
+    single(
+      'licenciamento',
+      dueDate,
+      vehicleReminders({
+        ipvaPayment,
+        ipvaDueDate: null,
+        licensingDueDate: dueDate,
+        policyEndDate: null,
+      }),
+    );
   }
   if (changed('policyEndDate')) {
     const dueDate = next.policyEndDate!;
-    single('seguro', dueDate, vehicleReminders({ ipvaPayment, ipvaDueDate: null, licensingDueDate: null, policyEndDate: dueDate }));
+    single(
+      'seguro',
+      dueDate,
+      vehicleReminders({
+        ipvaPayment,
+        ipvaDueDate: null,
+        licensingDueDate: null,
+        policyEndDate: dueDate,
+      }),
+    );
   }
   return { updates, creates };
 }

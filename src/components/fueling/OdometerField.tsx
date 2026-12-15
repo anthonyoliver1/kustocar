@@ -49,7 +49,10 @@ export function OdometerField({ control, kmSincePrevious, helper }: OdometerFiel
             <View
               style={[
                 styles.box,
-                { backgroundColor: colors.surface2, borderColor: error ? colors.danger : colors.primary },
+                {
+                  backgroundColor: colors.surface2,
+                  borderColor: error ? colors.danger : colors.primary,
+                },
               ]}
             >
               <Pressable
@@ -62,7 +65,9 @@ export function OdometerField({ control, kmSincePrevious, helper }: OdometerFiel
                 <Text numberOfLines={1} style={styles.value}>
                   {km}
                 </Text>
-                {focused ? <View style={[styles.caret, { backgroundColor: colors.primary }]} /> : null}
+                {focused ? (
+                  <View style={[styles.caret, { backgroundColor: colors.primary }]} />
+                ) : null}
               </Pressable>
               <HiddenDigitsInput
                 ref={(node) => {
@@ -113,6 +118,11 @@ const styles = StyleSheet.create({
     borderWidth: 1.5,
   },
   display: { flex: 1, minHeight: minTouchSize, flexDirection: 'row', alignItems: 'center' },
-  value: { fontFamily: fonts.groteskSemiBold, fontSize: 26, lineHeight: 32, paddingVertical: spacing.xs },
+  value: {
+    fontFamily: fonts.groteskSemiBold,
+    fontSize: 26,
+    lineHeight: 32,
+    paddingVertical: spacing.xs,
+  },
   caret: { width: 2, height: 28, marginLeft: 1 },
 });

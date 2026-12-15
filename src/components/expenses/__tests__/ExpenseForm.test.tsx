@@ -16,7 +16,12 @@ jest.mock('@/db/repositories/expenses', () => ({ odometerBefore: () => mockOdome
 jest.mock('@/files/images', () => ({ saveImage: jest.fn() }));
 
 const vehicle = (values: Partial<Vehicle>) => ({ odometerKm: 1000, ...values }) as Vehicle;
-const plugin = vehicle({ id: 1, nickname: 'Híbrido', powertrain: 'hibrido_plugin', odometerKm: 35000 });
+const plugin = vehicle({
+  id: 1,
+  nickname: 'Híbrido',
+  powertrain: 'hibrido_plugin',
+  odometerKm: 35000,
+});
 const moto = vehicle({ id: 2, nickname: 'Moto', powertrain: 'combustao', odometerKm: 8000 });
 
 describe('veículo no formulário de despesa', () => {
@@ -45,12 +50,21 @@ describe('veículo no formulário de despesa', () => {
 
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar despesa' }));
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
-    expect(onSave.mock.calls[0][0]).toMatchObject({ vehicleId: moto.id, category: 'outros', odometerKm: null });
+    expect(onSave.mock.calls[0][0]).toMatchObject({
+      vehicleId: moto.id,
+      category: 'outros',
+      odometerKm: null,
+    });
   });
 
   it('com um veículo só, não mostra a escolha', async () => {
     await render(
-      <ExpenseForm mode="create" vehicles={[moto]} defaultValues={emptyExpenseForm(moto.id)} onSave={jest.fn()} />,
+      <ExpenseForm
+        mode="create"
+        vehicles={[moto]}
+        defaultValues={emptyExpenseForm(moto.id)}
+        onSave={jest.fn()}
+      />,
     );
     expect(screen.getByText('Moto')).toBeOnTheScreen();
     expect(screen.queryByRole('button', { name: 'Moto' })).toBeNull();
@@ -64,11 +78,19 @@ describe('odômetro no formulário de despesa', () => {
       <ExpenseForm
         mode="create"
         vehicles={[moto]}
-        defaultValues={{ ...emptyExpenseForm(moto.id), amountCents: 5000, description: 'Teste', odometerKm: '8.000' }}
+        defaultValues={{
+          ...emptyExpenseForm(moto.id),
+          amountCents: 5000,
+          description: 'Teste',
+          odometerKm: '8.000',
+        }}
         onSave={onSave}
       />,
     );
-    await fireEvent.changeText(screen.getByDisplayValue('8000', { includeHiddenElements: true }), '8150');
+    await fireEvent.changeText(
+      screen.getByDisplayValue('8000', { includeHiddenElements: true }),
+      '8150',
+    );
     expect(screen.getByText('8.150')).toBeOnTheScreen();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar despesa' }));
@@ -101,7 +123,13 @@ describe('odômetro no formulário de despesa', () => {
 });
 
 describe('"Lembrar da próxima" no formulário de despesa', () => {
-  const car = vehicle({ id: 3, nickname: 'Carro', powertrain: 'combustao', odometerKm: 35040, remindersEnabled: true });
+  const car = vehicle({
+    id: 3,
+    nickname: 'Carro',
+    powertrain: 'combustao',
+    odometerKm: 35040,
+    remindersEnabled: true,
+  });
   const renderForm = async (onSave = jest.fn(), overrides: Partial<Vehicle> = {}) => {
     await render(
       <ExpenseForm
@@ -125,20 +153,27 @@ describe('"Lembrar da próxima" no formulário de despesa', () => {
     expect(screen.queryByText('Lembrar por')).toBeNull();
     await turnOn();
     expect(screen.getByRole('tab', { name: 'Os dois' })).toBeSelected();
-    expect(screen.getByText('Aos 45.040 km ou em 28/11/2027, o que vier primeiro')).toBeOnTheScreen();
+    expect(
+      screen.getByText('Aos 45.040 km ou em 28/11/2027, o que vier primeiro'),
+    ).toBeOnTheScreen();
   });
 
   it('trocar para km mostra só os km e salva a escolha', async () => {
     const onSave = await renderForm();
     await turnOn();
     await fireEvent.press(screen.getByRole('tab', { name: 'Km' }));
-    await fireEvent.changeText(screen.getByDisplayValue('10000', { includeHiddenElements: true }), '5000');
+    await fireEvent.changeText(
+      screen.getByDisplayValue('10000', { includeHiddenElements: true }),
+      '5000',
+    );
     expect(screen.getByText('Aos 40.040 km')).toBeOnTheScreen();
     expect(screen.queryByText('Na data')).toBeNull();
 
     await fireEvent.press(screen.getByRole('button', { name: 'Salvar despesa' }));
     await waitFor(() => expect(onSave).toHaveBeenCalledTimes(1));
-    expect(onSave.mock.calls[0][0]).toMatchObject({ nextReminder: { dueDate: null, kmAhead: 5000 } });
+    expect(onSave.mock.calls[0][0]).toMatchObject({
+      nextReminder: { dueDate: null, kmAhead: 5000 },
+    });
     expect(onSave.mock.calls[0][0]).not.toHaveProperty('remindKm');
   });
 

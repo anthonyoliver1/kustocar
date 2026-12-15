@@ -13,7 +13,10 @@ const reminder = (overrides: Partial<KmReminder> = {}): KmReminder => ({
 
 /** Avisos quando o odômetro vai de `from` a `to`. */
 const notices = (from: number, to: number, overrides: Partial<KmReminder> = {}) =>
-  kmNotices([reminder({ ...overrides, odometerKm: from })], [reminder({ ...overrides, odometerKm: to })]);
+  kmNotices(
+    [reminder({ ...overrides, odometerKm: from })],
+    [reminder({ ...overrides, odometerKm: to })],
+  );
 
 describe('kmNotices', () => {
   it('avisa ao chegar a 500 km do limite', () => {
@@ -60,9 +63,9 @@ describe('kmNotices', () => {
 
   it('um lembrete criado no mesmo salvamento não avisa', () => {
     const created = reminder({ id: 2, dueOdometerKm: 44800, odometerKm: 44600 });
-    expect(kmNotices([reminder({ odometerKm: 44000 })], [reminder({ odometerKm: 44600 }), created])).toMatchObject([
-      { reminderId: 1 },
-    ]);
+    expect(
+      kmNotices([reminder({ odometerKm: 44000 })], [reminder({ odometerKm: 44600 }), created]),
+    ).toMatchObject([{ reminderId: 1 }]);
   });
 
   it('avisa de cada lembrete que cruzou o ponto dele', () => {

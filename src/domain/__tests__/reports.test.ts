@@ -4,7 +4,12 @@ import { buildReport, compareMonth, reportPeriod } from '../reports';
 
 const today = new Date(2026, 10, 26);
 
-const expense = (date: string, amountCents: number, category: ExpenseCategory = 'combustivel', odometerKm: number | null = null) => ({
+const expense = (
+  date: string,
+  amountCents: number,
+  category: ExpenseCategory = 'combustivel',
+  odometerKm: number | null = null,
+) => ({
   date,
   amountCents,
   category,

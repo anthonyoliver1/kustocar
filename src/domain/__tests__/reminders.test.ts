@@ -10,7 +10,14 @@ import {
 
 const today = new Date(2026, 10, 26);
 
-const reminder = (overrides: Partial<{ title: string; status: 'pendente' | 'pago' | 'adiado'; dueDate: string | null; dueOdometerKm: number | null }>) => ({
+const reminder = (
+  overrides: Partial<{
+    title: string;
+    status: 'pendente' | 'pago' | 'adiado';
+    dueDate: string | null;
+    dueOdometerKm: number | null;
+  }>,
+) => ({
   title: 'Lembrete',
   status: 'pendente' as const,
   dueDate: null,
@@ -44,18 +51,24 @@ describe('daysUntil', () => {
 
 describe('vehicleStatus', () => {
   it('atrasado por data', () => {
-    expect(vehicleStatus([reminder({ title: 'Licenciamento', dueDate: '2026-11-21' })], 18000, today)).toEqual({
+    expect(
+      vehicleStatus([reminder({ title: 'Licenciamento', dueDate: '2026-11-21' })], 18000, today),
+    ).toEqual({
       kind: 'overdue',
       title: 'Licenciamento',
     });
   });
 
   it('atrasado por km', () => {
-    expect(vehicleStatus([reminder({ title: 'Revisão', dueOdometerKm: 40000 })], 40100, today).kind).toBe('overdue');
+    expect(
+      vehicleStatus([reminder({ title: 'Revisão', dueOdometerKm: 40000 })], 40100, today).kind,
+    ).toBe('overdue');
   });
 
   it('vencendo em até 60 dias', () => {
-    expect(vehicleStatus([reminder({ title: 'IPVA', dueDate: '2026-12-06' })], 30000, today)).toEqual({
+    expect(
+      vehicleStatus([reminder({ title: 'IPVA', dueDate: '2026-12-06' })], 30000, today),
+    ).toEqual({
       kind: 'soon',
       title: 'IPVA',
       days: 10,
@@ -69,11 +82,20 @@ describe('vehicleStatus', () => {
 });
 
 describe('"Lembrar da próxima"', () => {
-  const base = { category: 'manutencao' as const, date: '2026-11-18T10:00', remindBy: null, remindDate: null, remindKm: 10000 };
+  const base = {
+    category: 'manutencao' as const,
+    date: '2026-11-18T10:00',
+    remindBy: null,
+    remindDate: null,
+    remindKm: 10000,
+  };
 
   it('sugere data e km na manutenção, e só a data nas demais', () => {
     expect(nextReminderChoice(base)).toEqual({ dueDate: '2027-11-18', kmAhead: 10000 });
-    expect(nextReminderChoice({ ...base, category: 'seguro' })).toEqual({ dueDate: '2027-11-18', kmAhead: null });
+    expect(nextReminderChoice({ ...base, category: 'seguro' })).toEqual({
+      dueDate: '2027-11-18',
+      kmAhead: null,
+    });
   });
 
   it('usa o que a pessoa escolheu', () => {
@@ -81,15 +103,24 @@ describe('"Lembrar da próxima"', () => {
       dueDate: '2027-02-01',
       kmAhead: null,
     });
-    expect(nextReminderChoice({ ...base, remindBy: 'km', remindKm: 5000 })).toEqual({ dueDate: null, kmAhead: 5000 });
-    expect(nextReminderChoice({ ...base, category: 'lavagem', remindBy: 'both', remindKm: 500 })).toEqual({
+    expect(nextReminderChoice({ ...base, remindBy: 'km', remindKm: 5000 })).toEqual({
+      dueDate: null,
+      kmAhead: 5000,
+    });
+    expect(
+      nextReminderChoice({ ...base, category: 'lavagem', remindBy: 'both', remindKm: 500 }),
+    ).toEqual({
       dueDate: '2027-11-18',
       kmAhead: 500,
     });
   });
 
   it('conta os km a partir do odômetro da despesa ou, sem ele, do veículo', () => {
-    const expense = { category: 'manutencao' as const, description: 'Troca de óleo', odometerKm: 48102 };
+    const expense = {
+      category: 'manutencao' as const,
+      description: 'Troca de óleo',
+      odometerKm: 48102,
+    };
     const choice = { dueDate: '2027-11-18', kmAhead: 10000 };
     expect(nextReminderFor(expense, choice, 50000)).toEqual({
       kind: 'revisao',
@@ -97,16 +128,20 @@ describe('"Lembrar da próxima"', () => {
       dueDate: '2027-11-18',
       dueOdometerKm: 58102,
     });
-    expect(nextReminderFor({ ...expense, odometerKm: null }, choice, 50000).dueOdometerKm).toBe(60000);
+    expect(nextReminderFor({ ...expense, odometerKm: null }, choice, 50000).dueOdometerKm).toBe(
+      60000,
+    );
   });
 
   it('só por data ou só por km', () => {
     const expense = { category: 'lavagem' as const, description: 'Lavagem', odometerKm: null };
-    expect(nextReminderFor(expense, { dueDate: '2027-01-10', kmAhead: null }, 50000)).toMatchObject({
-      kind: 'outro',
-      dueDate: '2027-01-10',
-      dueOdometerKm: null,
-    });
+    expect(nextReminderFor(expense, { dueDate: '2027-01-10', kmAhead: null }, 50000)).toMatchObject(
+      {
+        kind: 'outro',
+        dueDate: '2027-01-10',
+        dueOdometerKm: null,
+      },
+    );
     expect(nextReminderFor(expense, { dueDate: null, kmAhead: 500 }, 50000)).toMatchObject({
       dueDate: null,
       dueOdometerKm: 50500,
@@ -124,9 +159,24 @@ describe('vehicleReminders', () => {
         policyEndDate: '2027-03-14',
       }),
     ).toEqual([
-      { kind: 'ipva', title: 'IPVA 2027 · parcela 1/3', dueDate: '2027-01-20', installments: 3 },
-      { kind: 'ipva', title: 'IPVA 2027 · parcela 2/3', dueDate: '2027-02-20', installments: 3 },
-      { kind: 'ipva', title: 'IPVA 2027 · parcela 3/3', dueDate: '2027-03-20', installments: 3 },
+      {
+        kind: 'ipva',
+        title: 'IPVA 2027 · parcela 1/3',
+        dueDate: '2027-01-20',
+        installments: 3,
+      },
+      {
+        kind: 'ipva',
+        title: 'IPVA 2027 · parcela 2/3',
+        dueDate: '2027-02-20',
+        installments: 3,
+      },
+      {
+        kind: 'ipva',
+        title: 'IPVA 2027 · parcela 3/3',
+        dueDate: '2027-03-20',
+        installments: 3,
+      },
       { kind: 'licenciamento', title: 'Licenciamento 2027', dueDate: '2027-07-15' },
       { kind: 'seguro', title: 'Renovação do seguro', dueDate: '2027-03-14' },
     ]);
@@ -134,10 +184,20 @@ describe('vehicleReminders', () => {
 
   it('cota única vira um lembrete; sem datas, nenhum', () => {
     expect(
-      vehicleReminders({ ipvaPayment: 'cota_unica', ipvaDueDate: '2027-01-20', licensingDueDate: null, policyEndDate: null }),
+      vehicleReminders({
+        ipvaPayment: 'cota_unica',
+        ipvaDueDate: '2027-01-20',
+        licensingDueDate: null,
+        policyEndDate: null,
+      }),
     ).toEqual([{ kind: 'ipva', title: 'IPVA 2027', dueDate: '2027-01-20' }]);
     expect(
-      vehicleReminders({ ipvaPayment: 'parcelado', ipvaDueDate: null, licensingDueDate: null, policyEndDate: null }),
+      vehicleReminders({
+        ipvaPayment: 'parcelado',
+        ipvaDueDate: null,
+        licensingDueDate: null,
+        policyEndDate: null,
+      }),
     ).toEqual([]);
   });
 });

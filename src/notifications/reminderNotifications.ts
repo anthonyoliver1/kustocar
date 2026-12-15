@@ -54,8 +54,16 @@ async function sync() {
     for (const item of plan) {
       await Notifications.scheduleNotificationAsync({
         identifier: item.identifier,
-        content: { title: item.title, body: item.body, data: { reminderId: item.reminderId } },
-        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: item.date, channelId: CHANNEL_ID },
+        content: {
+          title: item.title,
+          body: item.body,
+          data: { reminderId: item.reminderId },
+        },
+        trigger: {
+          type: Notifications.SchedulableTriggerInputTypes.DATE,
+          date: item.date,
+          channelId: CHANNEL_ID,
+        },
       });
       keys.set(item.reminderId, notificationKey(item.reminderId));
     }
@@ -68,7 +76,11 @@ async function presentKmNotices(notices: readonly KmNotice[]) {
   for (const notice of notices) {
     await Notifications.scheduleNotificationAsync({
       identifier: notice.identifier,
-      content: { title: notice.title, body: notice.body, data: { reminderId: notice.reminderId } },
+      content: {
+        title: notice.title,
+        body: notice.body,
+        data: { reminderId: notice.reminderId },
+      },
       // Só com o canal, o aviso sai na hora.
       trigger: { channelId: CHANNEL_ID },
     });
@@ -136,7 +148,8 @@ export function useReminderNotificationTaps(ready: boolean) {
     if (!ready) return;
     const last = Notifications.getLastNotificationResponse();
     if (last) openFromNotification(last);
-    const subscription = Notifications.addNotificationResponseReceivedListener(openFromNotification);
+    const subscription =
+      Notifications.addNotificationResponseReceivedListener(openFromNotification);
     return () => subscription.remove();
   }, [ready]);
 }

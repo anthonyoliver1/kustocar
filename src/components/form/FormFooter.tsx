@@ -17,7 +17,11 @@ export function FormFooter({ children }: { children: ReactNode }) {
     <View
       style={[
         styles.footer,
-        { backgroundColor: colors.bg, borderTopColor: colors.border, paddingBottom: Math.max(insets.bottom, spacing.lg) },
+        {
+          backgroundColor: colors.bg,
+          borderTopColor: colors.border,
+          paddingBottom: Math.max(insets.bottom, spacing.lg),
+        },
       ]}
     >
       {Children.toArray(children).map((child, index, all) => (

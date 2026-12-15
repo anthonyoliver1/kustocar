@@ -40,7 +40,12 @@ export default function VehiclePickerScreen() {
       <Text variant="heading" style={styles.title}>
         Trocar veículo
       </Text>
-      <ScrollView showsVerticalScrollIndicator={false} style={styles.list} contentContainerStyle={styles.listContent} accessibilityRole="radiogroup">
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        style={styles.list}
+        contentContainerStyle={styles.listContent}
+        accessibilityRole="radiogroup"
+      >
         {vehicles.map((vehicle) => {
           const selected = vehicle.id === activeVehicle?.id;
           return (
@@ -56,7 +61,11 @@ export default function VehiclePickerScreen() {
                 pressed && styles.pressed,
               ]}
             >
-              <VehicleTile vehicle={vehicle} background={selected ? 'surface' : 'primarySoft'} size={44} />
+              <VehicleTile
+                vehicle={vehicle}
+                background={selected ? 'surface' : 'primarySoft'}
+                size={44}
+              />
               <View style={styles.texts}>
                 <Text variant="label" numberOfLines={1}>
                   {vehicleName(vehicle)}
@@ -70,7 +79,12 @@ export default function VehiclePickerScreen() {
           );
         })}
       </ScrollView>
-      <Button label="Gerenciar veículos" icon="directions_car" variant="secondary" onPress={manage} />
+      <Button
+        label="Gerenciar veículos"
+        icon="directions_car"
+        variant="secondary"
+        onPress={manage}
+      />
     </View>
   );
 }

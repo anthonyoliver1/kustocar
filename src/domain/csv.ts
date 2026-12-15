@@ -7,9 +7,21 @@ import { categoryLabels, fuelLabels, paymentLabels, vehicleName } from './labels
 
 export type CsvExpense = Pick<
   Expense,
-  'vehicleId' | 'date' | 'category' | 'description' | 'amountCents' | 'odometerKm' | 'place' | 'paymentMethod' | 'notes'
+  | 'vehicleId'
+  | 'date'
+  | 'category'
+  | 'description'
+  | 'amountCents'
+  | 'odometerKm'
+  | 'place'
+  | 'paymentMethod'
+  | 'notes'
 > & {
-  fueling: { fullTank: boolean; discountCents: number; lines: Pick<FuelingLine, 'fuelType' | 'quantity' | 'pricePerUnitMilli'>[] } | null;
+  fueling: {
+    fullTank: boolean;
+    discountCents: number;
+    lines: Pick<FuelingLine, 'fuelType' | 'quantity' | 'pricePerUnitMilli'>[];
+  } | null;
 };
 
 const HEADER = [
@@ -84,7 +96,10 @@ export function csvExpenses(data: BackupData): CsvExpense[] {
     return {
       ...expense,
       fueling: fueling
-        ? { ...fueling, lines: data.fuelingLines.filter((line) => line.fuelingId === fueling.id) }
+        ? {
+            ...fueling,
+            lines: data.fuelingLines.filter((line) => line.fuelingId === fueling.id),
+          }
         : null,
     };
   });

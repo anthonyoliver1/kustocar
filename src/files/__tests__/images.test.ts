@@ -79,7 +79,9 @@ describe('cleanUnusedImages', () => {
 
   it('mantém a imagem em uso com espaço no nome e apaga só a sem uso', () => {
     mockFileUris = [`${folder}/1-minha%20foto.jpg`, `${folder}/2-foto%20antiga.jpg`];
-    jest.mocked(referencedImageUris).mockReturnValue(['file:///antigo/Documents/images/1-minha%20foto.jpg']);
+    jest
+      .mocked(referencedImageUris)
+      .mockReturnValue(['file:///antigo/Documents/images/1-minha%20foto.jpg']);
 
     cleanUnusedImages();
 

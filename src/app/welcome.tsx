@@ -53,7 +53,16 @@ export default function WelcomeScreen() {
   };
 
   return (
-    <View style={[styles.screen, { backgroundColor: colors.bg, paddingTop: insets.top, paddingBottom: insets.bottom }]}>
+    <View
+      style={[
+        styles.screen,
+        {
+          backgroundColor: colors.bg,
+          paddingTop: insets.top,
+          paddingBottom: insets.bottom,
+        },
+      ]}
+    >
       <View style={styles.top}>
         {isLast ? null : (
           <Pressable
@@ -132,11 +141,22 @@ export default function WelcomeScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  top: { height: 48, alignItems: 'flex-end', justifyContent: 'center', paddingHorizontal: spacing.lg },
+  top: {
+    height: 48,
+    alignItems: 'flex-end',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+  },
   skip: { paddingVertical: spacing.sm, paddingHorizontal: spacing.xs },
   pressed: { opacity: 0.6 },
   pages: { flex: 1 },
-  page: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, paddingHorizontal: spacing.xxl },
+  page: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: spacing.lg,
+    paddingHorizontal: spacing.xxl,
+  },
   appIcon: { width: 120, height: 120, borderRadius: radius.card * 1.5 },
   center: { textAlign: 'center' },
   text: { maxWidth: 340 },

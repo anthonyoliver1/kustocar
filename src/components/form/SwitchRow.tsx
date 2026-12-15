@@ -1,9 +1,8 @@
-import { StyleSheet, Switch, View } from "react-native";
+import { StyleSheet, Switch, View } from 'react-native';
 
-import { Text } from "@/components/ui/Text";
-import { minTouchSize, spacing } from "@/theme/tokens";
-import { useTheme } from "@/theme/useTheme";
-
+import { Text } from '@/components/ui/Text';
+import { minTouchSize, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
 type SwitchRowProps = {
   label: string;
@@ -12,12 +11,7 @@ type SwitchRowProps = {
   onChange: (value: boolean) => void;
 };
 
-export function SwitchRow({
-  label,
-  description,
-  value,
-  onChange,
-}: SwitchRowProps) {
+export function SwitchRow({ label, description, value, onChange }: SwitchRowProps) {
   const { colors } = useTheme();
 
   return (
@@ -35,7 +29,7 @@ export function SwitchRow({
         value={value}
         onValueChange={onChange}
         trackColor={{ true: colors.primary, false: colors.border }}
-        thumbColor='#FFFFFF'
+        thumbColor="#FFFFFF"
       />
     </View>
   );
@@ -44,8 +38,8 @@ export function SwitchRow({
 const styles = StyleSheet.create({
   row: {
     minHeight: minTouchSize,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.md,
   },
   texts: {

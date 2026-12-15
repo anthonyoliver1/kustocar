@@ -46,11 +46,22 @@ export function MonthlyBarChart({ months, selectedKey, onSelect }: MonthlyBarCha
                   width={barWidth}
                   height={height}
                   rx={Math.min(4, height / 2)}
-                  fill={selectedKey === null || month.key === selectedKey ? colors.primary : colors.primarySoft}
+                  fill={
+                    selectedKey === null || month.key === selectedKey
+                      ? colors.primary
+                      : colors.primarySoft
+                  }
                 />
               );
             })}
-            <Line x1={0} x2={width} y1={HEIGHT - 0.5} y2={HEIGHT - 0.5} stroke={colors.border} strokeWidth={1} />
+            <Line
+              x1={0}
+              x2={width}
+              y1={HEIGHT - 0.5}
+              y2={HEIGHT - 0.5}
+              stroke={colors.border}
+              strokeWidth={1}
+            />
           </Svg>
         ) : (
           <View style={{ height: HEIGHT }} />

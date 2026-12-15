@@ -55,19 +55,25 @@ describe('mixtureSummary', () => {
   });
 
   it('arredonda o valor de cada linha para centavos', () => {
-    const summary = mixtureSummary([{ fuelType: 'etanol', quantity: 12.345, pricePerUnitMilli: 4190 }]);
+    const summary = mixtureSummary([
+      { fuelType: 'etanol', quantity: 12.345, pricePerUnitMilli: 4190 },
+    ]);
     expect(summary.totalCents).toBe(5173);
   });
 });
 
 describe('totalPaidCents', () => {
   it('desconta o desconto/cashback do total', () => {
-    const lines: FuelLine[] = [{ fuelType: 'gasolina_comum', quantity: 40, pricePerUnitMilli: 6000 }];
+    const lines: FuelLine[] = [
+      { fuelType: 'gasolina_comum', quantity: 40, pricePerUnitMilli: 6000 },
+    ];
     expect(totalPaidCents(lines, 1000)).toBe(23000);
   });
 
   it('nunca fica negativo', () => {
-    const lines: FuelLine[] = [{ fuelType: 'gasolina_comum', quantity: 1, pricePerUnitMilli: 6000 }];
+    const lines: FuelLine[] = [
+      { fuelType: 'gasolina_comum', quantity: 1, pricePerUnitMilli: 6000 },
+    ];
     expect(totalPaidCents(lines, 1000)).toBe(0);
   });
 });
@@ -197,7 +203,12 @@ describe('toFuelingRecords e averageConsumption', () => {
 
   it('soma os litros das linhas e marca GNV', () => {
     const records = toFuelingRecords(fuelings, lines);
-    expect(records[1]).toEqual({ odometerKm: 10400, fullTank: true, quantity: 40, hasGnv: false });
+    expect(records[1]).toEqual({
+      odometerKm: 10400,
+      fullTank: true,
+      quantity: 40,
+      hasGnv: false,
+    });
     expect(records[4]!.hasGnv).toBe(true);
   });
 
@@ -226,11 +237,17 @@ describe('vehicleConsumption (por energia)', () => {
   ];
 
   it('plug-in: km/l pelos abastecimentos e km/kWh pelas recargas, cada um de cheio a cheio', () => {
-    expect(vehicleConsumption('hibrido_plugin', fuelings, lines)).toEqual({ fuel: 10, charge: 6 });
+    expect(vehicleConsumption('hibrido_plugin', fuelings, lines)).toEqual({
+      fuel: 10,
+      charge: 6,
+    });
   });
 
   it('combustão e híbrido comum não têm km/kWh; elétrico não tem km/l', () => {
-    expect(vehicleConsumption('combustao', fuelings, lines)).toEqual({ fuel: 10, charge: null });
+    expect(vehicleConsumption('combustao', fuelings, lines)).toEqual({
+      fuel: 10,
+      charge: null,
+    });
     expect(vehicleConsumption('hibrido', fuelings, lines).charge).toBeNull();
     expect(vehicleConsumption('eletrico', fuelings, lines)).toEqual({ fuel: null, charge: 6 });
   });
@@ -244,7 +261,9 @@ describe('vehicleConsumption (por energia)', () => {
 
 describe('preço em milésimos', () => {
   it('três casas decimais no valor da linha', () => {
-    expect(lineAmountCents({ fuelType: 'gasolina_comum', quantity: 40, pricePerUnitMilli: 6299 })).toBe(25196);
+    expect(
+      lineAmountCents({ fuelType: 'gasolina_comum', quantity: 40, pricePerUnitMilli: 6299 }),
+    ).toBe(25196);
   });
 
   it('valor pago ÷ preço com três casas', () => {
@@ -259,7 +278,12 @@ describe('comparação etanol × gasolina', () => {
   ];
 
   it('usa o preço digitado e completa com o último pago', () => {
-    expect(comparisonPrices([{ fuelType: 'gasolina_aditivada', quantity: 0, pricePerUnitMilli: 6390 }], history)).toEqual({
+    expect(
+      comparisonPrices(
+        [{ fuelType: 'gasolina_aditivada', quantity: 0, pricePerUnitMilli: 6390 }],
+        history,
+      ),
+    ).toEqual({
       ethanolMilli: 4290,
       gasolineMilli: 6390,
     });
@@ -304,6 +328,11 @@ describe('fuelingPreview', () => {
       totalCents: 10000,
       capacity: 50,
     });
-    expect(preview).toMatchObject({ km: 200, consumption: null, costPerKmCents: 50, autonomyKm: null });
+    expect(preview).toMatchObject({
+      km: 200,
+      consumption: null,
+      costPerKmCents: 50,
+      autonomyKm: null,
+    });
   });
 });

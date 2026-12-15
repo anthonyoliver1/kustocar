@@ -15,7 +15,15 @@ export const dueGroupLabels: Record<DueGroup, string> = {
 
 export type DueReminder = Pick<
   Reminder,
-  'id' | 'vehicleId' | 'kind' | 'title' | 'dueDate' | 'dueOdometerKm' | 'amountCents' | 'installments' | 'status'
+  | 'id'
+  | 'vehicleId'
+  | 'kind'
+  | 'title'
+  | 'dueDate'
+  | 'dueOdometerKm'
+  | 'amountCents'
+  | 'installments'
+  | 'status'
 >;
 
 /** Um card de Vencimentos: um lembrete, ou as parcelas de um IPVA parcelado juntas. */
@@ -38,7 +46,10 @@ export function dueGroupOf(
   today: Date,
 ): DueGroup {
   const days = reminder.dueDate === null ? null : daysUntil(reminder.dueDate, today);
-  if ((days !== null && days < 0) || (reminder.dueOdometerKm !== null && reminder.dueOdometerKm <= odometerKm)) {
+  if (
+    (days !== null && days < 0) ||
+    (reminder.dueOdometerKm !== null && reminder.dueOdometerKm <= odometerKm)
+  ) {
     return 'overdue';
   }
   if (days !== null && days <= SOON_DAYS) return 'soon';
@@ -103,13 +114,17 @@ export function dueItems<T extends DueReminder>(
       title: `${current.title.slice(0, current.title.indexOf(INSTALLMENT_SEPARATOR))} · ${sorted.length} parcelas`,
       current,
       installments: sorted,
-      amountCents: amounts.every((amount) => amount !== null) ? amounts.reduce((sum, amount) => sum + amount, 0) : null,
+      amountCents: amounts.every((amount) => amount !== null)
+        ? amounts.reduce((sum, amount) => sum + amount, 0)
+        : null,
       group: dueGroupOf(current, odometerByVehicle.get(current.vehicleId) ?? 0, today),
     });
   }
 
   return items.sort(
-    (a, b) => dueGroupOrder.indexOf(a.group) - dueGroupOrder.indexOf(b.group) || byDue(a.current, b.current),
+    (a, b) =>
+      dueGroupOrder.indexOf(a.group) - dueGroupOrder.indexOf(b.group) ||
+      byDue(a.current, b.current),
   );
 }
 
@@ -131,7 +146,11 @@ export function recentlyPaid<T extends PaidReminder>(reminders: readonly T[], to
   return reminders
     .filter((reminder) => {
       const reference = paidReference(reminder);
-      return reminder.status === 'pago' && reference !== null && daysUntil(reference, today) >= -RECENT_PAID_DAYS;
+      return (
+        reminder.status === 'pago' &&
+        reference !== null &&
+        daysUntil(reference, today) >= -RECENT_PAID_DAYS
+      );
     })
     .sort((a, b) => paidReference(b)!.localeCompare(paidReference(a)!) || b.id - a.id);
 }
@@ -148,7 +167,9 @@ export function dueWhenText(item: DueItem, odometerKm: number, today: Date): str
   const kmLeft = current.dueOdometerKm === null ? null : current.dueOdometerKm - odometerKm;
 
   if (kmLeft !== null && kmLeft <= 0) {
-    return kmLeft < 0 ? `passou ${formatKm(-kmLeft)}` : `chegou aos ${formatKm(current.dueOdometerKm!)}`;
+    return kmLeft < 0
+      ? `passou ${formatKm(-kmLeft)}`
+      : `chegou aos ${formatKm(current.dueOdometerKm!)}`;
   }
 
   const prefix = item.installments ? `${item.installments.indexOf(current) + 1}ª ` : '';

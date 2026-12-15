@@ -3,7 +3,10 @@ import { ptBR } from 'date-fns/locale/pt-BR';
 
 const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 const integer = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
-const oneDecimal = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const oneDecimal = new Intl.NumberFormat('pt-BR', {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
+});
 
 export function formatCents(cents: number): string {
   return brl.format(cents / 100);
@@ -86,7 +89,10 @@ export function formatQuantity(quantity: number, unit: 'L' | 'm³' | 'kWh'): str
 
 /** Número para preencher um campo de texto, sem separador de milhar ("41,5"). */
 export function formatInputNumber(value: number, maxDecimals: number): string {
-  return value.toLocaleString('pt-BR', { useGrouping: false, maximumFractionDigits: maxDecimals });
+  return value.toLocaleString('pt-BR', {
+    useGrouping: false,
+    maximumFractionDigits: maxDecimals,
+  });
 }
 
 /**
@@ -94,7 +100,10 @@ export function formatInputNumber(value: number, maxDecimals: number): string {
  * `maxDecimals` 3 mantém a terceira casa de preços já salvos assim ("5,999").
  */
 export function formatInputMoney(value: number, maxDecimals: 2 | 3 = 2): string {
-  return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: maxDecimals });
+  return value.toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: maxDecimals,
+  });
 }
 
 /** Data e hora completas ("23/11/2026 18:42"). */

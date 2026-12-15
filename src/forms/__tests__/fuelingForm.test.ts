@@ -33,7 +33,10 @@ describe('fuelingFormSchema', () => {
 
   it('exige preço e quantidade (modo litros) ou valor (modo valor pago)', () => {
     const lines = [{ fuelType: 'etanol' as const, quantity: '', amount: '', price: '' }];
-    expect(paths(fuelingFormSchema.safeParse({ ...base, lines }))).toEqual(['lines.0.price', 'lines.0.quantity']);
+    expect(paths(fuelingFormSchema.safeParse({ ...base, lines }))).toEqual([
+      'lines.0.price',
+      'lines.0.quantity',
+    ]);
     expect(paths(fuelingFormSchema.safeParse({ ...base, mode: 'amount', lines }))).toEqual([
       'lines.0.price',
       'lines.0.amount',
@@ -53,21 +56,33 @@ describe('fuelLinesFromForm', () => {
   });
 
   it('modo valor pago calcula os litros', () => {
-    const [line] = fuelLinesFromForm('amount', [{ fuelType: 'etanol', quantity: '', amount: '68,30', price: '4,19' }]);
+    const [line] = fuelLinesFromForm('amount', [
+      { fuelType: 'etanol', quantity: '', amount: '68,30', price: '4,19' },
+    ]);
     expect(line?.quantity).toBeCloseTo(16.3, 1);
   });
 
   it('ignora linhas incompletas', () => {
-    expect(fuelLinesFromForm('liters', [{ fuelType: 'etanol', quantity: '10', amount: '', price: '' }])).toEqual([]);
+    expect(
+      fuelLinesFromForm('liters', [{ fuelType: 'etanol', quantity: '10', amount: '', price: '' }]),
+    ).toEqual([]);
   });
 });
 
 describe('linesForFuels', () => {
   const ethanol = { fuelType: 'etanol' as const, quantity: '40', amount: '', price: '4,19' };
-  const gasoline = { fuelType: 'gasolina_comum' as const, quantity: '10', amount: '', price: '5,99' };
+  const gasoline = {
+    fuelType: 'gasolina_comum' as const,
+    quantity: '10',
+    amount: '',
+    price: '5,99',
+  };
 
   it('mantém as linhas de combustível aceito', () => {
-    expect(linesForFuels([ethanol, gasoline], ['gasolina_comum', 'etanol'])).toEqual([ethanol, gasoline]);
+    expect(linesForFuels([ethanol, gasoline], ['gasolina_comum', 'etanol'])).toEqual([
+      ethanol,
+      gasoline,
+    ]);
   });
 
   it('deixa em branco a linha de combustível que o veículo não aceita', () => {
@@ -80,7 +95,12 @@ describe('linesForFuels', () => {
 
 describe('fuelingToFormValues', () => {
   it('abre com os centavos, sem arredondar o preço salvo com três casas', () => {
-    const saved = { date: '2026-10-01T08:00', odometerKm: 100, notes: null, receiptUri: null } as Expense;
+    const saved = {
+      date: '2026-10-01T08:00',
+      odometerKm: 100,
+      notes: null,
+      receiptUri: null,
+    } as Expense;
     const line = (pricePerUnitMilli: number): FuelingLine => ({
       id: 1,
       fuelingId: 3,
@@ -88,13 +108,16 @@ describe('fuelingToFormValues', () => {
       quantity: 40,
       pricePerUnitMilli,
     });
-    const values = fuelingToFormValues(saved, { id: 3, expenseId: 7, fullTank: true, discountCents: 500 }, [
-      line(6200),
-      line(5999),
-    ]);
+    const values = fuelingToFormValues(
+      saved,
+      { id: 3, expenseId: 7, fullTank: true, discountCents: 500 },
+      [line(6200), line(5999)],
+    );
     expect(values.discount).toBe('5,00');
     expect(values.lines.map((item) => item.price)).toEqual(['6,20', '5,999']);
-    expect(fuelLinesFromForm('liters', values.lines).map((item) => item.pricePerUnitMilli)).toEqual([6200, 5999]);
+    expect(fuelLinesFromForm('liters', values.lines).map((item) => item.pricePerUnitMilli)).toEqual(
+      [6200, 5999],
+    );
   });
 });
 
@@ -114,7 +137,9 @@ describe('duplicateFuelingValues', () => {
     createdAt: '2026-10-01 08:00:00',
   };
   const fueling: Fueling = { id: 3, expenseId: 7, fullTank: true, discountCents: 500 };
-  const lines: FuelingLine[] = [{ id: 9, fuelingId: 3, fuelType: 'etanol', quantity: 40, pricePerUnitMilli: 4190 }];
+  const lines: FuelingLine[] = [
+    { id: 9, fuelingId: 3, fuelType: 'etanol', quantity: 40, pricePerUnitMilli: 4190 },
+  ];
 
   it('copia linhas, local e pagamento, com a nova data e o odômetro atual do veículo', () => {
     const values = duplicateFuelingValues(
@@ -148,6 +173,9 @@ describe('duplicateFuelingValues', () => {
       '2026-11-27T09:30',
     );
     expect(values).toMatchObject({ vehicleId: 5, odometerKm: '18350', place: 'Posto Shell' });
-    expect(paths(fuelingFormSchema.safeParse(values))).toEqual(['lines.0.price', 'lines.0.quantity']);
+    expect(paths(fuelingFormSchema.safeParse(values))).toEqual([
+      'lines.0.price',
+      'lines.0.quantity',
+    ]);
   });
 });

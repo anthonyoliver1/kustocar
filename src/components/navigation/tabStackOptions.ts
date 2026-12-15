@@ -23,7 +23,8 @@ export function useTabStackOptions(): NativeStackNavigationOptions {
     ...(isIOSBefore26
       ? {
           headerTransparent: true,
-          headerBlurEffect: scheme === 'dark' ? 'systemChromeMaterialDark' : 'systemChromeMaterialLight',
+          headerBlurEffect:
+            scheme === 'dark' ? 'systemChromeMaterialDark' : 'systemChromeMaterialLight',
           headerStyle: { backgroundColor: colors.bgTranslucent },
         }
       : {}),

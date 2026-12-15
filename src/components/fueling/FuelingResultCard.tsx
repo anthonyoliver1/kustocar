@@ -43,7 +43,9 @@ export function FuelingResultCard({ energy, fullTank, preview }: FuelingResultCa
           )}
         </Stat>
         <Stat label="Autonomia">
-          <Text variant="heading">{preview.autonomyKm === null ? '—' : formatKm(Math.round(preview.autonomyKm))}</Text>
+          <Text variant="heading">
+            {preview.autonomyKm === null ? '—' : formatKm(Math.round(preview.autonomyKm))}
+          </Text>
         </Stat>
       </View>
       <Text variant="caption">{comparisonText(preview, energy)}</Text>

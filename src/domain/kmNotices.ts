@@ -27,7 +27,13 @@ export function kmNotices(before: readonly KmReminder[], after: readonly KmRemin
   return after.flatMap((reminder) => {
     const previous = previousKm.get(reminder.id);
     const { dueOdometerKm: due, odometerKm: current } = reminder;
-    if (previous === undefined || due === null || reminder.status === 'pago' || !reminder.remindersEnabled) return [];
+    if (
+      previous === undefined ||
+      due === null ||
+      reminder.status === 'pago' ||
+      !reminder.remindersEnabled
+    )
+      return [];
 
     const crossed = (km: number) => previous < km && current >= km;
     const stage = crossed(due) ? 'due' : crossed(due - NOTIFY_KM_BEFORE) ? 'near' : null;

@@ -18,7 +18,13 @@ type ColumnsProps = {
  * Duas colunas na tela larga (dobrável aberto, tablet). No celular, devolve os blocos em sequência,
  * sem envolver, para que sigam o espaçamento da tela como antes.
  */
-export function Columns({ wide, left, right, gap = spacing.lg, columnGap = spacing.lg }: ColumnsProps) {
+export function Columns({
+  wide,
+  left,
+  right,
+  gap = spacing.lg,
+  columnGap = spacing.lg,
+}: ColumnsProps) {
   if (!wide) {
     return (
       <>

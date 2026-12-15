@@ -3,7 +3,12 @@ import { asc, eq } from 'drizzle-orm';
 import { db } from '../client';
 import { expenses, fuelingLines, fuelings, type EnergyType, type NewExpense } from '../schema';
 
-import { expenseOdometer, insertExpense, lowerVehicleOdometerAfterEdit, raiseVehicleOdometer } from './expenses';
+import {
+  expenseOdometer,
+  insertExpense,
+  lowerVehicleOdometerAfterEdit,
+  raiseVehicleOdometer,
+} from './expenses';
 
 export type NewFuelingLine = { fuelType: EnergyType; quantity: number; pricePerUnitMilli: number };
 
@@ -49,7 +54,13 @@ export function fuelingHistoryLinesQuery() {
 }
 
 /** Cria a despesa (combustível ou recarga), o abastecimento e suas linhas numa única transação. */
-export function createFueling({ expense, category, fullTank, discountCents, lines }: NewFueling): number {
+export function createFueling({
+  expense,
+  category,
+  fullTank,
+  discountCents,
+  lines,
+}: NewFueling): number {
   return db.transaction((tx) => {
     const expenseId = insertExpense(tx, { ...expense, category }, []);
     const { id } = tx
@@ -65,7 +76,10 @@ export function createFueling({ expense, category, fullTank, discountCents, line
 }
 
 /** Atualiza a despesa, o abastecimento e troca as linhas, numa única transação. */
-export function updateFueling(expenseId: number, { expense, category, fullTank, discountCents, lines }: NewFueling) {
+export function updateFueling(
+  expenseId: number,
+  { expense, category, fullTank, discountCents, lines }: NewFueling,
+) {
   db.transaction((tx) => {
     const previousKm = expenseOdometer(tx, expenseId);
     tx.update(expenses)

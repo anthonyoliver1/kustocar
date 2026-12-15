@@ -31,7 +31,10 @@ export function percentChange(current: number, previous: number): number | null 
  * Km rodados no período: maior odômetro registrado no período − maior odômetro registrado antes dele.
  * Sem registro antes ou dentro do período, não calcula.
  */
-export function kmInPeriod(readings: readonly { date: string; odometerKm: number | null }[], period: Period) {
+export function kmInPeriod(
+  readings: readonly { date: string; odometerKm: number | null }[],
+  period: Period,
+) {
   let before: number | null = null;
   let within: number | null = null;
   for (const { date, odometerKm } of readings) {

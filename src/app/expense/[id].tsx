@@ -44,7 +44,11 @@ export default function ExpenseDetailScreen() {
       />
       {expense ? (
         <View style={styles.screen}>
-          <ScrollView showsVerticalScrollIndicator={false} contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.content}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentInsetAdjustmentBehavior="automatic"
+            contentContainerStyle={styles.content}
+          >
             <ExpenseDetailContent expense={expense} fueling={fueling} />
           </ScrollView>
           <FormFooter>

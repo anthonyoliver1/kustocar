@@ -21,7 +21,14 @@ type MoneyFieldProps = {
  * Valor em destaque. Digita-se só números e os centavos preenchem da direita (3-8-9-0-0 → R$ 389,00).
  * O campo de digitação fica escondido e recebe o foco por código, para o cursor ficar sempre no fim.
  */
-export function MoneyField({ label, cents, onChange, error, readOnly = false, helper }: MoneyFieldProps) {
+export function MoneyField({
+  label,
+  cents,
+  onChange,
+  error,
+  readOnly = false,
+  helper,
+}: MoneyFieldProps) {
   const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
   const formatted = formatCents(cents);
 

@@ -107,7 +107,10 @@ export function raiseVehicleOdometer(tx: Tx, vehicleId: number, odometerKm: numb
 
 /** Odômetro gravado na despesa (null se ela não tem ou não existe). */
 export function expenseOdometer(tx: Tx, expenseId: number): number | null {
-  return tx.select({ km: expenses.odometerKm }).from(expenses).where(eq(expenses.id, expenseId)).get()?.km ?? null;
+  return (
+    tx.select({ km: expenses.odometerKm }).from(expenses).where(eq(expenses.id, expenseId)).get()
+      ?.km ?? null
+  );
 }
 
 /**
@@ -115,7 +118,11 @@ export function expenseOdometer(tx: Tx, expenseId: number): number | null {
  * subiu) e o maior odômetro registrado agora é menor, o veículo volta para esse maior registro.
  * Sem isso, um km digitado errado ficaria para sempre no veículo.
  */
-export function lowerVehicleOdometerAfterEdit(tx: Tx, vehicleId: number, previousKm: number | null) {
+export function lowerVehicleOdometerAfterEdit(
+  tx: Tx,
+  vehicleId: number,
+  previousKm: number | null,
+) {
   if (previousKm === null) return;
   const highest = tx
     .select({ km: max(expenses.odometerKm) })
@@ -133,12 +140,22 @@ export function lowerVehicleOdometerAfterEdit(tx: Tx, vehicleId: number, previou
  * Maior odômetro das outras despesas do veículo com data anterior à informada: o "último registro"
  * contra o qual a edição de uma despesa valida o odômetro (null se nenhuma tem odômetro).
  */
-export function odometerBefore(vehicleId: number, date: string, excludeExpenseId: number): number | null {
+export function odometerBefore(
+  vehicleId: number,
+  date: string,
+  excludeExpenseId: number,
+): number | null {
   return (
     db
       .select({ km: max(expenses.odometerKm) })
       .from(expenses)
-      .where(and(eq(expenses.vehicleId, vehicleId), lt(expenses.date, date), ne(expenses.id, excludeExpenseId)))
+      .where(
+        and(
+          eq(expenses.vehicleId, vehicleId),
+          lt(expenses.date, date),
+          ne(expenses.id, excludeExpenseId),
+        ),
+      )
       .get()?.km ?? null
   );
 }

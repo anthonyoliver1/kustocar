@@ -15,7 +15,10 @@ export function FieldGroup({ children }: { children: ReactNode }) {
   return (
     <View style={[styles.group, { backgroundColor: colors.surface, borderColor: colors.border }]}>
       {items.map((child, index) => (
-        <View key={child.key ?? index} style={index > 0 && [styles.divider, { borderTopColor: colors.border }]}>
+        <View
+          key={child.key ?? index}
+          style={index > 0 && [styles.divider, { borderTopColor: colors.border }]}
+        >
           {child}
         </View>
       ))}
@@ -33,7 +36,13 @@ export function FieldRow({ children }: { children: ReactNode }) {
       {items.map((child, index) => (
         <View
           key={child.key ?? index}
-          style={[styles.cell, index > 0 && { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: colors.border }]}
+          style={[
+            styles.cell,
+            index > 0 && {
+              borderLeftWidth: StyleSheet.hairlineWidth,
+              borderLeftColor: colors.border,
+            },
+          ]}
         >
           {child}
         </View>

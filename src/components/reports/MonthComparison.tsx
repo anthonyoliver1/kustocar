@@ -12,16 +12,22 @@ import { useTheme } from '@/theme/useTheme';
 /** Gastos do mês tocado no gráfico, ao lado dos do mês anterior: total, diferença e cada categoria. */
 export function MonthComparison({ comparison }: { comparison: Comparison }) {
   const { colors } = useTheme();
-  const { label, shortLabel, previousLabel, cents, previousCents, change, ongoing, groups } = comparison;
+  const { label, shortLabel, previousLabel, cents, previousCents, change, ongoing, groups } =
+    comparison;
   const difference = cents - previousCents;
 
   return (
-    <View style={[styles.container, { borderTopColor: colors.border }]} accessibilityLiveRegion="polite">
+    <View
+      style={[styles.container, { borderTopColor: colors.border }]}
+      accessibilityLiveRegion="polite"
+    >
       <View style={styles.header}>
         <Text variant="label" color="textMuted" style={styles.flex}>
           Gastos em {label}
         </Text>
-        {change === null ? null : <ChangeBadge change={change} previousMonthShort={previousLabel} />}
+        {change === null ? null : (
+          <ChangeBadge change={change} previousMonthShort={previousLabel} />
+        )}
       </View>
       <MoneyText cents={cents} variant="heading" />
       <Text variant="caption" color="textMuted">
@@ -59,7 +65,12 @@ export function MonthComparison({ comparison }: { comparison: Comparison }) {
               <Text variant="caption" style={styles.flex} numberOfLines={1}>
                 {groupLabels[item.group]}
               </Text>
-              <MoneyText cents={item.cents} variant="label" numberOfLines={1} style={[styles.value, styles.money]} />
+              <MoneyText
+                cents={item.cents}
+                variant="label"
+                numberOfLines={1}
+                style={[styles.value, styles.money]}
+              />
               <MoneyText
                 cents={item.previousCents}
                 variant="caption"

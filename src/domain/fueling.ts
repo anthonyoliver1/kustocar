@@ -128,7 +128,9 @@ const ethanols: readonly EnergyType[] = ['etanol', 'etanol_aditivado'];
 
 /** O veículo aceita gasolina e etanol (só então a comparação faz sentido). */
 export function acceptsGasolineAndEthanol(fuels: readonly FuelType[]): boolean {
-  return fuels.some((fuel) => gasolines.includes(fuel)) && fuels.some((fuel) => ethanols.includes(fuel));
+  return (
+    fuels.some((fuel) => gasolines.includes(fuel)) && fuels.some((fuel) => ethanols.includes(fuel))
+  );
 }
 
 /**
@@ -137,7 +139,9 @@ export function acceptsGasolineAndEthanol(fuels: readonly FuelType[]): boolean {
  */
 export function comparisonPrices(typed: readonly FuelLine[], history: readonly FuelLine[]) {
   const pick = (group: readonly EnergyType[]) => {
-    const fromTyped = typed.find((line) => group.includes(line.fuelType) && line.pricePerUnitMilli > 0);
+    const fromTyped = typed.find(
+      (line) => group.includes(line.fuelType) && line.pricePerUnitMilli > 0,
+    );
     if (fromTyped) return fromTyped.pricePerUnitMilli;
     for (let i = history.length - 1; i >= 0; i--) {
       if (group.includes(history[i]!.fuelType)) return history[i]!.pricePerUnitMilli;
@@ -192,7 +196,12 @@ export function averageConsumption(records: readonly FuelingRecord[]): number | 
  */
 export function vehicleConsumption(
   powertrain: Powertrain,
-  fuelings: readonly { fuelingId: number; odometerKm: number | null; fullTank: boolean; category: ExpenseCategory }[],
+  fuelings: readonly {
+    fuelingId: number;
+    odometerKm: number | null;
+    fullTank: boolean;
+    category: ExpenseCategory;
+  }[],
   lines: readonly { fuelingId: number; fuelType: EnergyType; quantity: number }[],
 ): Record<EnergyKind, number | null> {
   const average = (kind: EnergyKind) =>
@@ -209,7 +218,11 @@ export function vehicleConsumption(
 }
 
 /** Combustíveis da linha do abastecimento: os do veículo; na recarga, só a energia elétrica. */
-export function energyOptions(kind: EnergyKind, fuelsAccepted: readonly FuelType[], allFuels: readonly FuelType[]) {
+export function energyOptions(
+  kind: EnergyKind,
+  fuelsAccepted: readonly FuelType[],
+  allFuels: readonly FuelType[],
+) {
   if (kind === 'charge') return ['eletricidade'] as const satisfies readonly EnergyType[];
   return fuelsAccepted.length > 0 ? fuelsAccepted : allFuels;
 }
@@ -234,6 +247,7 @@ export function fuelingPreview(input: {
     consumption,
     costPerKmCents: costPerKmCents(totalCents, km),
     autonomyKm: consumption === null || !capacity ? null : autonomyKm(consumption, capacity),
-    comparison: consumption === null ? null : compareWithAverage(consumption, consumptionCycles(history)),
+    comparison:
+      consumption === null ? null : compareWithAverage(consumption, consumptionCycles(history)),
   };
 }

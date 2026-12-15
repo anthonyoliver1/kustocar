@@ -25,7 +25,10 @@ function storedFileName(uri: string | null): string | null {
  * Compara pelo nome do arquivo: no iOS o caminho da pasta do app pode mudar entre versões,
  * então a URI gravada no banco nem sempre bate com a URI atual do mesmo arquivo.
  */
-export function unusedImageNames(fileNames: readonly string[], referencedUris: readonly (string | null)[]): string[] {
+export function unusedImageNames(
+  fileNames: readonly string[],
+  referencedUris: readonly (string | null)[],
+): string[] {
   const used = new Set(
     referencedUris
       .map(storedFileName)

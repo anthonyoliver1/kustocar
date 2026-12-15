@@ -33,7 +33,10 @@ export function updateReminder(id: number, data: Partial<NewReminder>) {
  * (a sincronização cancela as notificações). paidAt: o dia, 'yyyy-MM-dd'.
  */
 export function markReminderPaid(id: number, paidAt: string) {
-  db.update(reminders).set({ status: 'pago', paidAt, notificationId: null }).where(eq(reminders.id, id)).run();
+  db.update(reminders)
+    .set({ status: 'pago', paidAt, notificationId: null })
+    .where(eq(reminders.id, id))
+    .run();
 }
 
 /** "Desfazer" e "Reabrir": volta a ficar em aberto, com a mesma data e o mesmo km. */

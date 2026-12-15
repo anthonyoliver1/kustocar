@@ -41,11 +41,37 @@ jest.mock('@/db/repositories/fuelings', () => ({
 }));
 
 const vehicle = (values: Partial<Vehicle>) =>
-  ({ powertrain: 'combustao', tankCapacityL: 50, batteryCapacityKwh: null, ...values }) as Vehicle;
-const flex = vehicle({ id: 1, nickname: 'Flex', odometerKm: 35040, fuelsAccepted: ['gasolina_comum', 'etanol'] });
-const flexMoto = vehicle({ id: 2, nickname: 'Moto', odometerKm: 18350, fuelsAccepted: ['gasolina_comum', 'etanol'] });
-const gasoline = vehicle({ id: 3, nickname: 'Antigo', odometerKm: 90000, fuelsAccepted: ['gasolina_comum'] });
-const electric = vehicle({ id: 4, nickname: 'Elétrico', odometerKm: 5000, powertrain: 'eletrico', fuelsAccepted: [] });
+  ({
+    powertrain: 'combustao',
+    tankCapacityL: 50,
+    batteryCapacityKwh: null,
+    ...values,
+  }) as Vehicle;
+const flex = vehicle({
+  id: 1,
+  nickname: 'Flex',
+  odometerKm: 35040,
+  fuelsAccepted: ['gasolina_comum', 'etanol'],
+});
+const flexMoto = vehicle({
+  id: 2,
+  nickname: 'Moto',
+  odometerKm: 18350,
+  fuelsAccepted: ['gasolina_comum', 'etanol'],
+});
+const gasoline = vehicle({
+  id: 3,
+  nickname: 'Antigo',
+  odometerKm: 90000,
+  fuelsAccepted: ['gasolina_comum'],
+});
+const electric = vehicle({
+  id: 4,
+  nickname: 'Elétrico',
+  odometerKm: 5000,
+  powertrain: 'eletrico',
+  fuelsAccepted: [],
+});
 
 const vehicles = [flex, flexMoto, gasoline, electric];
 const duplicate = async (activeVehicle: Vehicle) => {
@@ -95,7 +121,10 @@ describe('duplicar abastecimento', () => {
 describe('campo de preço', () => {
   it('mostra duas casas enquanto a pessoa digita', async () => {
     await duplicate(flex);
-    await fireEvent.changeText(screen.getByDisplayValue('419', { includeHiddenElements: true }), '599');
+    await fireEvent.changeText(
+      screen.getByDisplayValue('419', { includeHiddenElements: true }),
+      '599',
+    );
     expect(screen.getByText('5,99')).toBeOnTheScreen();
     expect(screen.queryByText('4,19')).toBeNull();
   });
@@ -104,7 +133,8 @@ describe('campo de preço', () => {
 describe('odômetro do abastecimento', () => {
   it('mostra o ponto de milhar sem reescrever o que foi digitado', async () => {
     await duplicate(flex);
-    const hiddenInput = (digits: string) => screen.getByDisplayValue(digits, { includeHiddenElements: true });
+    const hiddenInput = (digits: string) =>
+      screen.getByDisplayValue(digits, { includeHiddenElements: true });
 
     await fireEvent.changeText(hiddenInput('35040'), '3');
     for (const typed of ['35', '351', '3512', '35120']) {
@@ -112,6 +142,8 @@ describe('odômetro do abastecimento', () => {
       expect(hiddenInput(typed)).toBeOnTheScreen();
     }
     expect(screen.getByText('35.120')).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Odômetro no painel agora: 35.120 km' })).toBeOnTheScreen();
+    expect(
+      screen.getByRole('button', { name: 'Odômetro no painel agora: 35.120 km' }),
+    ).toBeOnTheScreen();
   });
 });

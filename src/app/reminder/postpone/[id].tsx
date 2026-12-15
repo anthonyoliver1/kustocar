@@ -40,12 +40,18 @@ export default function PostponeReminderScreen() {
     <Screen>
       <Stack.Screen
         options={{
-          headerLeft: () => <IconButton icon="close" accessibilityLabel="Cancelar" onPress={() => router.back()} />,
+          headerLeft: () => (
+            <IconButton icon="close" accessibilityLabel="Cancelar" onPress={() => router.back()} />
+          ),
         }}
       />
       {reminder ? (
         <View style={styles.screen}>
-          <ScrollView showsVerticalScrollIndicator={false} contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.content}>
+          <ScrollView
+            showsVerticalScrollIndicator={false}
+            contentInsetAdjustmentBehavior="automatic"
+            contentContainerStyle={styles.content}
+          >
             <Card>
               <Text variant="label">{reminder.title}</Text>
               <Text variant="caption" color="textMuted">

@@ -14,7 +14,13 @@ type SettingsRowProps = {
 };
 
 /** Linha de Ajustes com ícone em destaque, título, descrição e seta. */
-export function SettingsRow({ icon, title, subtitle, disabled = false, onPress }: SettingsRowProps) {
+export function SettingsRow({
+  icon,
+  title,
+  subtitle,
+  disabled = false,
+  onPress,
+}: SettingsRowProps) {
   const { colors } = useTheme();
 
   return (
@@ -42,8 +48,20 @@ export function SettingsRow({ icon, title, subtitle, disabled = false, onPress }
 }
 
 const styles = StyleSheet.create({
-  row: { minHeight: minTouchSize + 20, flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.sm },
-  icon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  row: {
+    minHeight: minTouchSize + 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    paddingVertical: spacing.sm,
+  },
+  icon: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   texts: { flex: 1, gap: 2 },
   dimmed: { opacity: 0.5 },
 });

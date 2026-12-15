@@ -28,7 +28,14 @@ type EmptyStateProps = {
  * Estado vazio de uma tela ou lista: ícone num quadrado, título, explicação curta e,
  * se fizer sentido, um botão com o próximo passo. Sem card em volta, para ocupar o espaço livre.
  */
-export function EmptyState({ icon, title, description, action, size = 'regular', style }: EmptyStateProps) {
+export function EmptyState({
+  icon,
+  title,
+  description,
+  action,
+  size = 'regular',
+  style,
+}: EmptyStateProps) {
   const compact = size === 'compact';
 
   return (

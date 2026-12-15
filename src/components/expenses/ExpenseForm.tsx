@@ -1,46 +1,46 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import { format, parseISO } from "date-fns";
-import { router } from "expo-router";
-import { Controller, useFieldArray, useForm, useWatch } from "react-hook-form";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { zodResolver } from '@hookform/resolvers/zod';
+import { format, parseISO } from 'date-fns';
+import { router } from 'expo-router';
+import { Controller, useFieldArray, useForm, useWatch } from 'react-hook-form';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { NextReminderFields } from "@/components/expenses/NextReminderFields";
-import { confirmOdometerJump } from "@/components/form/confirmOdometerJump";
-import { DateField } from "@/components/form/DateField";
-import { FieldGroup, FieldRow } from "@/components/form/FieldGroup";
-import { FormKmField, FormPriceField } from "@/components/form/FormDigitsField";
-import { FormFooter } from "@/components/form/FormFooter";
-import { FormTextField } from "@/components/form/FormTextField";
-import { ImageField } from "@/components/form/ImageField";
-import { MoneyField } from "@/components/form/MoneyField";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Chip } from "@/components/ui/Chip";
-import { IconButton } from "@/components/ui/IconButton";
-import { IconTile } from "@/components/ui/IconTile";
-import { ListRow } from "@/components/ui/ListRow";
-import { SectionTitle } from "@/components/ui/SectionTitle";
-import { Text } from "@/components/ui/Text";
-import { odometerBefore } from "@/db/repositories/expenses";
-import type { Vehicle } from "@/db/schema";
-import { formatInputKm, formatKm } from "@/domain/format";
-import { categoryLabels, vehicleName } from "@/domain/labels";
-import { checkOdometer } from "@/domain/odometer";
-import { categoriesFor, compatibleCategory } from "@/domain/powertrain";
+import { NextReminderFields } from '@/components/expenses/NextReminderFields';
+import { confirmOdometerJump } from '@/components/form/confirmOdometerJump';
+import { DateField } from '@/components/form/DateField';
+import { FieldGroup, FieldRow } from '@/components/form/FieldGroup';
+import { FormKmField, FormPriceField } from '@/components/form/FormDigitsField';
+import { FormFooter } from '@/components/form/FormFooter';
+import { FormTextField } from '@/components/form/FormTextField';
+import { ImageField } from '@/components/form/ImageField';
+import { MoneyField } from '@/components/form/MoneyField';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Chip } from '@/components/ui/Chip';
+import { IconButton } from '@/components/ui/IconButton';
+import { IconTile } from '@/components/ui/IconTile';
+import { ListRow } from '@/components/ui/ListRow';
+import { SectionTitle } from '@/components/ui/SectionTitle';
+import { Text } from '@/components/ui/Text';
+import { odometerBefore } from '@/db/repositories/expenses';
+import type { Vehicle } from '@/db/schema';
+import { formatInputKm, formatKm } from '@/domain/format';
+import { categoryLabels, vehicleName } from '@/domain/labels';
+import { checkOdometer } from '@/domain/odometer';
+import { categoriesFor, compatibleCategory } from '@/domain/powertrain';
 import {
   emptyExpenseItem,
   expenseFormSchema,
   typedItemsTotalCents,
   type ExpenseFormInput,
   type ExpenseFormOutput,
-} from "@/forms/expenseForm";
-import { spacing } from "@/theme/tokens";
-import { useTheme } from "@/theme/useTheme";
+} from '@/forms/expenseForm';
+import { spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
 const DATE_TIME = "yyyy-MM-dd'T'HH:mm";
 
 type ExpenseFormProps = {
-  mode: "create" | "edit";
+  mode: 'create' | 'edit';
   /** Na criação, os veículos que podem receber a despesa; na edição, só o dela. */
   vehicles: readonly Vehicle[];
   defaultValues: ExpenseFormInput;
@@ -61,19 +61,22 @@ export function ExpenseForm({
   onSave,
 }: ExpenseFormProps) {
   const { colors } = useTheme();
-  const { control, handleSubmit, setError, clearErrors, setValue, formState } =
-    useForm<ExpenseFormInput, unknown, ExpenseFormOutput>({
-      resolver: zodResolver(expenseFormSchema),
-      defaultValues,
-    });
-  const vehicleId = useWatch({ control, name: "vehicleId" });
-  const category = useWatch({ control, name: "category" });
+  const { control, handleSubmit, setError, clearErrors, setValue, formState } = useForm<
+    ExpenseFormInput,
+    unknown,
+    ExpenseFormOutput
+  >({
+    resolver: zodResolver(expenseFormSchema),
+    defaultValues,
+  });
+  const vehicleId = useWatch({ control, name: 'vehicleId' });
+  const category = useWatch({ control, name: 'category' });
   const {
     fields: itemFields,
     append: addItem,
     remove: removeItem,
-  } = useFieldArray({ control, name: "items" });
-  const items = useWatch({ control, name: "items" });
+  } = useFieldArray({ control, name: 'items' });
+  const items = useWatch({ control, name: 'items' });
   // Com itens, o valor da despesa é a soma deles e deixa de ser digitado.
   const hasItems = itemFields.length > 0;
   const vehicle = vehicles.find((item) => item.id === vehicleId);
@@ -82,25 +85,24 @@ export function ExpenseForm({
   // Combustível e Recarga conforme a motorização; na edição a categoria salva continua na lista.
   const allowed = categoriesFor(vehicle.powertrain);
   const categories =
-    mode === "create" || allowed.includes(defaultValues.category)
+    mode === 'create' || allowed.includes(defaultValues.category)
       ? allowed
       : [defaultValues.category, ...allowed];
 
   const chooseVehicle = (next: Vehicle) => {
     if (next.id === vehicle.id) return;
-    setValue("vehicleId", next.id);
-    setValue("category", compatibleCategory(category, next.powertrain));
+    setValue('vehicleId', next.id);
+    setValue('category', compatibleCategory(category, next.powertrain));
     // O km digitado era do outro veículo: salvo neste, poderia subir o odômetro dele.
-    setValue("odometerKm", "");
-    clearErrors("odometerKm");
+    setValue('odometerKm', '');
+    clearErrors('odometerKm');
   };
 
   const save = async (values: ExpenseFormOutput) => {
     const { odometerKm } = values;
     // Na edição, só valida o odômetro se ele mudou.
     const changed =
-      mode === "create" ||
-      String(odometerKm ?? "") !== defaultValues.odometerKm.replace(/\D/g, "");
+      mode === 'create' || String(odometerKm ?? '') !== defaultValues.odometerKm.replace(/\D/g, '');
     // Na criação, o último registro é o odômetro do veículo. Na edição, o da própria despesa entra
     // nele, então vale o maior das outras despesas anteriores: assim um km errado pode ser corrigido.
     const lastKm =
@@ -109,16 +111,13 @@ export function ExpenseForm({
         : odometerBefore(vehicle.id, values.date, editingExpenseId);
     if (odometerKm !== null && changed && lastKm !== null) {
       const check = checkOdometer(odometerKm, lastKm);
-      if (check === "below_last") {
-        setError("odometerKm", {
+      if (check === 'below_last') {
+        setError('odometerKm', {
           message: `Menor que o último registro (${formatKm(lastKm)}).`,
         });
         return;
       }
-      if (
-        check === "needs_confirmation" &&
-        !(await confirmOdometerJump(odometerKm - lastKm))
-      ) {
+      if (check === 'needs_confirmation' && !(await confirmOdometerJump(odometerKm - lastKm))) {
         return;
       }
     }
@@ -134,7 +133,7 @@ export function ExpenseForm({
         keyboardShouldPersistTaps="handled"
         automaticallyAdjustKeyboardInsets
       >
-        {mode === "create" && vehicles.length > 1 ? (
+        {mode === 'create' && vehicles.length > 1 ? (
           <>
             <Text variant="label" color="textMuted">
               Veículo
@@ -198,42 +197,30 @@ export function ExpenseForm({
           )}
         />
 
-        {mode === "create" && category === "combustivel" ? (
+        {mode === 'create' && category === 'combustivel' ? (
           <Card variant="accent">
             <ListRow
               title="Registrar como abastecimento"
               subtitle="Litros, preço e tanque cheio para calcular o consumo"
-              leading={
-                <IconTile
-                  icon="local_gas_station"
-                  color="primary"
-                  background="surface"
-                />
-              }
+              leading={<IconTile icon="local_gas_station" color="primary" background="surface" />}
               onPress={() =>
                 router.replace({
-                  pathname: "/fueling/new",
+                  pathname: '/fueling/new',
                   params: { vehicleId: String(vehicle.id) },
                 })
               }
             />
           </Card>
         ) : null}
-        {mode === "create" && category === "recarga" ? (
+        {mode === 'create' && category === 'recarga' ? (
           <Card variant="accent">
             <ListRow
               title="Registrar como recarga"
               subtitle="kWh, preço e carga completa para calcular o consumo"
-              leading={
-                <IconTile
-                  icon="ev_station"
-                  color="primary"
-                  background="surface"
-                />
-              }
+              leading={<IconTile icon="ev_station" color="primary" background="surface" />}
               onPress={() =>
                 router.replace({
-                  pathname: "/charging/new",
+                  pathname: '/charging/new',
                   params: { vehicleId: String(vehicle.id) },
                 })
               }
@@ -258,9 +245,7 @@ export function ExpenseForm({
                   variant="grouped"
                   label="Data"
                   value={parseISO(field.value)}
-                  onChange={(date) =>
-                    date && field.onChange(format(date, DATE_TIME))
-                  }
+                  onChange={(date) => date && field.onChange(format(date, DATE_TIME))}
                 />
               )}
             />
@@ -280,9 +265,7 @@ export function ExpenseForm({
           />
         </FieldGroup>
 
-        {hasReminder ? null : (
-          <NextReminderFields control={control} vehicle={vehicle} />
-        )}
+        {hasReminder ? null : <NextReminderFields control={control} vehicle={vehicle} />}
 
         <View style={styles.items}>
           <SectionTitle>Itens (opcional)</SectionTitle>
@@ -299,12 +282,7 @@ export function ExpenseForm({
                       placeholder="Ex.: Filtro de óleo"
                     />
                   </View>
-                  <View
-                    style={[
-                      styles.itemAmount,
-                      { borderLeftColor: colors.border },
-                    ]}
-                  >
+                  <View style={[styles.itemAmount, { borderLeftColor: colors.border }]}>
                     <FormPriceField
                       variant="grouped"
                       control={control}
@@ -323,8 +301,7 @@ export function ExpenseForm({
             </FieldGroup>
           ) : (
             <Text variant="caption" color="textMuted">
-              Detalhe peças e serviços. Com itens, o valor da despesa é a soma
-              deles.
+              Detalhe peças e serviços. Com itens, o valor da despesa é a soma deles.
             </Text>
           )}
           <Button
@@ -349,7 +326,7 @@ export function ExpenseForm({
       </ScrollView>
       <FormFooter>
         <Button
-          label={mode === "create" ? "Salvar despesa" : "Salvar alterações"}
+          label={mode === 'create' ? 'Salvar despesa' : 'Salvar alterações'}
           onPress={handleSubmit(save)}
           disabled={formState.isSubmitting}
         />
@@ -368,19 +345,19 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxl,
   },
   center: {
-    textAlign: "center",
+    textAlign: 'center',
   },
   chips: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: spacing.sm,
   },
   items: {
     gap: spacing.sm,
   },
   itemRow: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   itemDescription: {
     flex: 3,

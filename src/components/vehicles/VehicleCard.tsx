@@ -63,7 +63,9 @@ export function VehicleCard({
               <Text variant="heading">{name}</Text>
               <Text variant="caption" color="textMuted">
                 {vehicle.yearManufacture}/{vehicle.yearModel} · {vehicle.plate}
-                {vehicle.powertrain === 'combustao' ? '' : ` · ${powertrainLabels[vehicle.powertrain]}`}
+                {vehicle.powertrain === 'combustao'
+                  ? ''
+                  : ` · ${powertrainLabels[vehicle.powertrain]}`}
               </Text>
             </View>
             <View style={styles.actions}>
@@ -90,10 +92,19 @@ export function VehicleCard({
               </Text>
             </Stat>
             <Stat label="Este mês">
-              <MoneyText cents={monthCents} variant="label" numberOfLines={1} adjustsFontSizeToFit />
+              <MoneyText
+                cents={monthCents}
+                variant="label"
+                numberOfLines={1}
+                adjustsFontSizeToFit
+              />
             </Stat>
             <Stat label="Consumo">
-              <ConsumptionText powertrain={vehicle.powertrain} consumption={consumption} variant="label" />
+              <ConsumptionText
+                powertrain={vehicle.powertrain}
+                consumption={consumption}
+                variant="label"
+              />
             </Stat>
           </View>
 
@@ -125,7 +136,11 @@ function StatusBadge({ status }: { status: VehicleStatus }) {
       return (
         <Badge
           tone="warning"
-          label={status.days === 0 ? `${status.title}: vence hoje` : `${status.title}: em ${status.days} dias`}
+          label={
+            status.days === 0
+              ? `${status.title}: vence hoje`
+              : `${status.title}: em ${status.days} dias`
+          }
         />
       );
     case 'ok':

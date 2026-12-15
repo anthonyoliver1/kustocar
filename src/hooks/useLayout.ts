@@ -27,6 +27,8 @@ export function useOrientationPolicy() {
     const request = large
       ? ScreenOrientation.unlockAsync()
       : ScreenOrientation.lockAsync(ScreenOrientation.OrientationLock.PORTRAIT_UP);
-    request.catch((error: unknown) => console.warn('Não foi possível ajustar a orientação.', error));
+    request.catch((error: unknown) =>
+      console.warn('Não foi possível ajustar a orientação.', error),
+    );
   }, [large]);
 }

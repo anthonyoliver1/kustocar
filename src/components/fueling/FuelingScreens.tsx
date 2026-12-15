@@ -31,7 +31,10 @@ import { FuelingForm, type FuelingSave } from './FuelingForm';
 const supports = (energy: EnergyKind, vehicle: Vehicle) =>
   energy === 'charge' ? usesCharging(vehicle.powertrain) : usesFuel(vehicle.powertrain);
 
-function toNewFueling(energy: EnergyKind, { values, lines, totalCents, discountCents }: FuelingSave): NewFueling {
+function toNewFueling(
+  energy: EnergyKind,
+  { values, lines, totalCents, discountCents }: FuelingSave,
+): NewFueling {
   return {
     category: energyCategories[energy],
     expense: {
@@ -83,7 +86,10 @@ export function NewFuelingScreen({
   const candidates = vehicles.filter((vehicle) => supports(energy, vehicle));
   const candidate = (id: number | undefined) => candidates.find((vehicle) => vehicle.id === id);
   const initial =
-    candidate(vehicleId) ?? candidate(activeVehicle?.id) ?? candidate(source?.expense.vehicleId) ?? candidates[0];
+    candidate(vehicleId) ??
+    candidate(activeVehicle?.id) ??
+    candidate(source?.expense.vehicleId) ??
+    candidates[0];
   const fuels = energyOptions(energy, initial?.fuelsAccepted ?? [], fuelTypes);
   const now = format(new Date(), "yyyy-MM-dd'T'HH:mm");
 
@@ -96,7 +102,9 @@ export function NewFuelingScreen({
     <Screen>
       <Stack.Screen
         options={{
-          headerLeft: () => <IconButton icon="close" accessibilityLabel="Fechar" onPress={() => router.back()} />,
+          headerLeft: () => (
+            <IconButton icon="close" accessibilityLabel="Fechar" onPress={() => router.back()} />
+          ),
         }}
       />
       {initial ? (
@@ -106,7 +114,14 @@ export function NewFuelingScreen({
           vehicles={candidates}
           defaultValues={
             source
-              ? duplicateFuelingValues(source.expense, source.fueling, source.lines, initial, fuels, now)
+              ? duplicateFuelingValues(
+                  source.expense,
+                  source.fueling,
+                  source.lines,
+                  initial,
+                  fuels,
+                  now,
+                )
               : {
                   vehicleId: initial.id,
                   odometerKm: String(initial.odometerKm),
@@ -128,7 +143,11 @@ export function NewFuelingScreen({
           icon={energy === 'charge' ? 'ev_station' : 'local_gas_station'}
           title="Nenhum veículo para isso"
           description={energyCopy[energy].noVehicle}
-          action={{ label: 'Cadastrar veículo', icon: 'add', onPress: () => router.replace('/vehicle/new') }}
+          action={{
+            label: 'Cadastrar veículo',
+            icon: 'add',
+            onPress: () => router.replace('/vehicle/new'),
+          }}
         />
       )}
     </Screen>
@@ -136,7 +155,13 @@ export function NewFuelingScreen({
 }
 
 /** Edita um abastecimento ou uma recarga; o id é o da despesa. */
-export function EditFuelingScreen({ energy, expenseId }: { energy: EnergyKind; expenseId: number }) {
+export function EditFuelingScreen({
+  energy,
+  expenseId,
+}: {
+  energy: EnergyKind;
+  expenseId: number;
+}) {
   // Lido uma vez ao abrir: o formulário só usa os valores iniciais.
   const [loaded] = useState(() => {
     const expense = expenseQuery(expenseId).get();
@@ -149,7 +174,9 @@ export function EditFuelingScreen({ energy, expenseId }: { energy: EnergyKind; e
   });
 
   const save = (result: FuelingSave) => {
-    saveWithKmNotices(result.values.vehicleId, () => updateFueling(expenseId, toNewFueling(energy, result)));
+    saveWithKmNotices(result.values.vehicleId, () =>
+      updateFueling(expenseId, toNewFueling(energy, result)),
+    );
     cleanUnusedImages();
     router.back();
   };
@@ -158,7 +185,9 @@ export function EditFuelingScreen({ energy, expenseId }: { energy: EnergyKind; e
     <Screen>
       <Stack.Screen
         options={{
-          headerLeft: () => <IconButton icon="close" accessibilityLabel="Cancelar" onPress={() => router.back()} />,
+          headerLeft: () => (
+            <IconButton icon="close" accessibilityLabel="Cancelar" onPress={() => router.back()} />
+          ),
         }}
       />
       {loaded ? (

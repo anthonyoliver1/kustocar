@@ -83,7 +83,10 @@ export default function VencimentosScreen() {
             today={today}
             onPay={() => pay(item.current)}
             onPostpone={() =>
-              router.push({ pathname: '/reminder/postpone/[id]', params: { id: String(item.current.id) } })
+              router.push({
+                pathname: '/reminder/postpone/[id]',
+                params: { id: String(item.current.id) },
+              })
             }
           />
         </Fragment>
@@ -145,7 +148,11 @@ export default function VencimentosScreen() {
             action={
               filter === null
                 ? undefined
-                : { label: 'Ver todos os veículos', variant: 'secondary', onPress: () => setFilter(null) }
+                : {
+                    label: 'Ver todos os veículos',
+                    variant: 'secondary',
+                    onPress: () => setFilter(null),
+                  }
             }
           />
         ) : null}
@@ -154,8 +161,18 @@ export default function VencimentosScreen() {
         <Columns
           wide={wide}
           gap={0}
-          left={<View style={styles.list}>{renderList(wide ? items.filter((item) => item.group !== 'later') : items)}</View>}
-          right={wide ? <View style={styles.list}>{renderList(items.filter((item) => item.group === 'later'))}</View> : null}
+          left={
+            <View style={styles.list}>
+              {renderList(wide ? items.filter((item) => item.group !== 'later') : items)}
+            </View>
+          }
+          right={
+            wide ? (
+              <View style={styles.list}>
+                {renderList(items.filter((item) => item.group === 'later'))}
+              </View>
+            ) : null
+          }
         />
 
         <PaidSection

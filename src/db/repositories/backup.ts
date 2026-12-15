@@ -11,11 +11,19 @@ export function backupData(vehicleIds: readonly number[]): BackupData {
   const vehicleRows = db.select().from(vehicles).where(inArray(vehicles.id, ids)).all();
   const expenseRows = db.select().from(expenses).where(inArray(expenses.vehicleId, ids)).all();
   const expenseIds = expenseRows.map((expense) => expense.id);
-  const fuelingRows = db.select().from(fuelings).where(inArray(fuelings.expenseId, expenseIds)).all();
+  const fuelingRows = db
+    .select()
+    .from(fuelings)
+    .where(inArray(fuelings.expenseId, expenseIds))
+    .all();
   return {
     vehicles: vehicleRows,
     expenses: expenseRows,
-    expenseItems: db.select().from(expenseItems).where(inArray(expenseItems.expenseId, expenseIds)).all(),
+    expenseItems: db
+      .select()
+      .from(expenseItems)
+      .where(inArray(expenseItems.expenseId, expenseIds))
+      .all(),
     fuelings: fuelingRows,
     fuelingLines: db
       .select()

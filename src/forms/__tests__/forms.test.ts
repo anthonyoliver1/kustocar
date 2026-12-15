@@ -56,22 +56,40 @@ describe('vehicleFormSchema', () => {
   });
 
   it('rejeita placa, RENAVAM e combustíveis inválidos', () => {
-    const result = vehicleFormSchema.safeParse({ ...vehicle, plate: 'AB1234', renavam: '123', fuelsAccepted: [] });
+    const result = vehicleFormSchema.safeParse({
+      ...vehicle,
+      plate: 'AB1234',
+      renavam: '123',
+      fuelsAccepted: [],
+    });
     expect(errorsOf(result)).toEqual(expect.arrayContaining(['plate', 'renavam', 'fuelsAccepted']));
   });
 
   it('ano do modelo é o de fabricação ou o seguinte', () => {
-    expect(errorsOf(vehicleFormSchema.safeParse({ ...vehicle, yearModel: '2022' }))).toContain('yearModel');
-    expect(errorsOf(vehicleFormSchema.safeParse({ ...vehicle, yearModel: '2018' }))).toContain('yearModel');
+    expect(errorsOf(vehicleFormSchema.safeParse({ ...vehicle, yearModel: '2022' }))).toContain(
+      'yearModel',
+    );
+    expect(errorsOf(vehicleFormSchema.safeParse({ ...vehicle, yearModel: '2018' }))).toContain(
+      'yearModel',
+    );
   });
 
   it('exige tanque e odômetro', () => {
-    const result = vehicleFormSchema.safeParse({ ...vehicle, tankCapacityL: '', odometerKm: '' });
+    const result = vehicleFormSchema.safeParse({
+      ...vehicle,
+      tankCapacityL: '',
+      odometerKm: '',
+    });
     expect(errorsOf(result)).toEqual(expect.arrayContaining(['tankCapacityL', 'odometerKm']));
   });
 
   it('elétrico: exige bateria e dispensa combustível e tanque', () => {
-    const electric = { ...vehicle, powertrain: 'eletrico' as const, fuelsAccepted: [], tankCapacityL: '' };
+    const electric = {
+      ...vehicle,
+      powertrain: 'eletrico' as const,
+      fuelsAccepted: [],
+      tankCapacityL: '',
+    };
     expect(errorsOf(vehicleFormSchema.safeParse(electric))).toEqual(['batteryCapacityKwh']);
     expect(vehicleFormSchema.parse({ ...electric, batteryCapacityKwh: '60,5' })).toMatchObject({
       fuelsAccepted: [],
@@ -85,9 +103,22 @@ describe('vehicleFormSchema', () => {
       tankCapacityL: 47.5,
       batteryCapacityKwh: null,
     });
-    expect(errorsOf(vehicleFormSchema.safeParse({ ...vehicle, powertrain: 'hibrido_plugin', batteryCapacityKwh: '0' })))
-      .toEqual(['batteryCapacityKwh']);
-    expect(vehicleFormSchema.parse({ ...vehicle, powertrain: 'hibrido', batteryCapacityKwh: '18' })).toMatchObject({
+    expect(
+      errorsOf(
+        vehicleFormSchema.safeParse({
+          ...vehicle,
+          powertrain: 'hibrido_plugin',
+          batteryCapacityKwh: '0',
+        }),
+      ),
+    ).toEqual(['batteryCapacityKwh']);
+    expect(
+      vehicleFormSchema.parse({
+        ...vehicle,
+        powertrain: 'hibrido',
+        batteryCapacityKwh: '18',
+      }),
+    ).toMatchObject({
       batteryCapacityKwh: null,
     });
   });
@@ -119,7 +150,11 @@ describe('expenseFormSchema', () => {
   });
 
   it('exige valor e descrição', () => {
-    const result = expenseFormSchema.safeParse({ ...expense, amountCents: 0, description: ' ' });
+    const result = expenseFormSchema.safeParse({
+      ...expense,
+      amountCents: 0,
+      description: ' ',
+    });
     expect(errorsOf(result)).toEqual(expect.arrayContaining(['amountCents', 'description']));
   });
 
@@ -144,7 +179,10 @@ describe('expenseFormSchema', () => {
   });
 
   it('com itens, o valor digitado antes é ignorado', () => {
-    const result = expenseFormSchema.parse({ ...expense, items: [{ description: 'Óleo', amount: '100,00' }] });
+    const result = expenseFormSchema.parse({
+      ...expense,
+      items: [{ description: 'Óleo', amount: '100,00' }],
+    });
     expect(result.amountCents).toBe(10000);
   });
 
@@ -214,7 +252,10 @@ describe('"Lembrar da próxima" no formulário', () => {
   });
 
   it('ligado, começa com as sugestões', () => {
-    expect(expenseFormSchema.parse(values).nextReminder).toEqual({ dueDate: '2027-11-18', kmAhead: 10000 });
+    expect(expenseFormSchema.parse(values).nextReminder).toEqual({
+      dueDate: '2027-11-18',
+      kmAhead: 10000,
+    });
   });
 
   it('exige uma data depois da despesa, se for lembrar pela data', () => {
@@ -225,15 +266,25 @@ describe('"Lembrar da próxima" no formulário', () => {
   });
 
   it('exige os km, se for lembrar por km', () => {
-    expect(errorsOf(expenseFormSchema.safeParse({ ...values, remindBy: 'km', remindKm: '' }))).toEqual(['remindKm']);
-    expect(errorsOf(expenseFormSchema.safeParse({ ...values, remindBy: 'both', remindKm: '0' }))).toEqual(['remindKm']);
-    expect(expenseFormSchema.safeParse({ ...values, remindBy: 'date', remindKm: '' }).success).toBe(true);
+    expect(
+      errorsOf(expenseFormSchema.safeParse({ ...values, remindBy: 'km', remindKm: '' })),
+    ).toEqual(['remindKm']);
+    expect(
+      errorsOf(expenseFormSchema.safeParse({ ...values, remindBy: 'both', remindKm: '0' })),
+    ).toEqual(['remindKm']);
+    expect(expenseFormSchema.safeParse({ ...values, remindBy: 'date', remindKm: '' }).success).toBe(
+      true,
+    );
   });
 });
 
 describe('odômetro nos formulários', () => {
   it('o veículo abre com ponto de milhar, inclusive zero km, e salva o mesmo número', () => {
-    const saved = { fuelsAccepted: [], tankCapacityL: 47, batteryCapacityKwh: null } as unknown as Vehicle;
+    const saved = {
+      fuelsAccepted: [],
+      tankCapacityL: 47,
+      batteryCapacityKwh: null,
+    } as unknown as Vehicle;
     expect(vehicleToFormValues({ ...saved, odometerKm: 48320 }).odometerKm).toBe('48.320');
     expect(vehicleToFormValues({ ...saved, odometerKm: 0 }).odometerKm).toBe('0');
     expect(vehicleFormSchema.parse({ ...vehicle, odometerKm: '48.320' }).odometerKm).toBe(48320);
@@ -285,6 +336,8 @@ describe('veículo da despesa', () => {
   });
 
   it('duplicar troca para Outros a categoria que o veículo não usa', () => {
-    expect(duplicateExpenseValues(original, items, { id: 3, powertrain: 'combustao' }, now).category).toBe('outros');
+    expect(
+      duplicateExpenseValues(original, items, { id: 3, powertrain: 'combustao' }, now).category,
+    ).toBe('outros');
   });
 });

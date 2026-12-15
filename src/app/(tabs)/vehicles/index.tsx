@@ -1,50 +1,45 @@
-import { useLiveQuery } from "drizzle-orm/expo-sqlite";
-import { router, Stack } from "expo-router";
-import { useMemo, useState } from "react";
-import { Alert, ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { router, Stack } from 'expo-router';
+import { useMemo, useState } from 'react';
+import { Alert, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { Button } from "@/components/ui/Button";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Screen } from "@/components/ui/Screen";
-import { Text } from "@/components/ui/Text";
-import { VehicleCard } from "@/components/vehicles/VehicleCard";
-import { VehicleDetailPanel, VehicleListRow } from "@/components/vehicles/VehicleDetailPanel";
-import { allExpensesQuery } from "@/db/repositories/expenses";
-import {
-  fuelingHistoryLinesQuery,
-  fuelingHistoryQuery,
-} from "@/db/repositories/fuelings";
-import { remindersQuery } from "@/db/repositories/reminders";
-import { deleteVehicle } from "@/db/repositories/vehicles";
-import type { Vehicle } from "@/db/schema";
-import { costPerKmCents } from "@/domain/costs";
-import { dueItems } from "@/domain/dueItems";
-import { vehicleConsumption } from "@/domain/fueling";
-import { isInPeriod, kmInPeriod, monthToDate } from "@/domain/period";
-import { vehicleName } from "@/domain/labels";
-import { usesCharging, usesFuel } from "@/domain/powertrain";
-import { vehicleStatus } from "@/domain/reminders";
-import { nextActiveAfterRemoval } from "@/domain/vehicles";
-import { cleanUnusedImages } from "@/files/images";
-import { useActiveVehicle } from "@/hooks/useActiveVehicle";
-import { useIsWide } from "@/hooks/useLayout";
-import { syncReminderNotifications } from "@/notifications/reminderNotifications";
-import { useVehicleStore } from "@/store/useVehicleStore";
-import { spacing } from "@/theme/tokens";
-import { useTheme } from "@/theme/useTheme";
+import { Button } from '@/components/ui/Button';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Screen } from '@/components/ui/Screen';
+import { Text } from '@/components/ui/Text';
+import { VehicleCard } from '@/components/vehicles/VehicleCard';
+import { VehicleDetailPanel, VehicleListRow } from '@/components/vehicles/VehicleDetailPanel';
+import { allExpensesQuery } from '@/db/repositories/expenses';
+import { fuelingHistoryLinesQuery, fuelingHistoryQuery } from '@/db/repositories/fuelings';
+import { remindersQuery } from '@/db/repositories/reminders';
+import { deleteVehicle } from '@/db/repositories/vehicles';
+import type { Vehicle } from '@/db/schema';
+import { costPerKmCents } from '@/domain/costs';
+import { dueItems } from '@/domain/dueItems';
+import { vehicleConsumption } from '@/domain/fueling';
+import { isInPeriod, kmInPeriod, monthToDate } from '@/domain/period';
+import { vehicleName } from '@/domain/labels';
+import { usesCharging, usesFuel } from '@/domain/powertrain';
+import { vehicleStatus } from '@/domain/reminders';
+import { nextActiveAfterRemoval } from '@/domain/vehicles';
+import { cleanUnusedImages } from '@/files/images';
+import { useActiveVehicle } from '@/hooks/useActiveVehicle';
+import { useIsWide } from '@/hooks/useLayout';
+import { syncReminderNotifications } from '@/notifications/reminderNotifications';
+import { useVehicleStore } from '@/store/useVehicleStore';
+import { spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
 /** O que some junto com o veículo, conforme a motorização. */
 function removedRecords(vehicle: Vehicle): string {
-  if (!usesCharging(vehicle.powertrain)) return "abastecimentos";
-  return usesFuel(vehicle.powertrain) ? "abastecimentos, recargas" : "recargas";
+  if (!usesCharging(vehicle.powertrain)) return 'abastecimentos';
+  return usesFuel(vehicle.powertrain) ? 'abastecimentos, recargas' : 'recargas';
 }
 
 export default function VeiculosScreen() {
   const today = useMemo(() => new Date(), []);
   const { vehicles, activeVehicle } = useActiveVehicle();
-  const setActiveVehicleId = useVehicleStore(
-    (state) => state.setActiveVehicleId,
-  );
+  const setActiveVehicleId = useVehicleStore((state) => state.setActiveVehicleId);
   const { data: expenses } = useLiveQuery(allExpensesQuery());
   const { data: fuelings } = useLiveQuery(fuelingHistoryQuery());
   const { data: lines } = useLiveQuery(fuelingHistoryLinesQuery());
@@ -67,17 +62,17 @@ export default function VeiculosScreen() {
       lines,
     );
   const edit = (vehicle: Vehicle) =>
-    router.push({ pathname: "/vehicle/edit/[id]", params: { id: String(vehicle.id) } });
+    router.push({ pathname: '/vehicle/edit/[id]', params: { id: String(vehicle.id) } });
 
   const remove = (vehicle: Vehicle) => {
     Alert.alert(
       `Remover ${vehicleName(vehicle)}?`,
       `As despesas, ${removedRecords(vehicle)} e vencimentos deste veículo também serão apagados. Isso não pode ser desfeito.`,
       [
-        { text: "Cancelar", style: "cancel" },
+        { text: 'Cancelar', style: 'cancel' },
         {
-          text: "Remover",
-          style: "destructive",
+          text: 'Remover',
+          style: 'destructive',
           onPress: () => {
             deleteVehicle(vehicle.id);
             cleanUnusedImages();
@@ -110,7 +105,10 @@ export default function VeiculosScreen() {
           <ScrollView
             showsVerticalScrollIndicator={false}
             contentInsetAdjustmentBehavior="automatic"
-            style={[styles.listPane, { flex: landscape ? 0.8 : 1, borderRightColor: colors.border }]}
+            style={[
+              styles.listPane,
+              { flex: landscape ? 0.8 : 1, borderRightColor: colors.border },
+            ]}
             contentContainerStyle={styles.listContent}
           >
             {vehicles.map((vehicle) => (
@@ -126,7 +124,7 @@ export default function VeiculosScreen() {
               label="Adicionar veículo"
               icon="add"
               variant="dashed"
-              onPress={() => router.push("/vehicle/new")}
+              onPress={() => router.push('/vehicle/new')}
             />
           </ScrollView>
           <ScrollView
@@ -140,7 +138,10 @@ export default function VeiculosScreen() {
               active={selected.id === activeVehicle?.id}
               monthCents={monthCentsOf(selected)}
               consumption={consumptionOf(selected)}
-              costPerKmCents={costPerKmCents(monthCentsOf(selected), kmInPeriod(selectedExpenses, month))}
+              costPerKmCents={costPerKmCents(
+                monthCentsOf(selected),
+                kmInPeriod(selectedExpenses, month),
+              )}
               dueItems={dueItems(
                 reminders.filter((reminder) => reminder.vehicleId === selected.id),
                 new Map([[selected.id, selected.odometerKm]]),
@@ -173,8 +174,7 @@ export default function VeiculosScreen() {
           />
         ) : (
           <Text color="textMuted">
-            Toque em um veículo para torná-lo o ativo. Os lançamentos vão para
-            ele.
+            Toque em um veículo para torná-lo o ativo. Os lançamentos vão para ele.
           </Text>
         )}
         {vehicles.map((vehicle) => (
@@ -198,7 +198,7 @@ export default function VeiculosScreen() {
           label="Adicionar veículo"
           icon="add"
           variant="dashed"
-          onPress={() => router.push("/vehicle/new")}
+          onPress={() => router.push('/vehicle/new')}
         />
       </ScrollView>
     </Screen>
@@ -206,7 +206,7 @@ export default function VeiculosScreen() {
 }
 
 const styles = StyleSheet.create({
-  split: { flex: 1, flexDirection: "row" },
+  split: { flex: 1, flexDirection: 'row' },
   listPane: { borderRightWidth: StyleSheet.hairlineWidth },
   listContent: {
     paddingVertical: spacing.lg,

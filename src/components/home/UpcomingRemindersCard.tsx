@@ -15,7 +15,11 @@ type UpcomingRemindersCardProps = {
   today: Date;
 };
 
-export function UpcomingRemindersCard({ reminders, odometerKm, today }: UpcomingRemindersCardProps) {
+export function UpcomingRemindersCard({
+  reminders,
+  odometerKm,
+  today,
+}: UpcomingRemindersCardProps) {
   return (
     <Card divided={reminders.length > 0}>
       {reminders.length === 0 ? (
@@ -41,7 +45,15 @@ export function UpcomingRemindersCard({ reminders, odometerKm, today }: Upcoming
 }
 
 /** Ícone do tipo de vencimento; em destaque (laranja) quando está atrasado ou vence em até 60 dias. */
-function ReminderTile({ reminder, odometerKm, today }: { reminder: Reminder; odometerKm: number; today: Date }) {
+function ReminderTile({
+  reminder,
+  odometerKm,
+  today,
+}: {
+  reminder: Reminder;
+  odometerKm: number;
+  today: Date;
+}) {
   const urgent = dueGroupOf(reminder, odometerKm, today) !== 'later';
   return (
     <IconTile
@@ -58,12 +70,24 @@ function subtitleOf(reminder: Reminder, odometerKm: number, today: Date): string
     return `Vence ${formatDueDate(reminder.dueDate, today)}${amount}`;
   }
   const remaining = (reminder.dueOdometerKm ?? 0) - odometerKm;
-  return remaining > 0 ? `Faltam ${formatKm(remaining)}` : `Aos ${formatKm(reminder.dueOdometerKm ?? 0)}`;
+  return remaining > 0
+    ? `Faltam ${formatKm(remaining)}`
+    : `Aos ${formatKm(reminder.dueOdometerKm ?? 0)}`;
 }
 
-function DueBadge({ reminder, odometerKm, today }: { reminder: Reminder; odometerKm: number; today: Date }) {
+function DueBadge({
+  reminder,
+  odometerKm,
+  today,
+}: {
+  reminder: Reminder;
+  odometerKm: number;
+  today: Date;
+}) {
   if (!reminder.dueDate) {
-    return (reminder.dueOdometerKm ?? 0) <= odometerKm ? <Badge tone="warning" label="Atrasado" /> : null;
+    return (reminder.dueOdometerKm ?? 0) <= odometerKm ? (
+      <Badge tone="warning" label="Atrasado" />
+    ) : null;
   }
   const days = daysUntil(reminder.dueDate, today);
   if (days < 0) return <Badge tone="warning" label="Atrasado" />;

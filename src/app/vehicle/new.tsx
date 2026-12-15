@@ -27,7 +27,9 @@ export default function NewVehicleScreen() {
     <Screen>
       <Stack.Screen
         options={{
-          headerLeft: () => <IconButton icon="close" accessibilityLabel="Cancelar" onPress={() => router.back()} />,
+          headerLeft: () => (
+            <IconButton icon="close" accessibilityLabel="Cancelar" onPress={() => router.back()} />
+          ),
         }}
       />
       <VehicleForm mode="create" defaultValues={emptyVehicleForm} onSave={save} />

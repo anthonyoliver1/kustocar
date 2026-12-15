@@ -23,7 +23,9 @@ describe('releaseNotes', () => {
   it('usa versões MAJOR.MINOR.PATCH, sem repetir, da mais nova para a mais antiga', () => {
     for (const note of releaseNotes) expect(note.version).toMatch(/^\d+\.\d+\.\d+$/);
     for (let i = 1; i < releaseNotes.length; i++) {
-      expect(compareVersions(releaseNotes[i - 1].version, releaseNotes[i].version)).toBeGreaterThan(0);
+      expect(compareVersions(releaseNotes[i - 1].version, releaseNotes[i].version)).toBeGreaterThan(
+        0,
+      );
       expect(releaseNotes[i - 1].date >= releaseNotes[i].date).toBe(true);
     }
   });

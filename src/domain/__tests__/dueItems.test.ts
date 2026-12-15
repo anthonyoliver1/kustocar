@@ -29,13 +29,22 @@ const reminder = (overrides: Partial<DueReminder>): DueReminder => ({
 });
 
 const ipva = (n: number, dueDate: string, overrides: Partial<DueReminder> = {}) =>
-  reminder({ kind: 'ipva', title: `IPVA 2027 · parcela ${n}/3`, dueDate, installments: 3, amountCents: 41_230, ...overrides });
+  reminder({
+    kind: 'ipva',
+    title: `IPVA 2027 · parcela ${n}/3`,
+    dueDate,
+    installments: 3,
+    amountCents: 41_230,
+    ...overrides,
+  });
 
 describe('dueGroupOf', () => {
   it('atrasado quando a data passou ou o km foi atingido', () => {
     expect(dueGroupOf({ dueDate: '2026-11-25', dueOdometerKm: null }, 0, today)).toBe('overdue');
     expect(dueGroupOf({ dueDate: null, dueOdometerKm: 30_000 }, 31_905, today)).toBe('overdue');
-    expect(dueGroupOf({ dueDate: '2027-06-01', dueOdometerKm: 30_000 }, 30_000, today)).toBe('overdue');
+    expect(dueGroupOf({ dueDate: '2027-06-01', dueOdometerKm: 30_000 }, 30_000, today)).toBe(
+      'overdue',
+    );
   });
 
   it('próximos 60 dias inclui hoje e o 60º dia', () => {
@@ -80,7 +89,11 @@ describe('dueItems', () => {
     expect(items).toHaveLength(2);
     const civic = items.find((item) => item.vehicleId === 1)!;
     expect(civic.title).toBe('IPVA 2027 · 3 parcelas');
-    expect(civic.installments?.map((parcel) => parcel.dueDate)).toEqual(['2027-01-20', '2027-02-20', '2027-03-20']);
+    expect(civic.installments?.map((parcel) => parcel.dueDate)).toEqual([
+      '2027-01-20',
+      '2027-02-20',
+      '2027-03-20',
+    ]);
     expect(civic.current.dueDate).toBe('2027-02-20');
     expect(civic.amountCents).toBe(123_690);
     expect(civic.group).toBe('later');
@@ -106,7 +119,10 @@ describe('dueWhenText e dueStatusText', () => {
   it('por km', () => {
     expect(single({ dueOdometerKm: 30_000 })).toEqual(['passou 1.905 km', 'Atrasado']);
     expect(single({ dueOdometerKm: 31_905 })).toEqual(['chegou aos 31.905 km', 'Atrasado']);
-    expect(single({ dueOdometerKm: 32_705 })).toEqual(['aos 32.705 km · faltam 800 km', 'faltam 800 km']);
+    expect(single({ dueOdometerKm: 32_705 })).toEqual([
+      'aos 32.705 km · faltam 800 km',
+      'faltam 800 km',
+    ]);
   });
 
   it('por data', () => {
@@ -124,7 +140,11 @@ describe('dueWhenText e dueStatusText', () => {
   });
 
   it('IPVA parcelado indica a parcela atual', () => {
-    const items = dueItems([ipva(1, '2027-01-20', { status: 'pago' }), ipva(2, '2027-02-20')], odometers, today);
+    const items = dueItems(
+      [ipva(1, '2027-01-20', { status: 'pago' }), ipva(2, '2027-02-20')],
+      odometers,
+      today,
+    );
     expect(dueWhenText(items[0], 31_905, today)).toBe('2ª vence 20/02/2027');
   });
 });
@@ -160,8 +180,12 @@ describe('recentlyPaid', () => {
 
 describe('paidWhenText', () => {
   it('dia do pagamento, ou o vencimento nos antigos', () => {
-    expect(paidWhenText({ paidAt: '2026-11-20', dueDate: '2026-12-01' }, today)).toBe('pago em 20/11');
-    expect(paidWhenText({ paidAt: null, dueDate: '2025-12-01' }, today)).toBe('vencimento 01/12/2025');
+    expect(paidWhenText({ paidAt: '2026-11-20', dueDate: '2026-12-01' }, today)).toBe(
+      'pago em 20/11',
+    );
+    expect(paidWhenText({ paidAt: null, dueDate: '2025-12-01' }, today)).toBe(
+      'vencimento 01/12/2025',
+    );
     expect(paidWhenText({ paidAt: null, dueDate: null }, today)).toBe('pago');
   });
 });

@@ -2,7 +2,13 @@ import type { Vehicle } from '@/db/schema';
 
 import { csvExpenses, expensesCsv, type CsvExpense } from '../csv';
 
-const vehicle = { id: 1, brand: 'Volkswagen', model: 'Polo', nickname: null, plate: 'RIO2A23' } as Vehicle;
+const vehicle = {
+  id: 1,
+  brand: 'Volkswagen',
+  model: 'Polo',
+  nickname: null,
+  plate: 'RIO2A23',
+} as Vehicle;
 
 const expense = (overrides: Partial<CsvExpense>): CsvExpense => ({
   vehicleId: 1,
@@ -18,7 +24,11 @@ const expense = (overrides: Partial<CsvExpense>): CsvExpense => ({
   ...overrides,
 });
 
-const lines = (csv: string) => csv.replace(/^\uFEFF/, '').trimEnd().split('\r\n');
+const lines = (csv: string) =>
+  csv
+    .replace(/^\uFEFF/, '')
+    .trimEnd()
+    .split('\r\n');
 
 describe('expensesCsv', () => {
   it('começa com BOM, usa ";" e quebra de linha CRLF', () => {
@@ -45,7 +55,11 @@ describe('expensesCsv', () => {
               fullTank: true,
               discountCents: 500,
               lines: [
-                { fuelType: 'gasolina_comum', quantity: 30.456, pricePerUnitMilli: 6_299 },
+                {
+                  fuelType: 'gasolina_comum',
+                  quantity: 30.456,
+                  pricePerUnitMilli: 6_299,
+                },
                 { fuelType: 'etanol', quantity: 10, pricePerUnitMilli: 4_390 },
               ],
             },
@@ -54,32 +68,72 @@ describe('expensesCsv', () => {
         [vehicle],
       ),
     )[1].split(';');
-    expect(row.slice(9)).toEqual(['Gasolina comum + Etanol', '30,46 + 10', '6,299 + 4,390', 'Sim', '5,00', '']);
+    expect(row.slice(9)).toEqual([
+      'Gasolina comum + Etanol',
+      '30,46 + 10',
+      '6,299 + 4,390',
+      'Sim',
+      '5,00',
+      '',
+    ]);
   });
 
   it('põe entre aspas campos com ";", aspas ou quebra de linha', () => {
-    const row = lines(expensesCsv([expense({ description: 'Pneu "aro 15"; dianteiro', notes: 'a\nb' })], [vehicle]))[1];
+    const row = lines(
+      expensesCsv([expense({ description: 'Pneu "aro 15"; dianteiro', notes: 'a\nb' })], [vehicle]),
+    )[1];
     expect(row).toContain(';"Pneu ""aro 15""; dianteiro";');
     expect(row.endsWith(';"a\nb"')).toBe(true);
   });
 
   it('ordena por data', () => {
     const csv = expensesCsv(
-      [expense({ description: 'B', date: '2026-11-10T10:00' }), expense({ description: 'A', date: '2026-10-01T10:00' })],
+      [
+        expense({ description: 'B', date: '2026-11-10T10:00' }),
+        expense({ description: 'A', date: '2026-10-01T10:00' }),
+      ],
       [vehicle],
     );
-    expect(lines(csv).slice(1).map((row) => row.split(';')[4])).toEqual(['A', 'B']);
+    expect(
+      lines(csv)
+        .slice(1)
+        .map((row) => row.split(';')[4]),
+    ).toEqual(['A', 'B']);
   });
 });
 
 describe('csvExpenses', () => {
   it('liga cada despesa ao seu abastecimento e às linhas dele', () => {
-    const base = { place: null, paymentMethod: null, notes: null, receiptUri: null, createdAt: '' };
+    const base = {
+      place: null,
+      paymentMethod: null,
+      notes: null,
+      receiptUri: null,
+      createdAt: '',
+    };
     const result = csvExpenses({
       vehicles: [],
       expenses: [
-        { ...base, id: 1, vehicleId: 1, category: 'combustivel', description: 'A', amountCents: 1, date: '', odometerKm: null },
-        { ...base, id: 2, vehicleId: 1, category: 'lavagem', description: 'B', amountCents: 1, date: '', odometerKm: null },
+        {
+          ...base,
+          id: 1,
+          vehicleId: 1,
+          category: 'combustivel',
+          description: 'A',
+          amountCents: 1,
+          date: '',
+          odometerKm: null,
+        },
+        {
+          ...base,
+          id: 2,
+          vehicleId: 1,
+          category: 'lavagem',
+          description: 'B',
+          amountCents: 1,
+          date: '',
+          odometerKm: null,
+        },
       ],
       expenseItems: [],
       fuelings: [{ id: 9, expenseId: 1, fullTank: true, discountCents: 0 }],

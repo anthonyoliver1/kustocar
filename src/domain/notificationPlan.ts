@@ -45,7 +45,8 @@ export function notificationPlan(
   const plan: PlannedNotification[] = [];
 
   for (const reminder of reminders) {
-    if (reminder.status === 'pago' || !reminder.remindersEnabled || reminder.dueDate === null) continue;
+    if (reminder.status === 'pago' || !reminder.remindersEnabled || reminder.dueDate === null)
+      continue;
     const due = parseISO(reminder.dueDate);
     for (const daysBefore of NOTIFY_DAYS_BEFORE) {
       const date = setMinutes(setHours(subDays(due, daysBefore), hours), minutes);
@@ -62,4 +63,3 @@ export function notificationPlan(
 
   return plan.sort((a, b) => a.date.getTime() - b.date.getTime()).slice(0, MAX_SCHEDULED);
 }
-

@@ -12,7 +12,10 @@ import { paidWhenText, RECENT_PAID_DAYS } from '@/domain/dueItems';
 import { minTouchSize, spacing } from '@/theme/tokens';
 import { useTheme } from '@/theme/useTheme';
 
-type PaidReminder = Pick<Reminder, 'id' | 'vehicleId' | 'title' | 'amountCents' | 'paidAt' | 'dueDate'>;
+type PaidReminder = Pick<
+  Reminder,
+  'id' | 'vehicleId' | 'title' | 'amountCents' | 'paidAt' | 'dueDate'
+>;
 
 type PaidSectionProps = {
   reminders: readonly PaidReminder[];

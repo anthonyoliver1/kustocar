@@ -57,7 +57,11 @@ export function FuelLineCard({
           {energy === 'charge' ? 'Energia elétrica' : `Combustível ${index + 1}`}
         </Text>
         {onRemove ? (
-          <IconButton icon="close" accessibilityLabel={`Remover combustível ${index + 1}`} onPress={onRemove} />
+          <IconButton
+            icon="close"
+            accessibilityLabel={`Remover combustível ${index + 1}`}
+            onPress={onRemove}
+          />
         ) : null}
       </View>
 

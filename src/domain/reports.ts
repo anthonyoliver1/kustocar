@@ -10,7 +10,12 @@ import { isInPeriod, kmInPeriod, percentChange, type Period } from './period';
 export const reportPeriods = [3, 6, 12] as const;
 export type ReportMonths = (typeof reportPeriods)[number];
 
-type ReportExpense = { date: string; amountCents: number; category: ExpenseCategory; odometerKm: number | null };
+type ReportExpense = {
+  date: string;
+  amountCents: number;
+  category: ExpenseCategory;
+  odometerKm: number | null;
+};
 
 export type MonthTotal = { key: string; label: string; cents: number };
 
@@ -81,7 +86,11 @@ export type MonthComparison = {
  * Gastos de um mês ('yyyy-MM') ao lado dos do mês anterior, no total e por grupo de categoria.
  * Compara meses inteiros; o mês atual entra até hoje, como nas barras.
  */
-export function compareMonth(expenses: readonly ReportExpense[], monthKey: string, today: Date): MonthComparison {
+export function compareMonth(
+  expenses: readonly ReportExpense[],
+  monthKey: string,
+  today: Date,
+): MonthComparison {
   const month = parse(monthKey, 'yyyy-MM', today);
   const previous = subMonths(month, 1);
   const previousKey = format(previous, 'yyyy-MM');
@@ -96,7 +105,10 @@ export function compareMonth(expenses: readonly ReportExpense[], monthKey: strin
   const year = month.getFullYear();
 
   return {
-    label: year === today.getFullYear() ? formatMonthName(month) : `${formatMonthName(month)} de ${year}`,
+    label:
+      year === today.getFullYear()
+        ? formatMonthName(month)
+        : `${formatMonthName(month)} de ${year}`,
     shortLabel: formatMonthShort(month),
     previousLabel: formatMonthShort(previous),
     cents,

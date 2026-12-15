@@ -40,7 +40,13 @@ export function NextReminderFields({ control, vehicle }: NextReminderFieldsProps
   });
   const mode = remindBy ?? defaultRemindMode(category);
   const baseKm = digitsToNumber(odometerKm) ?? vehicle.odometerKm;
-  const choice = nextReminderChoice({ category, date, remindBy, remindDate, remindKm: digitsToNumber(remindKm) });
+  const choice = nextReminderChoice({
+    category,
+    date,
+    remindBy,
+    remindDate,
+    remindKm: digitsToNumber(remindKm),
+  });
 
   return (
     <FieldGroup>
@@ -51,7 +57,11 @@ export function NextReminderFields({ control, vehicle }: NextReminderFieldsProps
           render={({ field }) => (
             <SwitchRow
               label="Lembrar da próxima"
-              description={remindNext ? 'Escolha como quer ser lembrado' : 'Cria um vencimento para a próxima vez'}
+              description={
+                remindNext
+                  ? 'Escolha como quer ser lembrado'
+                  : 'Cria um vencimento para a próxima vez'
+              }
               value={field.value}
               onChange={field.onChange}
             />
@@ -66,7 +76,9 @@ export function NextReminderFields({ control, vehicle }: NextReminderFieldsProps
           <Controller
             control={control}
             name="remindBy"
-            render={({ field }) => <SegmentedControl options={modeOptions} value={mode} onChange={field.onChange} />}
+            render={({ field }) => (
+              <SegmentedControl options={modeOptions} value={mode} onChange={field.onChange} />
+            )}
           />
         </FieldCell>
       ) : null}

@@ -8,7 +8,13 @@ import { Text } from './Text';
 
 /** dashed: contorno tracejado, para "adicionar" e "anexar". */
 /** outlineDestructive: contorno com texto de aviso, para excluir sem chamar tanta atenção. */
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'destructive' | 'dashed' | 'outlineDestructive';
+type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'ghost'
+  | 'destructive'
+  | 'dashed'
+  | 'outlineDestructive';
 
 type ButtonProps = {
   label: string;
@@ -28,7 +34,13 @@ const variantColors: Record<ButtonVariant, { background: ColorToken | null; text
   outlineDestructive: { background: 'surface', text: 'warning' },
 };
 
-export function Button({ label, onPress, variant = 'primary', disabled = false, icon }: ButtonProps) {
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  disabled = false,
+  icon,
+}: ButtonProps) {
   const { colors } = useTheme();
   const { background, text } = variantColors[variant];
 

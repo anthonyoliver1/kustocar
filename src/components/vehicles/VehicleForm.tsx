@@ -20,7 +20,11 @@ import { formatKm } from '@/domain/format';
 import { fuelLabels, vehicleTypeLabels } from '@/domain/labels';
 import { checkOdometer } from '@/domain/odometer';
 import { usesCharging, usesFuel } from '@/domain/powertrain';
-import { vehicleFormSchema, type VehicleFormInput, type VehicleFormOutput } from '@/forms/vehicleForm';
+import {
+  vehicleFormSchema,
+  type VehicleFormInput,
+  type VehicleFormOutput,
+} from '@/forms/vehicleForm';
 import { spacing } from '@/theme/tokens';
 
 const typeOptions = vehicleTypes.map((value) => ({ value, label: vehicleTypeLabels[value] }));
@@ -51,8 +55,17 @@ type VehicleFormProps = {
 };
 
 /** Formulário do Cadastro de veículo, usado para criar e para editar. */
-export function VehicleForm({ mode, defaultValues, minOdometerKm = null, onSave }: VehicleFormProps) {
-  const { control, handleSubmit, setError, formState } = useForm<VehicleFormInput, unknown, VehicleFormOutput>({
+export function VehicleForm({
+  mode,
+  defaultValues,
+  minOdometerKm = null,
+  onSave,
+}: VehicleFormProps) {
+  const { control, handleSubmit, setError, formState } = useForm<
+    VehicleFormInput,
+    unknown,
+    VehicleFormOutput
+  >({
     resolver: zodResolver(vehicleFormSchema),
     defaultValues,
   });
@@ -61,8 +74,13 @@ export function VehicleForm({ mode, defaultValues, minOdometerKm = null, onSave 
   const powertrain = useWatch({ control, name: 'powertrain' });
 
   const save = (values: VehicleFormOutput) => {
-    if (minOdometerKm !== null && checkOdometer(values.odometerKm, minOdometerKm) === 'below_last') {
-      setError('odometerKm', { message: `Menor que o último registro (${formatKm(minOdometerKm)}).` });
+    if (
+      minOdometerKm !== null &&
+      checkOdometer(values.odometerKm, minOdometerKm) === 'below_last'
+    ) {
+      setError('odometerKm', {
+        message: `Menor que o último registro (${formatKm(minOdometerKm)}).`,
+      });
       return;
     }
     onSave(values);
@@ -82,7 +100,12 @@ export function VehicleForm({ mode, defaultValues, minOdometerKm = null, onSave 
             control={control}
             name="photoUri"
             render={({ field }) => (
-              <ImageField variant="tile" label="Foto do veículo" uri={field.value} onChange={field.onChange} />
+              <ImageField
+                variant="tile"
+                label="Foto do veículo"
+                uri={field.value}
+                onChange={field.onChange}
+              />
             )}
           />
           <View style={styles.type}>
@@ -93,7 +116,11 @@ export function VehicleForm({ mode, defaultValues, minOdometerKm = null, onSave 
               control={control}
               name="type"
               render={({ field }) => (
-                <SegmentedControl options={typeOptions} value={field.value} onChange={field.onChange} />
+                <SegmentedControl
+                  options={typeOptions}
+                  value={field.value}
+                  onChange={field.onChange}
+                />
               )}
             />
           </View>
@@ -206,7 +233,11 @@ export function VehicleForm({ mode, defaultValues, minOdometerKm = null, onSave 
                         selected={selected}
                         checkmark
                         onPress={() =>
-                          field.onChange(selected ? field.value.filter((item) => item !== fuel) : [...field.value, fuel])
+                          field.onChange(
+                            selected
+                              ? field.value.filter((item) => item !== fuel)
+                              : [...field.value, fuel],
+                          )
                         }
                       />
                     );
@@ -272,7 +303,11 @@ export function VehicleForm({ mode, defaultValues, minOdometerKm = null, onSave 
               control={control}
               name="ipvaPayment"
               render={({ field }) => (
-                <SegmentedControl options={ipvaOptions} value={field.value} onChange={field.onChange} />
+                <SegmentedControl
+                  options={ipvaOptions}
+                  value={field.value}
+                  onChange={field.onChange}
+                />
               )}
             />
           </FieldCell>
@@ -306,7 +341,9 @@ export function VehicleForm({ mode, defaultValues, minOdometerKm = null, onSave 
               name="remindersEnabled"
               render={({ field }) => (
                 <SwitchRow
-                  label={mode === 'create' ? 'Criar lembretes de vencimento' : 'Lembretes de vencimento'}
+                  label={
+                    mode === 'create' ? 'Criar lembretes de vencimento' : 'Lembretes de vencimento'
+                  }
                   description={
                     mode === 'create'
                       ? 'Seguro no fim da apólice; IPVA e licenciamento nas datas abaixo'

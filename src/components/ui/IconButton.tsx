@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet } from "react-native";
+import { Pressable, StyleSheet } from 'react-native';
 
-import { Icon, type IconName } from "@/components/ui/Icon";
-import { minTouchSize, radius, type ColorToken } from "@/theme/tokens";
-import { useTheme } from "@/theme/useTheme";
+import { Icon, type IconName } from '@/components/ui/Icon';
+import { minTouchSize, radius, type ColorToken } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
 type IconButtonProps = {
   icon: IconName;
@@ -10,15 +10,15 @@ type IconButtonProps = {
   onPress: () => void;
   color?: ColorToken;
   /** outlined: quadrado com borda e fundo de cartão, como o botão de Ajustes do Início. */
-  variant?: "plain" | "outlined";
+  variant?: 'plain' | 'outlined';
 };
 
 export function IconButton({
   icon,
   accessibilityLabel,
   onPress,
-  color = "primary",
-  variant = "plain",
+  color = 'primary',
+  variant = 'plain',
 }: IconButtonProps) {
   const { colors } = useTheme();
 
@@ -29,7 +29,7 @@ export function IconButton({
       onPress={onPress}
       style={({ pressed }) => [
         styles.button,
-        variant === "outlined" && [
+        variant === 'outlined' && [
           styles.outlined,
           { backgroundColor: colors.surface, borderColor: colors.border },
         ],
@@ -45,8 +45,8 @@ const styles = StyleSheet.create({
   button: {
     minWidth: minTouchSize,
     minHeight: minTouchSize,
-    alignItems: "center",
-    justifyContent: "center",
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   outlined: {
     borderRadius: radius.field,

@@ -33,8 +33,13 @@ export function DueCard({ item, vehicleName, odometerKm, today, onPay, onPostpon
           </Text>
         </View>
         <View style={styles.trailing}>
-          {item.amountCents !== null ? <MoneyText cents={item.amountCents} variant="label" /> : null}
-          <Badge tone={urgent ? 'warning' : 'neutral'} label={dueStatusText(item, odometerKm, today)} />
+          {item.amountCents !== null ? (
+            <MoneyText cents={item.amountCents} variant="label" />
+          ) : null}
+          <Badge
+            tone={urgent ? 'warning' : 'neutral'}
+            label={dueStatusText(item, odometerKm, today)}
+          />
         </View>
       </View>
 
@@ -68,11 +73,21 @@ function Installments({ item }: { item: DueItem }) {
               styles.parcel,
               current
                 ? { borderColor: colors.warning, borderWidth: 1.5 }
-                : { backgroundColor: colors.surface2, borderColor: colors.surface2, borderWidth: 1.5 },
+                : {
+                    backgroundColor: colors.surface2,
+                    borderColor: colors.surface2,
+                    borderWidth: 1.5,
+                  },
             ]}
           >
             {/* Na coluna estreita da tela larga (iPhone Duo), o texto encolhe em vez de quebrar a linha. */}
-            <Text variant="caption" color="textMuted" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+            <Text
+              variant="caption"
+              color="textMuted"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.8}
+            >
               {index + 1}ª{parcel.dueDate ? ` · ${formatShortDate(parcel.dueDate)}` : ''}
             </Text>
             <Text
@@ -96,6 +111,12 @@ const styles = StyleSheet.create({
   flex: { flex: 1, gap: spacing.xs },
   trailing: { alignItems: 'flex-end', gap: spacing.xs },
   grid: { flexDirection: 'row', gap: spacing.sm },
-  parcel: { flex: 1, gap: 2, paddingVertical: spacing.sm, paddingHorizontal: spacing.md, borderRadius: radius.field },
+  parcel: {
+    flex: 1,
+    gap: 2,
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.field,
+  },
   actions: { flexDirection: 'row', gap: spacing.sm },
 });

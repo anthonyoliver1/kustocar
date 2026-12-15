@@ -18,7 +18,14 @@ type TextFieldProps = TextInputProps & {
   variant?: 'boxed' | 'grouped' | 'underline';
 };
 
-export function TextField({ label, helper, error, variant = 'boxed', style, ...inputProps }: TextFieldProps) {
+export function TextField({
+  label,
+  helper,
+  error,
+  variant = 'boxed',
+  style,
+  ...inputProps
+}: TextFieldProps) {
   const { colors } = useTheme();
   const grouped = variant === 'grouped';
   const underline = variant === 'underline';
@@ -37,13 +44,24 @@ export function TextField({ label, helper, error, variant = 'boxed', style, ...i
         accessibilityHint={error ?? helper}
         placeholderTextColor={colors.textMuted}
         style={[
-          grouped ? textFieldStyles.groupedInput : underline ? textFieldStyles.underlineInput : textFieldStyles.input,
+          grouped
+            ? textFieldStyles.groupedInput
+            : underline
+              ? textFieldStyles.underlineInput
+              : textFieldStyles.input,
           underline ? textFieldStyles.underlineText : typography.body,
           grouped
             ? { color: colors.text }
             : underline
-              ? { color: colors.text, borderBottomColor: error ? colors.danger : colors.border }
-              : { color: colors.text, backgroundColor: colors.surface, borderColor: error ? colors.danger : colors.border },
+              ? {
+                  color: colors.text,
+                  borderBottomColor: error ? colors.danger : colors.border,
+                }
+              : {
+                  color: colors.text,
+                  backgroundColor: colors.surface,
+                  borderColor: error ? colors.danger : colors.border,
+                },
           style,
         ]}
         {...inputProps}
@@ -66,7 +84,12 @@ export const textFieldStyles = StyleSheet.create({
   field: { gap: spacing.xs },
   groupedField: { gap: spacing.xs, paddingVertical: spacing.md, paddingHorizontal: spacing.lg },
   groupedInput: { minHeight: 28, paddingVertical: spacing.xs, paddingHorizontal: 0 },
-  underlineInput: { minHeight: 40, paddingVertical: spacing.xs, paddingHorizontal: 0, borderBottomWidth: 1.5 },
+  underlineInput: {
+    minHeight: 40,
+    paddingVertical: spacing.xs,
+    paddingHorizontal: 0,
+    borderBottomWidth: 1.5,
+  },
   underlineText: { fontFamily: fonts.groteskSemiBold, fontSize: 20, lineHeight: 26 },
   input: {
     minHeight: minTouchSize + 4,

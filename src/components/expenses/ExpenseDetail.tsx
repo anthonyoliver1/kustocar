@@ -11,15 +11,17 @@ import { ListRow } from '@/components/ui/ListRow';
 import { MoneyText } from '@/components/ui/MoneyText';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { Text } from '@/components/ui/Text';
-import {
-  deleteExpense,
-  expenseItemsQuery,
-  expenseReminderQuery,
-} from '@/db/repositories/expenses';
+import { deleteExpense, expenseItemsQuery, expenseReminderQuery } from '@/db/repositories/expenses';
 import { fuelingLinesQuery } from '@/db/repositories/fuelings';
 import { vehicleQuery } from '@/db/repositories/vehicles';
 import type { Expense, Fueling } from '@/db/schema';
-import { formatCents, formatDateTime, formatKm, formatPriceMilli, formatQuantity } from '@/domain/format';
+import {
+  formatCents,
+  formatDateTime,
+  formatKm,
+  formatPriceMilli,
+  formatQuantity,
+} from '@/domain/format';
 import { lineAmountCents, quantityUnit } from '@/domain/fueling';
 import { categoryLabels, fuelLabels, paymentLabels, vehicleName } from '@/domain/labels';
 import { reminderDueText } from '@/domain/reminders';
@@ -81,7 +83,13 @@ export function useExpenseActions(
 }
 
 /** Conteúdo do detalhe: valor, dados, abastecimento, itens, observações, comprovante e lembrete. */
-export function ExpenseDetailContent({ expense, fueling }: { expense: Expense; fueling: Fueling | undefined }) {
+export function ExpenseDetailContent({
+  expense,
+  fueling,
+}: {
+  expense: Expense;
+  fueling: Fueling | undefined;
+}) {
   const { data: vehicles } = useLiveQuery(vehicleQuery(expense.vehicleId), [expense.vehicleId]);
   const { data: items } = useLiveQuery(expenseItemsQuery(expense.id), [expense.id]);
   const { data: reminders } = useLiveQuery(expenseReminderQuery(expense.id), [expense.id]);
@@ -102,14 +110,22 @@ export function ExpenseDetailContent({ expense, fueling }: { expense: Expense; f
       </View>
 
       <Card divided>
-        {vehicle ? <InfoRow label="Veículo" value={`${vehicleName(vehicle)} · ${vehicle.plate}`} /> : null}
+        {vehicle ? (
+          <InfoRow label="Veículo" value={`${vehicleName(vehicle)} · ${vehicle.plate}`} />
+        ) : null}
         <InfoRow label="Data" value={formatDateTime(expense.date)} />
-        {expense.odometerKm !== null ? <InfoRow label="Odômetro" value={formatKm(expense.odometerKm)} /> : null}
+        {expense.odometerKm !== null ? (
+          <InfoRow label="Odômetro" value={formatKm(expense.odometerKm)} />
+        ) : null}
         {expense.place ? <InfoRow label="Local" value={expense.place} /> : null}
-        {expense.paymentMethod ? <InfoRow label="Pagamento" value={paymentLabels[expense.paymentMethod]} /> : null}
+        {expense.paymentMethod ? (
+          <InfoRow label="Pagamento" value={paymentLabels[expense.paymentMethod]} />
+        ) : null}
       </Card>
 
-      {fueling ? <FuelingSection fueling={fueling} charge={expense.category === 'recarga'} /> : null}
+      {fueling ? (
+        <FuelingSection fueling={fueling} charge={expense.category === 'recarga'} />
+      ) : null}
 
       {items.length > 0 ? (
         <>
@@ -124,7 +140,12 @@ export function ExpenseDetailContent({ expense, fueling }: { expense: Expense; f
             ))}
             <ListRow
               title="Total"
-              trailing={<MoneyText cents={items.reduce((sum, item) => sum + item.amountCents, 0)} variant="label" />}
+              trailing={
+                <MoneyText
+                  cents={items.reduce((sum, item) => sum + item.amountCents, 0)}
+                  variant="label"
+                />
+              }
             />
           </Card>
         </>
@@ -142,7 +163,11 @@ export function ExpenseDetailContent({ expense, fueling }: { expense: Expense; f
       {expense.receiptUri ? (
         <>
           <SectionTitle>Comprovante</SectionTitle>
-          <Image source={{ uri: currentImageUri(expense.receiptUri) }} style={styles.receipt} accessibilityLabel="Comprovante" />
+          <Image
+            source={{ uri: currentImageUri(expense.receiptUri) }}
+            style={styles.receipt}
+            accessibilityLabel="Comprovante"
+          />
         </>
       ) : null}
 
@@ -182,7 +207,10 @@ function FuelingSection({ fueling, charge }: { fueling: Fueling; charge: boolean
             />
           );
         })}
-        <InfoRow label={charge ? 'Carga completa' : 'Tanque cheio'} value={fueling.fullTank ? 'Sim' : 'Não'} />
+        <InfoRow
+          label={charge ? 'Carga completa' : 'Tanque cheio'}
+          value={fueling.fullTank ? 'Sim' : 'Não'}
+        />
         {fueling.discountCents > 0 ? (
           <InfoRow label="Desconto ou cashback" value={`− ${formatCents(fueling.discountCents)}`} />
         ) : null}

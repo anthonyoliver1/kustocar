@@ -13,11 +13,18 @@ type SegmentedControlProps<T extends string> = {
   onChange: (value: T) => void;
 };
 
-export function SegmentedControl<T extends string>({ options, value, onChange }: SegmentedControlProps<T>) {
+export function SegmentedControl<T extends string>({
+  options,
+  value,
+  onChange,
+}: SegmentedControlProps<T>) {
   const { colors } = useTheme();
 
   return (
-    <View accessibilityRole="tablist" style={[styles.container, { backgroundColor: colors.surface2 }]}>
+    <View
+      accessibilityRole="tablist"
+      style={[styles.container, { backgroundColor: colors.surface2 }]}
+    >
       {options.map((option) => {
         const selected = option.value === value;
         return (

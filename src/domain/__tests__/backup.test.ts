@@ -1,4 +1,11 @@
-import { buildBackup, imageName, isBase64, parseBackup, restoredData, type BackupData } from '../backup';
+import {
+  buildBackup,
+  imageName,
+  isBase64,
+  parseBackup,
+  restoredData,
+  type BackupData,
+} from '../backup';
 
 const data: BackupData = {
   vehicles: [
@@ -84,14 +91,21 @@ describe('parseBackup', () => {
     expect(parseBackup('{')).toBeNull();
     expect(parseBackup(JSON.stringify({ ...backup, format: 'outro' }))).toBeNull();
     expect(parseBackup(JSON.stringify({ ...backup, version: 2 }))).toBeNull();
-    expect(parseBackup(JSON.stringify({ ...backup, vehicles: [{ ...data.vehicles[0], type: 'barco' }] }))).toBeNull();
+    expect(
+      parseBackup(
+        JSON.stringify({ ...backup, vehicles: [{ ...data.vehicles[0], type: 'barco' }] }),
+      ),
+    ).toBeNull();
   });
 
   it('backup de antes da motorização vira combustão, sem bateria', () => {
     const backup = buildBackup(data, {}, new Date('2026-11-20T12:00:00Z'));
     const { powertrain: _p, batteryCapacityKwh: _b, ...oldVehicle } = backup.vehicles[0]!;
     const parsed = parseBackup(JSON.stringify({ ...backup, vehicles: [oldVehicle] }));
-    expect(parsed?.vehicles[0]).toMatchObject({ powertrain: 'combustao', batteryCapacityKwh: null });
+    expect(parsed?.vehicles[0]).toMatchObject({
+      powertrain: 'combustao',
+      batteryCapacityKwh: null,
+    });
   });
 
   it('recusa nomes de imagem com pastas', () => {
@@ -151,7 +165,10 @@ describe('restoredData', () => {
 
   it('não confunde nomes de imagem com propriedades de objeto', () => {
     const backup = buildBackup(
-      { ...data, vehicles: [{ ...data.vehicles[0], photoUri: 'file:///x/images/constructor' }] },
+      {
+        ...data,
+        vehicles: [{ ...data.vehicles[0], photoUri: 'file:///x/images/constructor' }],
+      },
       {},
       now,
     );

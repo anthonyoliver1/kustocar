@@ -17,11 +17,15 @@ export function usesCharging(powertrain: Powertrain): boolean {
 export function categoriesFor(powertrain: Powertrain): ExpenseCategory[] {
   return expenseCategories.filter(
     (category) =>
-      (category !== 'combustivel' || usesFuel(powertrain)) && (category !== 'recarga' || usesCharging(powertrain)),
+      (category !== 'combustivel' || usesFuel(powertrain)) &&
+      (category !== 'recarga' || usesCharging(powertrain)),
   );
 }
 
 /** A própria categoria, se a motorização aceita; senão, Outros (ex.: Recarga numa moto a gasolina). */
-export function compatibleCategory(category: ExpenseCategory, powertrain: Powertrain): ExpenseCategory {
+export function compatibleCategory(
+  category: ExpenseCategory,
+  powertrain: Powertrain,
+): ExpenseCategory {
   return categoriesFor(powertrain).includes(category) ? category : 'outros';
 }

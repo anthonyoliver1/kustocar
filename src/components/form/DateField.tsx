@@ -1,14 +1,12 @@
-import DateTimePicker, {
-  DateTimePickerAndroid,
-} from "@react-native-community/datetimepicker";
-import { format } from "date-fns";
-import { useState } from "react";
-import { Platform, Pressable, StyleSheet, View } from "react-native";
+import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
+import { format } from 'date-fns';
+import { useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
-import { Button } from "@/components/ui/Button";
-import { Text } from "@/components/ui/Text";
-import { minTouchSize, radius, spacing } from "@/theme/tokens";
-import { useTheme } from "@/theme/useTheme";
+import { Button } from '@/components/ui/Button';
+import { Text } from '@/components/ui/Text';
+import { minTouchSize, radius, spacing } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
 
 type DateFieldProps = {
   label: string;
@@ -16,10 +14,10 @@ type DateFieldProps = {
   onChange: (date: Date | null) => void;
   /** Mostra "Limpar" para campos opcionais. */
   optional?: boolean;
-  mode?: "date" | "time";
+  mode?: 'date' | 'time';
   error?: string;
   /** "grouped": rótulo pequeno e valor sem caixa, para usar dentro de um FieldGroup. */
-  variant?: "boxed" | "grouped";
+  variant?: 'boxed' | 'grouped';
 };
 
 /** Campo de data ou hora: no Android abre o seletor do sistema; no iOS mostra o calendário (ou a roda de horas) abaixo do campo. */
@@ -28,17 +26,17 @@ export function DateField({
   value,
   onChange,
   optional = false,
-  mode = "date",
+  mode = 'date',
   error,
-  variant = "boxed",
+  variant = 'boxed',
 }: DateFieldProps) {
-  const pattern = mode === "date" ? "dd/MM/yyyy" : "HH:mm";
+  const pattern = mode === 'date' ? 'dd/MM/yyyy' : 'HH:mm';
   const { colors, scheme } = useTheme();
   const [open, setOpen] = useState(false);
-  const grouped = variant === "grouped";
+  const grouped = variant === 'grouped';
 
   const openPicker = () => {
-    if (Platform.OS === "android") {
+    if (Platform.OS === 'android') {
       DateTimePickerAndroid.open({
         value: value ?? new Date(),
         mode,
@@ -56,13 +54,13 @@ export function DateField({
   return (
     <View style={grouped ? styles.groupedField : styles.field}>
       {grouped ? (
-        <Text variant="caption" color={error ? "danger" : "textMuted"}>
+        <Text variant="caption" color={error ? 'danger' : 'textMuted'}>
           {label}
         </Text>
       ) : (
         <Text variant="label">{label}</Text>
       )}
-      {grouped && Platform.OS === "ios" && value ? (
+      {grouped && Platform.OS === 'ios' && value ? (
         // Na célula estreita do bloco, o iOS usa o seletor compacto, que abre o calendário por cima da tela.
         <View style={styles.compactRow}>
           <DateTimePicker
@@ -81,7 +79,7 @@ export function DateField({
           accessibilityRole="button"
           accessibilityLabel={label}
           accessibilityValue={{
-            text: value ? format(value, pattern) : "Sem data",
+            text: value ? format(value, pattern) : 'Sem data',
           }}
           accessibilityHint={error}
           onPress={openPicker}
@@ -97,16 +95,16 @@ export function DateField({
                 ]
           }
         >
-          <Text color={value ? "text" : "textMuted"}>
-            {value ? format(value, pattern) : "Escolher data"}
+          <Text color={value ? 'text' : 'textMuted'}>
+            {value ? format(value, pattern) : 'Escolher data'}
           </Text>
         </Pressable>
       )}
-      {Platform.OS === "ios" && !grouped && open && value ? (
+      {Platform.OS === 'ios' && !grouped && open && value ? (
         <DateTimePicker
           value={value}
           mode={mode}
-          display={mode === "date" ? "inline" : "spinner"}
+          display={mode === 'date' ? 'inline' : 'spinner'}
           locale="pt-BR"
           themeVariant={scheme}
           accentColor={colors.primary}
@@ -134,7 +132,7 @@ export function DateField({
 
 const styles = StyleSheet.create({
   field: {
-    gap: spacing.xs
+    gap: spacing.xs,
   },
   groupedField: {
     gap: spacing.xs,
@@ -143,18 +141,18 @@ const styles = StyleSheet.create({
   },
   groupedInput: {
     minHeight: 28,
-    justifyContent: "center"
+    justifyContent: 'center',
   },
   // O seletor compacto do iOS deixa um recuo à esquerda; a margem alinha a data com o rótulo.
   compactRow: {
-    flexDirection: "row",
-    marginLeft: -spacing.md
+    flexDirection: 'row',
+    marginLeft: -spacing.md,
   },
   input: {
     minHeight: minTouchSize + 4,
     borderRadius: radius.field,
     borderWidth: 1,
     paddingHorizontal: spacing.lg,
-    justifyContent: "center",
+    justifyContent: 'center',
   },
 });

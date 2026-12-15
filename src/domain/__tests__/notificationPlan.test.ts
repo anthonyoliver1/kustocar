@@ -1,4 +1,9 @@
-import { MAX_SCHEDULED, notificationKey, notificationPlan, type NotificationReminder } from '../notificationPlan';
+import {
+  MAX_SCHEDULED,
+  notificationKey,
+  notificationPlan,
+  type NotificationReminder,
+} from '../notificationPlan';
 
 const now = new Date(2026, 10, 26, 10, 0);
 
@@ -26,9 +31,11 @@ describe('notificationPlan', () => {
 
   it('pula avisos que já passaram', () => {
     // Vence em 3 dias: o de 7 dias já passou; hoje às 9h também já passou.
-    expect(notificationPlan([reminder({ dueDate: '2026-11-29' })], '09:00', now).map((item) => item.identifier)).toEqual([
-      'reminder-1-1d',
-    ]);
+    expect(
+      notificationPlan([reminder({ dueDate: '2026-11-29' })], '09:00', now).map(
+        (item) => item.identifier,
+      ),
+    ).toEqual(['reminder-1-1d']);
     expect(notificationPlan([reminder({ dueDate: '2026-11-27' })], '09:00', now)).toEqual([]);
     expect(notificationPlan([reminder({ dueDate: '2026-11-27' })], '18:00', now)).toHaveLength(1);
   });
@@ -40,7 +47,9 @@ describe('notificationPlan', () => {
       reminder({ id: 3, remindersEnabled: false }),
       reminder({ id: 4, status: 'adiado' }),
     ];
-    expect(new Set(notificationPlan(list, '09:00', now).map((item) => item.reminderId))).toEqual(new Set([4]));
+    expect(new Set(notificationPlan(list, '09:00', now).map((item) => item.reminderId))).toEqual(
+      new Set([4]),
+    );
   });
 
   it('fica nos mais próximos até o limite do iOS', () => {

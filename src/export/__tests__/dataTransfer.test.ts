@@ -4,7 +4,9 @@ const mockFiles: Record<string, string> = {};
 
 jest.mock('expo-document-picker', () => ({}));
 jest.mock('expo-sharing', () => ({ shareAsync: jest.fn() }));
-jest.mock('@/notifications/reminderNotifications', () => ({ syncReminderNotifications: jest.fn() }));
+jest.mock('@/notifications/reminderNotifications', () => ({
+  syncReminderNotifications: jest.fn(),
+}));
 jest.mock('@/db/repositories/images', () => ({ referencedImageUris: jest.fn() }));
 jest.mock('@/db/repositories/backup', () => ({
   replaceAllData: jest.fn(),
@@ -59,6 +61,9 @@ describe('exportBackup', () => {
     await exportBackup([1]);
 
     const backup = Object.entries(mockFiles).find(([uri]) => uri.includes('kustocar-backup'))?.[1];
-    expect(JSON.parse(backup ?? '{}').images).toEqual({ 'polo.jpg': 'AAAA', 'nota.jpg': 'BBBB' });
+    expect(JSON.parse(backup ?? '{}').images).toEqual({
+      'polo.jpg': 'AAAA',
+      'nota.jpg': 'BBBB',
+    });
   });
 });

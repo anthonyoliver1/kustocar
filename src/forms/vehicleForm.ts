@@ -12,9 +12,12 @@ const PLATE = /^[A-Z]{3}\d[A-Z0-9]\d{2}$/;
 const MIN_YEAR = 1900;
 
 const year = (message: string) =>
-  requiredInteger(message).refine((value) => value >= MIN_YEAR && value <= new Date().getFullYear() + 1, {
-    message,
-  });
+  requiredInteger(message).refine(
+    (value) => value >= MIN_YEAR && value <= new Date().getFullYear() + 1,
+    {
+      message,
+    },
+  );
 
 export const vehicleFormSchema = z
   .object({
@@ -24,11 +27,7 @@ export const vehicleFormSchema = z
     model: z.string().trim().min(1, 'Informe o modelo.'),
     yearManufacture: year('Ano de fabricação inválido.'),
     yearModel: year('Ano do modelo inválido.'),
-    plate: z
-      .string()
-      .trim()
-      .toUpperCase()
-      .regex(PLATE, 'Placa inválida. Use ABC1234 ou ABC1D23.'),
+    plate: z.string().trim().toUpperCase().regex(PLATE, 'Placa inválida. Use ABC1234 ou ABC1D23.'),
     nickname: optionalText,
     powertrain: z.enum(powertrains),
     fuelsAccepted: z.array(z.enum(fuelTypes)),
@@ -45,29 +44,49 @@ export const vehicleFormSchema = z
     ipvaDueDate: z.string().nullable(),
     licensingDueDate: z.string().nullable(),
   })
-  .refine((values) => values.yearModel >= values.yearManufacture && values.yearModel <= values.yearManufacture + 1, {
-    path: ['yearModel'],
-    message: 'O ano do modelo é o de fabricação ou o seguinte.',
-  })
+  .refine(
+    (values) =>
+      values.yearModel >= values.yearManufacture && values.yearModel <= values.yearManufacture + 1,
+    {
+      path: ['yearModel'],
+      message: 'O ano do modelo é o de fabricação ou o seguinte.',
+    },
+  )
   .superRefine(
     (values, ctx) => {
-    const positive = (text: string) => (parseDecimal(text) ?? 0) > 0;
-    if (usesFuel(values.powertrain)) {
-      if (values.fuelsAccepted.length === 0) {
-        ctx.addIssue({ code: 'custom', path: ['fuelsAccepted'], message: 'Escolha ao menos um combustível.' });
+      const positive = (text: string) => (parseDecimal(text) ?? 0) > 0;
+      if (usesFuel(values.powertrain)) {
+        if (values.fuelsAccepted.length === 0) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['fuelsAccepted'],
+            message: 'Escolha ao menos um combustível.',
+          });
+        }
+        if (!positive(values.tankCapacityL)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['tankCapacityL'],
+            message: 'Informe a capacidade do tanque.',
+          });
+        }
       }
-      if (!positive(values.tankCapacityL)) {
-        ctx.addIssue({ code: 'custom', path: ['tankCapacityL'], message: 'Informe a capacidade do tanque.' });
+      // Bateria: obrigatória no elétrico; no plug-in é opcional, mas se preenchida precisa ser válida.
+      const battery = values.batteryCapacityKwh.trim();
+      if (values.powertrain === 'eletrico' && !positive(battery)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['batteryCapacityKwh'],
+          message: 'Informe a capacidade da bateria.',
+        });
       }
-    }
-    // Bateria: obrigatória no elétrico; no plug-in é opcional, mas se preenchida precisa ser válida.
-    const battery = values.batteryCapacityKwh.trim();
-    if (values.powertrain === 'eletrico' && !positive(battery)) {
-      ctx.addIssue({ code: 'custom', path: ['batteryCapacityKwh'], message: 'Informe a capacidade da bateria.' });
-    }
-    if (values.powertrain === 'hibrido_plugin' && battery !== '' && !positive(battery)) {
-      ctx.addIssue({ code: 'custom', path: ['batteryCapacityKwh'], message: 'Capacidade inválida.' });
-    }
+      if (values.powertrain === 'hibrido_plugin' && battery !== '' && !positive(battery)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['batteryCapacityKwh'],
+          message: 'Capacidade inválida.',
+        });
+      }
     },
     // Roda mesmo com erro em outros campos, para tanque e combustível aparecerem junto com os demais.
     { when: (payload) => typeof payload.value === 'object' && payload.value !== null },
@@ -120,7 +139,8 @@ export function vehicleToFormValues(vehicle: Vehicle): VehicleFormInput {
     powertrain: vehicle.powertrain,
     fuelsAccepted: vehicle.fuelsAccepted,
     tankCapacityL: vehicle.tankCapacityL > 0 ? formatInputNumber(vehicle.tankCapacityL, 2) : '',
-    batteryCapacityKwh: vehicle.batteryCapacityKwh === null ? '' : formatInputNumber(vehicle.batteryCapacityKwh, 2),
+    batteryCapacityKwh:
+      vehicle.batteryCapacityKwh === null ? '' : formatInputNumber(vehicle.batteryCapacityKwh, 2),
     odometerKm: formatInputKm(vehicle.odometerKm),
     renavam: vehicle.renavam ?? '',
     ipvaPayment: vehicle.ipvaPayment,

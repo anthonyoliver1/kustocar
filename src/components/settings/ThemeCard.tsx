@@ -26,15 +26,31 @@ export function ThemeCard({ mode, label, selected, onPress }: ThemeCardProps) {
       style={[
         styles.card,
         { backgroundColor: current.surface },
-        selected ? { borderColor: current.primary, borderWidth: 2 } : { borderColor: current.border, borderWidth: 1 },
+        selected
+          ? { borderColor: current.primary, borderWidth: 2 }
+          : { borderColor: current.border, borderWidth: 1 },
       ]}
     >
       <View style={[styles.preview, { borderColor: current.border }]}>
         {halves.map((scheme) => (
           <View key={scheme} style={[styles.half, { backgroundColor: colors[scheme].bg }]}>
             <View style={[styles.ink, { backgroundColor: colors[scheme].text }]} />
-            <View style={[styles.block, { backgroundColor: colors[scheme][scheme === 'dark' ? 'surface2' : 'surface'] }]} />
-            <View style={[styles.block, { backgroundColor: colors[scheme][scheme === 'dark' ? 'surface2' : 'surface'] }]} />
+            <View
+              style={[
+                styles.block,
+                {
+                  backgroundColor: colors[scheme][scheme === 'dark' ? 'surface2' : 'surface'],
+                },
+              ]}
+            />
+            <View
+              style={[
+                styles.block,
+                {
+                  backgroundColor: colors[scheme][scheme === 'dark' ? 'surface2' : 'surface'],
+                },
+              ]}
+            />
           </View>
         ))}
       </View>
@@ -48,7 +64,12 @@ export function ThemeCard({ mode, label, selected, onPress }: ThemeCardProps) {
               : { borderColor: current.textMuted, borderWidth: 1.5 },
           ]}
         />
-        <Text variant={selected ? 'label' : 'body'} numberOfLines={1} adjustsFontSizeToFit style={styles.labelText}>
+        <Text
+          variant={selected ? 'label' : 'body'}
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          style={styles.labelText}
+        >
           {label}
         </Text>
       </View>
@@ -57,8 +78,20 @@ export function ThemeCard({ mode, label, selected, onPress }: ThemeCardProps) {
 }
 
 const styles = StyleSheet.create({
-  card: { flex: 1, borderRadius: radius.button, padding: spacing.sm, paddingBottom: spacing.md, gap: spacing.sm },
-  preview: { height: 72, borderRadius: 10, borderWidth: 1, overflow: 'hidden', flexDirection: 'row' },
+  card: {
+    flex: 1,
+    borderRadius: radius.button,
+    padding: spacing.sm,
+    paddingBottom: spacing.md,
+    gap: spacing.sm,
+  },
+  preview: {
+    height: 72,
+    borderRadius: 10,
+    borderWidth: 1,
+    overflow: 'hidden',
+    flexDirection: 'row',
+  },
   half: { flex: 1, gap: 5, paddingVertical: spacing.sm, paddingHorizontal: 6 },
   ink: { height: 6, width: '70%', borderRadius: 3 },
   block: { height: 14, borderRadius: 4 },

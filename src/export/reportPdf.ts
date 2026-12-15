@@ -21,7 +21,14 @@ export async function exportReportPdf(input: {
     margins: { top: 36, right: 36, bottom: 36, left: 36 },
   });
   const file = new File(uri);
-  const named = new File(Paths.cache, reportFileName(input.vehicleLabel, input.months, generatedAt));
+  const named = new File(
+    Paths.cache,
+    reportFileName(input.vehicleLabel, input.months, generatedAt),
+  );
   file.moveSync(named, { overwrite: true });
-  await Sharing.shareAsync(file.uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: 'Exportar relatório' });
+  await Sharing.shareAsync(file.uri, {
+    mimeType: 'application/pdf',
+    UTI: 'com.adobe.pdf',
+    dialogTitle: 'Exportar relatório',
+  });
 }

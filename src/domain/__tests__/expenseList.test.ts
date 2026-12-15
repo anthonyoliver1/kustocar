@@ -7,13 +7,34 @@ const expense = (
   date: string,
   amountCents: number,
   overrides: Partial<{ vehicleId: number; category: ExpenseCategory; place: string | null }> = {},
-) => ({ description, date, amountCents, vehicleId: 1, category: 'outros' as ExpenseCategory, place: null, ...overrides });
+) => ({
+  description,
+  date,
+  amountCents,
+  vehicleId: 1,
+  category: 'outros' as ExpenseCategory,
+  place: null,
+  ...overrides,
+});
 
 const list = [
-  expense('Troca de óleo e filtro', '2026-11-18T10:00', 38_900, { category: 'manutencao', place: 'Oficina do Zé' }),
-  expense('Abastecimento', '2026-11-12T08:00', 19_840, { vehicleId: 2, category: 'combustivel', place: 'Posto Shell' }),
-  expense('Estacionamento', '2026-10-21T15:00', 2_500, { category: 'estacionamento', place: 'Shopping Center Norte' }),
-  expense('Abastecimento', '2026-09-12T09:00', 25_230, { category: 'combustivel', place: 'Posto Ipiranga' }),
+  expense('Troca de óleo e filtro', '2026-11-18T10:00', 38_900, {
+    category: 'manutencao',
+    place: 'Oficina do Zé',
+  }),
+  expense('Abastecimento', '2026-11-12T08:00', 19_840, {
+    vehicleId: 2,
+    category: 'combustivel',
+    place: 'Posto Shell',
+  }),
+  expense('Estacionamento', '2026-10-21T15:00', 2_500, {
+    category: 'estacionamento',
+    place: 'Shopping Center Norte',
+  }),
+  expense('Abastecimento', '2026-09-12T09:00', 25_230, {
+    category: 'combustivel',
+    place: 'Posto Ipiranga',
+  }),
 ];
 
 describe('filterExpenses', () => {
@@ -22,9 +43,13 @@ describe('filterExpenses', () => {
   });
 
   it('filtra por veículo e categoria juntos', () => {
-    expect(filterExpenses(list, { ...emptyExpenseFilter, vehicleId: 1, category: 'combustivel' }).map((e) => e.date)).toEqual([
-      '2026-09-12T09:00',
-    ]);
+    expect(
+      filterExpenses(list, {
+        ...emptyExpenseFilter,
+        vehicleId: 1,
+        category: 'combustivel',
+      }).map((e) => e.date),
+    ).toEqual(['2026-09-12T09:00']);
   });
 
   it('busca na descrição e no local, sem diferenciar maiúsculas e acentos', () => {

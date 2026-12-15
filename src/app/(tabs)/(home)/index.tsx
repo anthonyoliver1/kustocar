@@ -27,7 +27,13 @@ import { costPerKmCents } from '@/domain/costs';
 import { formatKm, formatMonthName, formatMonthShort } from '@/domain/format';
 import { vehicleConsumption } from '@/domain/fueling';
 import { vehicleName } from '@/domain/labels';
-import { isInPeriod, kmInPeriod, monthToDate, percentChange, samePeriodPreviousMonth } from '@/domain/period';
+import {
+  isInPeriod,
+  kmInPeriod,
+  monthToDate,
+  percentChange,
+  samePeriodPreviousMonth,
+} from '@/domain/period';
 import { usesCharging, usesFuel } from '@/domain/powertrain';
 import { upcomingReminders } from '@/domain/reminders';
 import { useActiveVehicle } from '@/hooks/useActiveVehicle';
@@ -90,7 +96,12 @@ function HomeContent({ vehicle, wide }: { vehicle: Vehicle; wide: boolean }) {
   const canFuel = usesFuel(vehicle.powertrain);
   const canCharge = usesCharging(vehicle.powertrain);
   const newExpense = (
-    <Button label="Nova despesa" icon="add" variant="secondary" onPress={() => router.push('/expense/new')} />
+    <Button
+      label="Nova despesa"
+      icon="add"
+      variant="secondary"
+      onPress={() => router.push('/expense/new')}
+    />
   );
   const costPerKm = costPerKmCents(totalCents, kmInPeriod(expenses, currentPeriod));
 
@@ -130,12 +141,20 @@ function HomeContent({ vehicle, wide }: { vehicle: Vehicle; wide: boolean }) {
         <View style={styles.actions}>
           {canFuel ? (
             <View style={styles.flex}>
-              <Button label="Abastecer" icon="local_gas_station" onPress={() => router.push('/fueling/new')} />
+              <Button
+                label="Abastecer"
+                icon="local_gas_station"
+                onPress={() => router.push('/fueling/new')}
+              />
             </View>
           ) : null}
           {canCharge ? (
             <View style={styles.flex}>
-              <Button label="Recarregar" icon="ev_station" onPress={() => router.push('/charging/new')} />
+              <Button
+                label="Recarregar"
+                icon="ev_station"
+                onPress={() => router.push('/charging/new')}
+              />
             </View>
           ) : null}
           {canFuel && canCharge ? null : <View style={styles.flex}>{newExpense}</View>}
@@ -161,7 +180,11 @@ function HomeContent({ vehicle, wide }: { vehicle: Vehicle; wide: boolean }) {
             <Text variant="caption" color="textMuted">
               Consumo médio
             </Text>
-            <ConsumptionText powertrain={vehicle.powertrain} consumption={consumption} variant="heading" />
+            <ConsumptionText
+              powertrain={vehicle.powertrain}
+              consumption={consumption}
+              variant="heading"
+            />
           </Card>
         </View>
         <View style={styles.flex}>
@@ -169,7 +192,11 @@ function HomeContent({ vehicle, wide }: { vehicle: Vehicle; wide: boolean }) {
             <Text variant="caption" color="textMuted">
               Custo por km
             </Text>
-            {costPerKm === null ? <Text variant="heading">—</Text> : <MoneyText cents={costPerKm} variant="heading" />}
+            {costPerKm === null ? (
+              <Text variant="heading">—</Text>
+            ) : (
+              <MoneyText cents={costPerKm} variant="heading" />
+            )}
           </Card>
         </View>
       </View>
@@ -236,7 +263,11 @@ function NoVehicle() {
       icon="directions_car"
       title="Nenhum veículo cadastrado"
       description="Cadastre um veículo para começar a lançar abastecimentos e despesas."
-      action={{ label: 'Cadastrar veículo', icon: 'add', onPress: () => router.push('/vehicle/new') }}
+      action={{
+        label: 'Cadastrar veículo',
+        icon: 'add',
+        onPress: () => router.push('/vehicle/new'),
+      }}
     />
   );
 }
@@ -251,7 +282,13 @@ const styles = StyleSheet.create({
   columnRight: { paddingLeft: spacing.sm, paddingRight: spacing.xxl },
   flex: { flex: 1 },
   vehicleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  vehicleLink: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48 },
+  vehicleLink: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+    minHeight: 48,
+  },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   shrink: { flexShrink: 1 },
   pressed: { opacity: 0.6 },

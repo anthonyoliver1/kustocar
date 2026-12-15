@@ -25,7 +25,13 @@ type MonthSummaryCardProps = {
  */
 const LEGEND_TWO_COLUMNS_MIN_WIDTH = 360;
 
-export function MonthSummaryCard({ monthName, previousMonthShort, totalCents, groups, change }: MonthSummaryCardProps) {
+export function MonthSummaryCard({
+  monthName,
+  previousMonthShort,
+  totalCents,
+  groups,
+  change,
+}: MonthSummaryCardProps) {
   const visible = groups.filter((item) => item.cents > 0);
   // A legenda mede a própria largura: cartão estreito (celular, dobrável fechado ou coluna da tela
   // larga) fica com uma coluna; com espaço, duas.
@@ -38,7 +44,9 @@ export function MonthSummaryCard({ monthName, previousMonthShort, totalCents, gr
         <Text variant="label" color="textMuted" style={styles.flex}>
           Gastos em {monthName}
         </Text>
-        {change === null ? null : <ChangeBadge change={change} previousMonthShort={previousMonthShort} />}
+        {change === null ? null : (
+          <ChangeBadge change={change} previousMonthShort={previousMonthShort} />
+        )}
       </View>
       <MoneyText cents={totalCents} />
       {visible.length === 0 ? (
@@ -52,11 +60,22 @@ export function MonthSummaryCard({ monthName, previousMonthShort, totalCents, gr
         <>
           <StackedBar
             accessibilityLabel="Divisão dos gastos por categoria"
-            segments={visible.map((item) => ({ value: item.cents, color: groupColors[item.group] }))}
+            segments={visible.map((item) => ({
+              value: item.cents,
+              color: groupColors[item.group],
+            }))}
           />
-          <View style={styles.legend} onLayout={(event) => setLegendWidth(event.nativeEvent.layout.width)}>
+          <View
+            style={styles.legend}
+            onLayout={(event) => setLegendWidth(event.nativeEvent.layout.width)}
+          >
             {visible.map((item) => (
-              <LegendItem key={item.group} group={item.group} cents={item.cents} fullWidth={oneColumn} />
+              <LegendItem
+                key={item.group}
+                group={item.group}
+                cents={item.cents}
+                fullWidth={oneColumn}
+              />
             ))}
           </View>
         </>
@@ -65,7 +84,15 @@ export function MonthSummaryCard({ monthName, previousMonthShort, totalCents, gr
   );
 }
 
-function LegendItem({ group, cents, fullWidth }: { group: CategoryGroup; cents: number; fullWidth: boolean }) {
+function LegendItem({
+  group,
+  cents,
+  fullWidth,
+}: {
+  group: CategoryGroup;
+  cents: number;
+  fullWidth: boolean;
+}) {
   const { colors } = useTheme();
 
   return (
@@ -83,7 +110,13 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   flex: { flex: 1 },
   legend: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.sm },
-  legendItem: { width: '50%', flexDirection: 'row', alignItems: 'center', gap: 6, paddingRight: spacing.sm },
+  legendItem: {
+    width: '50%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingRight: spacing.sm,
+  },
   legendItemFull: { width: '100%', paddingRight: 0 },
   legendValue: { fontSize: 13, lineHeight: 18 },
   dot: { width: 8, height: 8, borderRadius: 2 },

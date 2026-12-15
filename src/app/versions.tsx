@@ -17,7 +17,10 @@ export default function VersionsScreen() {
   const insets = useSafeAreaInsets();
 
   return (
-    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.lg }]}>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + spacing.lg }]}
+    >
       <Text variant="heading" style={styles.title} accessibilityRole="header">
         Versões
       </Text>
@@ -38,7 +41,11 @@ export default function VersionsScreen() {
             <View style={styles.highlights}>
               {note.highlights.map((highlight) => (
                 <View key={highlight} style={styles.highlight}>
-                  <Text color="textMuted" accessibilityElementsHidden importantForAccessibility="no">
+                  <Text
+                    color="textMuted"
+                    accessibilityElementsHidden
+                    importantForAccessibility="no"
+                  >
                     •
                   </Text>
                   <Text color="textMuted" style={styles.highlightText}>

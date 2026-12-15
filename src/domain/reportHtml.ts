@@ -51,7 +51,9 @@ export function reportHtml(input: {
         </div>`,
     )
     .join('');
-  const labels = report.monthly.map((month) => `<div class="bar-label">${escape(month.label)}</div>`).join('');
+  const labels = report.monthly
+    .map((month) => `<div class="bar-label">${escape(month.label)}</div>`)
+    .join('');
 
   const groups =
     report.groups.length === 0
@@ -140,7 +142,11 @@ export function reportHtml(input: {
 }
 
 /** Nome do arquivo: "kustocar-relatorio-polo-6-meses-2026-11-27.pdf". */
-export function reportFileName(vehicleLabel: string, months: ReportMonths, generatedAt: Date): string {
+export function reportFileName(
+  vehicleLabel: string,
+  months: ReportMonths,
+  generatedAt: Date,
+): string {
   const slug = vehicleLabel
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')

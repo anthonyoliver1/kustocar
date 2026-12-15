@@ -12,7 +12,12 @@ type Tab = {
 export const tabs: readonly Tab[] = [
   { name: '(home)', label: 'Início', iosIcon: 'house.fill', androidIcon: 'home' },
   { name: 'vehicles', label: 'Veículos', iosIcon: 'car.fill', androidIcon: 'directions_car' },
-  { name: 'expenses', label: 'Despesas', iosIcon: 'list.bullet.rectangle.portrait.fill', androidIcon: 'receipt_long' },
+  {
+    name: 'expenses',
+    label: 'Despesas',
+    iosIcon: 'list.bullet.rectangle.portrait.fill',
+    androidIcon: 'receipt_long',
+  },
   { name: 'due-dates', label: 'Vencimentos', iosIcon: 'calendar', androidIcon: 'event' },
   { name: 'reports', label: 'Relatórios', iosIcon: 'chart.bar.fill', androidIcon: 'bar_chart' },
 ];

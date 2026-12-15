@@ -10,7 +10,10 @@ import { maxRecordedOdometer, updateVehicle, vehicleQuery } from '@/db/repositor
 import { openDueDates, vehicleReminderChanges } from '@/domain/reminders';
 import { cleanUnusedImages } from '@/files/images';
 import { vehicleToFormValues, type VehicleFormOutput } from '@/forms/vehicleForm';
-import { saveWithKmNotices, syncReminderNotifications } from '@/notifications/reminderNotifications';
+import {
+  saveWithKmNotices,
+  syncReminderNotifications,
+} from '@/notifications/reminderNotifications';
 
 export default function EditVehicleScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -42,7 +45,9 @@ export default function EditVehicleScreen() {
     <Screen>
       <Stack.Screen
         options={{
-          headerLeft: () => <IconButton icon="close" accessibilityLabel="Cancelar" onPress={() => router.back()} />,
+          headerLeft: () => (
+            <IconButton icon="close" accessibilityLabel="Cancelar" onPress={() => router.back()} />
+          ),
         }}
       />
       {vehicle ? (

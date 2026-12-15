@@ -23,8 +23,16 @@ export function AppTabs() {
           rippleColor: colors.primarySoft,
           iconColor: { default: colors.textMuted, selected: colors.text },
           labelStyle: {
-            default: { fontFamily: fonts.interMedium, fontSize: 12, color: colors.textMuted },
-            selected: { fontFamily: fonts.interSemiBold, fontSize: 12, color: colors.text },
+            default: {
+              fontFamily: fonts.interMedium,
+              fontSize: 12,
+              color: colors.textMuted,
+            },
+            selected: {
+              fontFamily: fonts.interSemiBold,
+              fontSize: 12,
+              color: colors.text,
+            },
           },
           labelVisibilityMode: 'labeled' as const,
         }

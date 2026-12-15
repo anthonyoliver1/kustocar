@@ -14,13 +14,26 @@ type CardProps = {
   selected?: boolean;
 };
 
-export function Card({ children, variant = 'primary', divided = false, selected = false }: CardProps) {
+export function Card({
+  children,
+  variant = 'primary',
+  divided = false,
+  selected = false,
+}: CardProps) {
   const { colors } = useTheme();
   const backgroundColor =
-    variant === 'primary' ? colors.surface : variant === 'secondary' ? colors.surface2 : colors.primarySoft;
+    variant === 'primary'
+      ? colors.surface
+      : variant === 'secondary'
+        ? colors.surface2
+        : colors.primarySoft;
   // A borda mais grossa do selecionado não pode empurrar o conteúdo: o padding desconta a diferença.
   const border = selected
-    ? { borderColor: colors.primary, borderWidth: 2, padding: spacing.lg - 2 + StyleSheet.hairlineWidth }
+    ? {
+        borderColor: colors.primary,
+        borderWidth: 2,
+        padding: spacing.lg - 2 + StyleSheet.hairlineWidth,
+      }
     : { borderColor: variant === 'accent' ? colors.primarySoft : colors.border };
 
   if (divided) {
@@ -28,7 +41,10 @@ export function Card({ children, variant = 'primary', divided = false, selected 
     return (
       <View style={[styles.card, styles.list, { backgroundColor }, border]}>
         {items.map((child, index) => (
-          <View key={child.key ?? index} style={index > 0 && [styles.divider, { borderTopColor: colors.border }]}>
+          <View
+            key={child.key ?? index}
+            style={index > 0 && [styles.divider, { borderTopColor: colors.border }]}
+          >
             {child}
           </View>
         ))}

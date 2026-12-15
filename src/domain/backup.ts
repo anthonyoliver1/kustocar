@@ -58,9 +58,19 @@ const expenseSchema = z.object({
   createdAt: z.string(),
 });
 
-const expenseItemSchema = z.object({ id, expenseId: id, description: z.string(), amountCents: integer });
+const expenseItemSchema = z.object({
+  id,
+  expenseId: id,
+  description: z.string(),
+  amountCents: integer,
+});
 
-const fuelingSchema = z.object({ id, expenseId: id, fullTank: z.boolean(), discountCents: integer });
+const fuelingSchema = z.object({
+  id,
+  expenseId: id,
+  fullTank: z.boolean(),
+  discountCents: integer,
+});
 
 const fuelingLineSchema = z.object({
   id,
@@ -140,7 +150,13 @@ export function imageName(uri: string | null): string | null {
 
 /** Monta o backup com os dados e as fotos já lidas em base64. */
 export function buildBackup(data: BackupData, images: Record<string, string>, now: Date): Backup {
-  return { format: BACKUP_FORMAT, version: BACKUP_VERSION, exportedAt: now.toISOString(), ...data, images };
+  return {
+    format: BACKUP_FORMAT,
+    version: BACKUP_VERSION,
+    exportedAt: now.toISOString(),
+    ...data,
+    images,
+  };
 }
 
 /**
@@ -166,8 +182,14 @@ export function restoredData(backup: Backup, imageUri: (name: string) => string)
     return name && Object.hasOwn(backup.images, name) ? imageUri(name) : null;
   };
   return {
-    vehicles: backup.vehicles.map((vehicle) => ({ ...vehicle, photoUri: restoreUri(vehicle.photoUri) })),
-    expenses: backup.expenses.map((expense) => ({ ...expense, receiptUri: restoreUri(expense.receiptUri) })),
+    vehicles: backup.vehicles.map((vehicle) => ({
+      ...vehicle,
+      photoUri: restoreUri(vehicle.photoUri),
+    })),
+    expenses: backup.expenses.map((expense) => ({
+      ...expense,
+      receiptUri: restoreUri(expense.receiptUri),
+    })),
     expenseItems: backup.expenseItems,
     fuelings: backup.fuelings,
     fuelingLines: backup.fuelingLines,

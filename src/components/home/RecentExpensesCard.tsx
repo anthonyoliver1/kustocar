@@ -25,11 +25,20 @@ export function RecentExpensesCard({ expenses }: { expenses: Expense[] }) {
             key={expense.id}
             title={expense.description}
             leading={<CategoryTile category={expense.category} />}
-            subtitle={[formatShortDate(expense.date), categoryLabels[expense.category], expense.place]
+            subtitle={[
+              formatShortDate(expense.date),
+              categoryLabels[expense.category],
+              expense.place,
+            ]
               .filter(Boolean)
               .join(' · ')}
             trailing={<MoneyText cents={expense.amountCents} variant="label" />}
-            onPress={() => router.push({ pathname: '/expense/[id]', params: { id: String(expense.id) } })}
+            onPress={() =>
+              router.push({
+                pathname: '/expense/[id]',
+                params: { id: String(expense.id) },
+              })
+            }
           />
         ))
       )}

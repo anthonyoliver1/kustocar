@@ -22,7 +22,14 @@ import { Text } from '@/components/ui/Text';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { fuelingHistoryLinesQuery, fuelingHistoryQuery } from '@/db/repositories/fuelings';
 import { fuelTypes, paymentMethods, type Vehicle } from '@/db/schema';
-import { formatCents, formatKm, formatPercent, formatPriceMilli, formatQuantity, formatShortDate } from '@/domain/format';
+import {
+  formatCents,
+  formatKm,
+  formatPercent,
+  formatPriceMilli,
+  formatQuantity,
+  formatShortDate,
+} from '@/domain/format';
 import {
   acceptsGasolineAndEthanol,
   comparisonPrices,
@@ -82,7 +89,14 @@ type FuelingFormProps = {
   onSave: (save: FuelingSave) => void;
 };
 
-export function FuelingForm({ mode, energy, defaultValues, vehicles, editingExpenseId, onSave }: FuelingFormProps) {
+export function FuelingForm({
+  mode,
+  energy,
+  defaultValues,
+  vehicles,
+  editingExpenseId,
+  onSave,
+}: FuelingFormProps) {
   const { colors } = useTheme();
   const wide = useIsWide();
   const copy = energyCopy[energy];
@@ -126,28 +140,46 @@ export function FuelingForm({ mode, energy, defaultValues, vehicles, editingExpe
 
   const preview = fuelingPreview({
     history: toFuelingRecords(history, allLines),
-    current: { odometerKm: odometerKm ?? 0, fullTank: form.fullTank ?? true, quantity: mixture.totalLiters, hasGnv },
+    current: {
+      odometerKm: odometerKm ?? 0,
+      fullTank: form.fullTank ?? true,
+      quantity: mixture.totalLiters,
+      hasGnv,
+    },
     totalCents,
-    capacity: energy === 'charge' ? (vehicle?.batteryCapacityKwh ?? null) : (vehicle?.tankCapacityL ?? null),
+    capacity:
+      energy === 'charge'
+        ? (vehicle?.batteryCapacityKwh ?? null)
+        : (vehicle?.tankCapacityL ?? null),
   });
-  const kmSincePrevious = odometerKm !== null && previous?.odometerKm != null ? odometerKm - previous.odometerKm : null;
+  const kmSincePrevious =
+    odometerKm !== null && previous?.odometerKm != null ? odometerKm - previous.odometerKm : null;
 
   const chooseVehicle = (next: Vehicle) => {
     if (next.id === form.vehicleId) return;
     setValue('vehicleId', next.id);
     setValue('odometerKm', String(next.odometerKm));
-    replace(linesForFuels(getValues('lines'), energyOptions(energy, next.fuelsAccepted, fuelTypes)));
+    replace(
+      linesForFuels(getValues('lines'), energyOptions(energy, next.fuelsAccepted, fuelTypes)),
+    );
   };
 
   const save = async (values: FuelingFormOutput) => {
-    const lastKm = mode === 'create' ? (vehicle?.odometerKm ?? null) : (previous?.odometerKm ?? null);
+    const lastKm =
+      mode === 'create' ? (vehicle?.odometerKm ?? null) : (previous?.odometerKm ?? null);
     if (lastKm !== null) {
       const check = checkOdometer(values.odometerKm, lastKm);
       if (check === 'below_last') {
-        setError('odometerKm', { message: `Menor que o último registro (${formatKm(lastKm)}).` });
+        setError('odometerKm', {
+          message: `Menor que o último registro (${formatKm(lastKm)}).`,
+        });
         return;
       }
-      if (check === 'needs_confirmation' && !(await confirmOdometerJump(values.odometerKm - lastKm))) return;
+      if (
+        check === 'needs_confirmation' &&
+        !(await confirmOdometerJump(values.odometerKm - lastKm))
+      )
+        return;
     }
     onSave({
       values,
@@ -163,262 +195,297 @@ export function FuelingForm({ mode, energy, defaultValues, vehicles, editingExpe
   // resumo (total, mistura, etanol × gasolina e resultado) à direita.
   const entry = (
     <>
-        {mode === 'create' && vehicles.length > 1 ? (
-          <View style={styles.chips}>
-            {vehicles.map((item) => (
-              <Chip
-                key={item.id}
-                label={vehicleName(item)}
-                selected={item.id === form.vehicleId}
-                onPress={() => chooseVehicle(item)}
-              />
-            ))}
-          </View>
-        ) : vehicle ? (
-          <Text variant="caption" color="textMuted" style={styles.center}>
-            {vehicleName(vehicle)}
-          </Text>
-        ) : null}
+      {mode === 'create' && vehicles.length > 1 ? (
+        <View style={styles.chips}>
+          {vehicles.map((item) => (
+            <Chip
+              key={item.id}
+              label={vehicleName(item)}
+              selected={item.id === form.vehicleId}
+              onPress={() => chooseVehicle(item)}
+            />
+          ))}
+        </View>
+      ) : vehicle ? (
+        <Text variant="caption" color="textMuted" style={styles.center}>
+          {vehicleName(vehicle)}
+        </Text>
+      ) : null}
 
-        <OdometerField
-          control={control}
-          kmSincePrevious={kmSincePrevious}
-          helper={
-            previous?.odometerKm != null
-              ? `Toque para corrigir com o km do painel. ${copy.last}: ${formatKm(previous.odometerKm)} em ${formatShortDate(previous.date)}.`
-              : copy.first
+      <OdometerField
+        control={control}
+        kmSincePrevious={kmSincePrevious}
+        helper={
+          previous?.odometerKm != null
+            ? `Toque para corrigir com o km do painel. ${copy.last}: ${formatKm(previous.odometerKm)} em ${formatShortDate(previous.date)}.`
+            : copy.first
+        }
+      />
+
+      {/* Na coluna estreita da tela larga, o título fica acima do seletor para não quebrar. */}
+      <View style={wide ? styles.sectionStacked : styles.sectionRow}>
+        <View style={wide ? undefined : styles.flex}>
+          <SectionTitle>{copy.section}</SectionTitle>
+        </View>
+        <View style={wide ? undefined : styles.modeSwitch}>
+          <Controller
+            control={control}
+            name="mode"
+            render={({ field }) => (
+              <SegmentedControl
+                options={modeOptions}
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
+          />
+        </View>
+      </View>
+
+      {fields.map((field, index) => {
+        const input = withDefaults(form.lines?.[index] ?? {});
+        const line = fuelLinesFromForm(fuelingMode, [input])[0];
+        const unit = quantityUnit(input.fuelType);
+        const price = parseMilli(input.price);
+        const variation = price
+          ? priceVariation(price, lastPriceOf(historyLines, input.fuelType))
+          : null;
+        return (
+          <FuelLineCard
+            key={field.id}
+            control={control}
+            index={index}
+            mode={fuelingMode}
+            energy={energy}
+            fuels={fuels}
+            unit={unit}
+            color={LINE_COLORS[index] ?? 'catFuel'}
+            derived={
+              fuelingMode === 'liters'
+                ? {
+                    label: 'Subtotal',
+                    value: line ? formatCents(lineAmountCents(line)) : '—',
+                  }
+                : {
+                    label: unit === 'm³' ? 'Volume' : unit === 'kWh' ? 'kWh' : 'Litros',
+                    value: line ? formatQuantity(line.quantity, unit) : '—',
+                  }
+            }
+            priceNote={variationText(variation, lastPriceOf(historyLines, input.fuelType), energy)}
+            onRemove={fields.length > 1 ? () => remove(index) : undefined}
+          />
+        );
+      })}
+
+      {energy === 'fuel' && fields.length < 2 ? (
+        <Button
+          label="Adicionar outro combustível (mistura)"
+          icon="add"
+          variant="dashed"
+          onPress={() =>
+            append(
+              emptyFuelLine(fuels.find((fuel) => fuel !== form.lines?.[0]?.fuelType) ?? fuels[0]!),
+            )
           }
         />
-
-        {/* Na coluna estreita da tela larga, o título fica acima do seletor para não quebrar. */}
-        <View style={wide ? styles.sectionStacked : styles.sectionRow}>
-          <View style={wide ? undefined : styles.flex}>
-            <SectionTitle>{copy.section}</SectionTitle>
-          </View>
-          <View style={wide ? undefined : styles.modeSwitch}>
-            <Controller
-              control={control}
-              name="mode"
-              render={({ field }) => (
-                <SegmentedControl options={modeOptions} value={field.value} onChange={field.onChange} />
-              )}
-            />
-          </View>
-        </View>
-
-        {fields.map((field, index) => {
-          const input = withDefaults(form.lines?.[index] ?? {});
-          const line = fuelLinesFromForm(fuelingMode, [input])[0];
-          const unit = quantityUnit(input.fuelType);
-          const price = parseMilli(input.price);
-          const variation = price ? priceVariation(price, lastPriceOf(historyLines, input.fuelType)) : null;
-          return (
-            <FuelLineCard
-              key={field.id}
-              control={control}
-              index={index}
-              mode={fuelingMode}
-              energy={energy}
-              fuels={fuels}
-              unit={unit}
-              color={LINE_COLORS[index] ?? 'catFuel'}
-              derived={
-                fuelingMode === 'liters'
-                  ? { label: 'Subtotal', value: line ? formatCents(lineAmountCents(line)) : '—' }
-                  : {
-                      label: unit === 'm³' ? 'Volume' : unit === 'kWh' ? 'kWh' : 'Litros',
-                      value: line ? formatQuantity(line.quantity, unit) : '—',
-                    }
-              }
-              priceNote={variationText(variation, lastPriceOf(historyLines, input.fuelType), energy)}
-              onRemove={fields.length > 1 ? () => remove(index) : undefined}
-            />
-          );
-        })}
-
-        {energy === 'fuel' && fields.length < 2 ? (
-          <Button
-            label="Adicionar outro combustível (mistura)"
-            icon="add"
-            variant="dashed"
-            onPress={() => append(emptyFuelLine(fuels.find((fuel) => fuel !== form.lines?.[0]?.fuelType) ?? fuels[0]!))}
-          />
-        ) : null}
+      ) : null}
     </>
   );
   const mixBlock = (
     <>
-        {lines.length > 1 ? (
-          <View style={styles.mix}>
-            <StackedBar
-              accessibilityLabel="Proporção da mistura"
-              segments={lines.map((line, index) => ({ value: line.quantity, color: LINE_COLORS[index] ?? 'catFuel' }))}
-            />
-            <Text variant="caption" color="textMuted">
-              {mixture.proportions
-                .map((item) => `${formatPercent(item.percent)} ${fuelLabels[item.fuelType].toLowerCase()}`)
-                .join(' · ')}
-            </Text>
-          </View>
-        ) : null}
+      {lines.length > 1 ? (
+        <View style={styles.mix}>
+          <StackedBar
+            accessibilityLabel="Proporção da mistura"
+            segments={lines.map((line, index) => ({
+              value: line.quantity,
+              color: LINE_COLORS[index] ?? 'catFuel',
+            }))}
+          />
+          <Text variant="caption" color="textMuted">
+            {mixture.proportions
+              .map(
+                (item) =>
+                  `${formatPercent(item.percent)} ${fuelLabels[item.fuelType].toLowerCase()}`,
+              )
+              .join(' · ')}
+          </Text>
+        </View>
+      ) : null}
     </>
   );
   const comparison = (
     <>
-        {energy === 'fuel' && vehicle && acceptsGasolineAndEthanol(vehicle.fuelsAccepted) ? (
-          <EthanolGasolineCard {...comparisonPrices(lines, historyLines)} />
-        ) : null}
+      {energy === 'fuel' && vehicle && acceptsGasolineAndEthanol(vehicle.fuelsAccepted) ? (
+        <EthanolGasolineCard {...comparisonPrices(lines, historyLines)} />
+      ) : null}
     </>
   );
   const totalBlock = (
     <>
-        <View style={styles.total}>
-          <View style={styles.flex}>
-            <Text variant="label" color="textMuted">
-              Total pago
-            </Text>
-            <Text variant="caption" color="textMuted">
-              {formatQuantity(
-                mixture.totalLiters,
-                energy === 'charge' ? 'kWh' : hasGnv && lines.length === 1 ? 'm³' : 'L',
-              )}
-            </Text>
-          </View>
-          <View style={styles.totalValue}>
-            <MoneyText cents={totalCents} style={styles.totalAmount} />
-            {discountCents > 0 ? (
-              <Text variant="caption" color="success">
-                − {formatCents(discountCents)} de desconto
-              </Text>
-            ) : null}
-          </View>
+      <View style={styles.total}>
+        <View style={styles.flex}>
+          <Text variant="label" color="textMuted">
+            Total pago
+          </Text>
+          <Text variant="caption" color="textMuted">
+            {formatQuantity(
+              mixture.totalLiters,
+              energy === 'charge' ? 'kWh' : hasGnv && lines.length === 1 ? 'm³' : 'L',
+            )}
+          </Text>
         </View>
+        <View style={styles.totalValue}>
+          <MoneyText cents={totalCents} style={styles.totalAmount} />
+          {discountCents > 0 ? (
+            <Text variant="caption" color="success">
+              − {formatCents(discountCents)} de desconto
+            </Text>
+          ) : null}
+        </View>
+      </View>
     </>
   );
   const detailsBlock = (
     <>
-        <SectionTitle>Detalhes</SectionTitle>
-        <FieldGroup>
-          <FieldRow>
-            <Controller
-              control={control}
-              name="date"
-              render={({ field }) => (
-                <DateField
-                  variant="grouped"
-                  label="Data"
-                  value={date}
-                  onChange={(picked) =>
-                    picked &&
-                    field.onChange(
-                      format(
-                        set(date, { year: picked.getFullYear(), month: picked.getMonth(), date: picked.getDate() }),
-                        DATE_TIME,
-                      ),
-                    )
-                  }
-                />
-              )}
-            />
-            <Controller
-              control={control}
-              name="date"
-              render={({ field }) => (
-                <DateField
-                  variant="grouped"
-                  label="Hora"
-                  mode="time"
-                  value={date}
-                  onChange={(picked) =>
-                    picked &&
-                    field.onChange(
-                      format(set(date, { hours: picked.getHours(), minutes: picked.getMinutes() }), DATE_TIME),
-                    )
-                  }
-                />
-              )}
-            />
-          </FieldRow>
-          <FormTextField variant="grouped" control={control} name="place" label={copy.place} autoCorrect={false} />
-          <FieldCell>
-            <Text variant="caption" color="textMuted">
-              Pagamento
-            </Text>
-            <Controller
-              control={control}
-              name="paymentMethod"
-              render={({ field }) => (
-                <View style={styles.chips}>
-                  {paymentMethods.map((method) => (
-                    <Chip
-                      key={method}
-                      label={paymentLabels[method]}
-                      selected={field.value === method}
-                      onPress={() => field.onChange(field.value === method ? null : method)}
-                    />
-                  ))}
-                </View>
-              )}
-            />
-          </FieldCell>
-          <FormPriceField
-            variant="grouped"
+      <SectionTitle>Detalhes</SectionTitle>
+      <FieldGroup>
+        <FieldRow>
+          <Controller
             control={control}
-            name="discount"
-            label="Desconto ou cashback (R$, opcional)"
+            name="date"
+            render={({ field }) => (
+              <DateField
+                variant="grouped"
+                label="Data"
+                value={date}
+                onChange={(picked) =>
+                  picked &&
+                  field.onChange(
+                    format(
+                      set(date, {
+                        year: picked.getFullYear(),
+                        month: picked.getMonth(),
+                        date: picked.getDate(),
+                      }),
+                      DATE_TIME,
+                    ),
+                  )
+                }
+              />
+            )}
           />
-          <FieldCell>
-            <Controller
-              control={control}
-              name="fullTank"
-              render={({ field }) => (
-                <SwitchRow
-                  label={copy.full}
-                  description="Necessário para calcular o consumo"
-                  value={field.value}
-                  onChange={field.onChange}
-                />
-              )}
-            />
-          </FieldCell>
-        </FieldGroup>
+          <Controller
+            control={control}
+            name="date"
+            render={({ field }) => (
+              <DateField
+                variant="grouped"
+                label="Hora"
+                mode="time"
+                value={date}
+                onChange={(picked) =>
+                  picked &&
+                  field.onChange(
+                    format(
+                      set(date, {
+                        hours: picked.getHours(),
+                        minutes: picked.getMinutes(),
+                      }),
+                      DATE_TIME,
+                    ),
+                  )
+                }
+              />
+            )}
+          />
+        </FieldRow>
+        <FormTextField
+          variant="grouped"
+          control={control}
+          name="place"
+          label={copy.place}
+          autoCorrect={false}
+        />
+        <FieldCell>
+          <Text variant="caption" color="textMuted">
+            Pagamento
+          </Text>
+          <Controller
+            control={control}
+            name="paymentMethod"
+            render={({ field }) => (
+              <View style={styles.chips}>
+                {paymentMethods.map((method) => (
+                  <Chip
+                    key={method}
+                    label={paymentLabels[method]}
+                    selected={field.value === method}
+                    onPress={() => field.onChange(field.value === method ? null : method)}
+                  />
+                ))}
+              </View>
+            )}
+          />
+        </FieldCell>
+        <FormPriceField
+          variant="grouped"
+          control={control}
+          name="discount"
+          label="Desconto ou cashback (R$, opcional)"
+        />
+        <FieldCell>
+          <Controller
+            control={control}
+            name="fullTank"
+            render={({ field }) => (
+              <SwitchRow
+                label={copy.full}
+                description="Necessário para calcular o consumo"
+                value={field.value}
+                onChange={field.onChange}
+              />
+            )}
+          />
+        </FieldCell>
+      </FieldGroup>
     </>
   );
   const resultBlock = (
     <>
-        <FuelingResultCard energy={energy} fullTank={form.fullTank ?? true} preview={preview} />
+      <FuelingResultCard energy={energy} fullTank={form.fullTank ?? true} preview={preview} />
     </>
   );
   const notesBlock = (
     <>
-        <FieldGroup>
-          <FormTextField
-            variant="grouped"
-            control={control}
-            name="notes"
-            label="Observações (opcional)"
-            placeholder="Ex.: calibrei os pneus"
-            multiline
-          />
-        </FieldGroup>
-        <Controller
+      <FieldGroup>
+        <FormTextField
+          variant="grouped"
           control={control}
-          name="receiptUri"
-          render={({ field }) => (
-            <ImageField label={copy.photo} uri={field.value} onChange={field.onChange} />
-          )}
+          name="notes"
+          label="Observações (opcional)"
+          placeholder="Ex.: calibrei os pneus"
+          multiline
         />
+      </FieldGroup>
+      <Controller
+        control={control}
+        name="receiptUri"
+        render={({ field }) => (
+          <ImageField label={copy.photo} uri={field.value} onChange={field.onChange} />
+        )}
+      />
     </>
   );
 
   const footerBlock = (
-      <FormFooter>
-        <Button
-          label={`${copy.save} · ${formatCents(totalCents)}`}
-          onPress={handleSubmit(save)}
-          disabled={formState.isSubmitting}
-        />
-      </FormFooter>
+    <FormFooter>
+      <Button
+        label={`${copy.save} · ${formatCents(totalCents)}`}
+        onPress={handleSubmit(save)}
+        disabled={formState.isSubmitting}
+      />
+    </FormFooter>
   );
 
   if (wide) {

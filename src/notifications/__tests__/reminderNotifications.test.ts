@@ -84,9 +84,10 @@ describe('saveWithKmNotices', () => {
   });
 
   it('sem permissão, salva e não avisa', async () => {
-    jest
-      .mocked(Notifications.getPermissionsAsync)
-      .mockResolvedValueOnce({ granted: false, canAskAgain: false } as Notifications.NotificationPermissionsStatus);
+    jest.mocked(Notifications.getPermissionsAsync).mockResolvedValueOnce({
+      granted: false,
+      canAskAgain: false,
+    } as Notifications.NotificationPermissionsStatus);
     saveKm(45000);
     await flush();
     expect(mockDb.odometerKm).toBe(45000);

@@ -1,6 +1,6 @@
-import { useLiveQuery } from "drizzle-orm/expo-sqlite";
-import { router, Stack } from "expo-router";
-import { useState } from "react";
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
+import { router, Stack } from 'expo-router';
+import { useState } from 'react';
 import {
   ScrollView,
   SectionList,
@@ -8,40 +8,37 @@ import {
   TextInput,
   useWindowDimensions,
   View,
-} from "react-native";
+} from 'react-native';
 
-import { CategoryTile } from "@/components/expenses/CategoryTile";
-import {
-  ExpenseDetailContent,
-  useExpenseActions,
-} from "@/components/expenses/ExpenseDetail";
-import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { Chip } from "@/components/ui/Chip";
-import { EmptyState } from "@/components/ui/EmptyState";
-import { Icon } from "@/components/ui/Icon";
-import { ListRow } from "@/components/ui/ListRow";
-import { MoneyText } from "@/components/ui/MoneyText";
-import { Screen } from "@/components/ui/Screen";
-import { SectionTitle } from "@/components/ui/SectionTitle";
-import { Text } from "@/components/ui/Text";
-import { allExpensesQuery } from "@/db/repositories/expenses";
-import { fuelingByExpenseQuery } from "@/db/repositories/fuelings";
-import { vehiclesQuery } from "@/db/repositories/vehicles";
-import { expenseCategories, type Expense } from "@/db/schema";
+import { CategoryTile } from '@/components/expenses/CategoryTile';
+import { ExpenseDetailContent, useExpenseActions } from '@/components/expenses/ExpenseDetail';
+import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Chip } from '@/components/ui/Chip';
+import { EmptyState } from '@/components/ui/EmptyState';
+import { Icon } from '@/components/ui/Icon';
+import { ListRow } from '@/components/ui/ListRow';
+import { MoneyText } from '@/components/ui/MoneyText';
+import { Screen } from '@/components/ui/Screen';
+import { SectionTitle } from '@/components/ui/SectionTitle';
+import { Text } from '@/components/ui/Text';
+import { allExpensesQuery } from '@/db/repositories/expenses';
+import { fuelingByExpenseQuery } from '@/db/repositories/fuelings';
+import { vehiclesQuery } from '@/db/repositories/vehicles';
+import { expenseCategories, type Expense } from '@/db/schema';
 import {
   emptyExpenseFilter,
   filterExpenses,
   groupByMonth,
   type ExpenseFilter,
-} from "@/domain/expenseList";
-import { formatCents, formatShortDate } from "@/domain/format";
-import { categoryLabels, vehicleName } from "@/domain/labels";
-import { categoriesFor } from "@/domain/powertrain";
-import { useIsWide } from "@/hooks/useLayout";
-import { minTouchSize, radius, spacing, typography } from "@/theme/tokens";
-import { useTheme } from "@/theme/useTheme";
-import { ScreenAction } from "@/components/navigation/ScreenAction";
+} from '@/domain/expenseList';
+import { formatCents, formatShortDate } from '@/domain/format';
+import { categoryLabels, vehicleName } from '@/domain/labels';
+import { categoriesFor } from '@/domain/powertrain';
+import { useIsWide } from '@/hooks/useLayout';
+import { minTouchSize, radius, spacing, typography } from '@/theme/tokens';
+import { useTheme } from '@/theme/useTheme';
+import { ScreenAction } from '@/components/navigation/ScreenAction';
 
 export default function DespesasScreen() {
   const { colors } = useTheme();
@@ -53,31 +50,22 @@ export default function DespesasScreen() {
   // Tela larga: a despesa escolhida aparece ao lado da lista. Sem escolha (ou fora do filtro), a primeira.
   const [selectedId, setSelectedId] = useState<number | null>(null);
 
-  const names = new Map(
-    vehicles.map((vehicle) => [vehicle.id, vehicleName(vehicle)]),
-  );
+  const names = new Map(vehicles.map((vehicle) => [vehicle.id, vehicleName(vehicle)]));
   // Combustível e Recarga só aparecem se algum veículo usa (ou se já há despesas nelas).
   const categories = expenseCategories.filter(
     (category) =>
-      vehicles.some((vehicle) =>
-        categoriesFor(vehicle.powertrain).includes(category),
-      ) || expenses.some((expense) => expense.category === category),
+      vehicles.some((vehicle) => categoriesFor(vehicle.powertrain).includes(category)) ||
+      expenses.some((expense) => expense.category === category),
   );
   const shown = filterExpenses(expenses, filter);
   const sections = groupByMonth(shown).map((group) => ({
     ...group,
     data: group.items,
   }));
-  const selected =
-    shown.find((expense) => expense.id === selectedId) ?? shown[0];
-  const totalCents = shown.reduce(
-    (sum, expense) => sum + expense.amountCents,
-    0,
-  );
+  const selected = shown.find((expense) => expense.id === selectedId) ?? shown[0];
+  const totalCents = shown.reduce((sum, expense) => sum + expense.amountCents, 0);
   const filtering =
-    filter.vehicleId !== null ||
-    filter.category !== null ||
-    filter.query.trim() !== "";
+    filter.vehicleId !== null || filter.category !== null || filter.query.trim() !== '';
   const update = (patch: Partial<ExpenseFilter>) =>
     setFilter((current) => ({ ...current, ...patch }));
 
@@ -152,14 +140,10 @@ export default function DespesasScreen() {
               Total
             </Text>
             <Text variant="caption" color="textMuted">
-              {shown.length} {shown.length === 1 ? "lançamento" : "lançamentos"}
+              {shown.length} {shown.length === 1 ? 'lançamento' : 'lançamentos'}
             </Text>
           </View>
-          <MoneyText
-            cents={totalCents}
-            variant="heading"
-            style={styles.total}
-          />
+          <MoneyText cents={totalCents} variant="heading" style={styles.total} />
         </View>
       </Card>
     </View>
@@ -171,8 +155,8 @@ export default function DespesasScreen() {
       title="Nenhuma despesa encontrada"
       description="Tente outro termo ou limpe os filtros."
       action={{
-        label: "Limpar filtros",
-        variant: "secondary",
+        label: 'Limpar filtros',
+        variant: 'secondary',
         onPress: () => setFilter(emptyExpenseFilter),
       }}
     />
@@ -184,9 +168,9 @@ export default function DespesasScreen() {
       action={
         vehicles.length > 0
           ? {
-              label: "Nova despesa",
-              icon: "add",
-              onPress: () => router.push("/expense/new"),
+              label: 'Nova despesa',
+              icon: 'add',
+              onPress: () => router.push('/expense/new'),
             }
           : undefined
       }
@@ -219,7 +203,7 @@ export default function DespesasScreen() {
       renderItem={({ item, index, section }) => (
         <ExpenseItem
           expense={item}
-          vehicleName={names.get(item.vehicleId) ?? ""}
+          vehicleName={names.get(item.vehicleId) ?? ''}
           first={index === 0}
           last={index === section.data.length - 1}
           selected={wide ? item.id === selected?.id : undefined}
@@ -228,7 +212,7 @@ export default function DespesasScreen() {
               ? () => setSelectedId(item.id)
               : () =>
                   router.push({
-                    pathname: "/expense/[id]",
+                    pathname: '/expense/[id]',
                     params: { id: String(item.id) },
                   })
           }
@@ -243,7 +227,7 @@ export default function DespesasScreen() {
         icon="add"
         iosIcon="plus"
         label="Nova despesa"
-        onPress={() => router.push("/expense/new")}
+        onPress={() => router.push('/expense/new')}
       />
     ) : null;
 
@@ -263,20 +247,13 @@ export default function DespesasScreen() {
       <Stack.Screen options={{ headerLargeTitleEnabled: false }} />
       <View style={styles.split}>
         <View
-          style={[
-            { flex: landscape ? 0.8 : 1, borderRightColor: colors.border },
-            styles.listPane,
-          ]}
+          style={[{ flex: landscape ? 0.8 : 1, borderRightColor: colors.border }, styles.listPane]}
         >
           {list}
         </View>
         <View style={{ flex: landscape ? 1.2 : 1 }}>
           {selected ? (
-            <ExpensePanel
-              key={selected.id}
-              expense={selected}
-              onSelect={setSelectedId}
-            />
+            <ExpensePanel key={selected.id} expense={selected} onSelect={setSelectedId} />
           ) : null}
         </View>
       </View>
@@ -293,9 +270,7 @@ function ExpensePanel({
   expense: Expense;
   onSelect: (id: number | null) => void;
 }) {
-  const { data: fuelings } = useLiveQuery(fuelingByExpenseQuery(expense.id), [
-    expense.id,
-  ]);
+  const { data: fuelings } = useLiveQuery(fuelingByExpenseQuery(expense.id), [expense.id]);
   const fueling = fuelings[0];
   const { edit, remove, duplicate } = useExpenseActions(expense, fueling, {
     // Sem a despesa, o painel mostra a primeira da lista.
@@ -349,14 +324,12 @@ function ExpenseItem({
         last && styles.itemLast,
       ]}
     >
-      <View
-        style={!first && [styles.divider, { borderTopColor: colors.border }]}
-      >
+      <View style={!first && [styles.divider, { borderTopColor: colors.border }]}>
         <ListRow
           title={expense.description}
           subtitle={[formatShortDate(expense.date), vehicleName, expense.place]
             .filter(Boolean)
-            .join(" · ")}
+            .join(' · ')}
           leading={<CategoryTile category={expense.category} />}
           trailing={<MoneyText cents={expense.amountCents} variant="label" />}
           onPress={onPress}
@@ -378,7 +351,7 @@ const styles = StyleSheet.create({
   },
   split: {
     flex: 1,
-    flexDirection: "row",
+    flexDirection: 'row',
   },
   listPane: {
     borderRightWidth: StyleSheet.hairlineWidth,
@@ -389,8 +362,8 @@ const styles = StyleSheet.create({
     paddingBottom: spacing.xxxl * 3,
   },
   panelActions: {
-    flexDirection: "row",
-    justifyContent: "flex-end",
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
     gap: spacing.sm,
   },
   header: {
@@ -402,8 +375,8 @@ const styles = StyleSheet.create({
   },
   search: {
     minHeight: minTouchSize + 2,
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.sm,
     paddingHorizontal: spacing.md,
     borderRadius: radius.field,
@@ -420,8 +393,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
   },
   summary: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: spacing.md,
   },
   total: {
@@ -429,8 +402,8 @@ const styles = StyleSheet.create({
     lineHeight: 32,
   },
   monthHeader: {
-    flexDirection: "row",
-    alignItems: "baseline",
+    flexDirection: 'row',
+    alignItems: 'baseline',
     paddingHorizontal: spacing.xs,
     paddingBottom: spacing.sm,
   },

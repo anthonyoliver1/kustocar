@@ -6,7 +6,8 @@ import { maskKm, maskMoney } from '@/domain/input';
 import { DigitsField } from '../DigitsField';
 
 /** O campo que recebe a digitação fica escondido; o valor formatado é só exibido. */
-const hiddenInput = (digits: string) => screen.getByDisplayValue(digits, { includeHiddenElements: true });
+const hiddenInput = (digits: string) =>
+  screen.getByDisplayValue(digits, { includeHiddenElements: true });
 
 function Field({ initial = '', format }: { initial?: string; format: (digits: string) => string }) {
   const [value, setValue] = useState(initial);

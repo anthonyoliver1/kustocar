@@ -7,6 +7,7 @@ import { useVehicleStore } from '@/store/useVehicleStore';
 export function useActiveVehicle() {
   const { data: vehicles } = useLiveQuery(vehiclesQuery());
   const activeVehicleId = useVehicleStore((state) => state.activeVehicleId);
-  const activeVehicle = vehicles.find((vehicle) => vehicle.id === activeVehicleId) ?? vehicles[0] ?? null;
+  const activeVehicle =
+    vehicles.find((vehicle) => vehicle.id === activeVehicleId) ?? vehicles[0] ?? null;
   return { vehicles, activeVehicle };
 }

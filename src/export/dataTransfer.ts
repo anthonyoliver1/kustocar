@@ -11,7 +11,13 @@ import { syncReminderNotifications } from '@/notifications/reminderNotifications
 import { useVehicleStore } from '@/store/useVehicleStore';
 
 /** Grava o arquivo no cache e abre a folha de compartilhamento do sistema. */
-async function shareFile(name: string, content: string, mimeType: string, UTI: string, dialogTitle: string) {
+async function shareFile(
+  name: string,
+  content: string,
+  mimeType: string,
+  UTI: string,
+  dialogTitle: string,
+) {
   const file = new File(Paths.cache, name);
   if (file.exists) file.delete();
   file.create();
@@ -38,7 +44,10 @@ export async function exportCsv(vehicleIds: readonly number[]) {
 export async function exportBackup(vehicleIds: readonly number[]) {
   const data = backupData(vehicleIds);
   const images: Record<string, string> = {};
-  const uris = [...data.vehicles.map((vehicle) => vehicle.photoUri), ...data.expenses.map((expense) => expense.receiptUri)];
+  const uris = [
+    ...data.vehicles.map((vehicle) => vehicle.photoUri),
+    ...data.expenses.map((expense) => expense.receiptUri),
+  ];
   for (const uri of uris) {
     const name = imageName(uri);
     if (!uri || !name) continue;
@@ -59,7 +68,10 @@ export async function exportBackup(vehicleIds: readonly number[]) {
  * e 'invalid' se o arquivo não for um backup do KustoCar.
  */
 export async function pickBackup(): Promise<Backup | 'invalid' | null> {
-  const result = await DocumentPicker.getDocumentAsync({ type: '*/*', copyToCacheDirectory: true });
+  const result = await DocumentPicker.getDocumentAsync({
+    type: '*/*',
+    copyToCacheDirectory: true,
+  });
   const asset = result.canceled ? undefined : result.assets[0];
   if (!asset) return null;
   return parseBackup(await new File(asset.uri).text()) ?? 'invalid';

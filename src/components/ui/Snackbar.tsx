@@ -22,7 +22,13 @@ type SnackbarProps = {
  * nativo mede a área livre da própria tela. Lido pelo leitor de tela ao aparecer. Some sozinho;
  * para trocar a mensagem, renderize com outra `key` (o tempo recomeça).
  */
-export function Snackbar({ message, actionLabel, onAction, onDismiss, duration = 6000 }: SnackbarProps) {
+export function Snackbar({
+  message,
+  actionLabel,
+  onAction,
+  onDismiss,
+  duration = 6000,
+}: SnackbarProps) {
   const { colors } = useTheme();
 
   useEffect(() => {
