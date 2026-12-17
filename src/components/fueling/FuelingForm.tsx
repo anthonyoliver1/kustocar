@@ -65,6 +65,7 @@ import { energyCopy } from './energyCopy';
 import { EthanolGasolineCard } from './EthanolGasolineCard';
 import { FuelingResultCard } from './FuelingResultCard';
 import { FuelLineCard } from './FuelLineCard';
+import { LocationField } from './LocationField';
 import { OdometerField } from './OdometerField';
 
 const DATE_TIME = "yyyy-MM-dd'T'HH:mm";
@@ -478,6 +479,8 @@ export function FuelingForm({
     </>
   );
 
+  const locationBlock = <LocationField control={control} mode={mode} />;
+
   const footerBlock = (
     <FormFooter>
       <Button
@@ -503,6 +506,7 @@ export function FuelingForm({
             {entry}
             {detailsBlock}
             {notesBlock}
+            {locationBlock}
           </ScrollView>
           <ScrollView
             showsVerticalScrollIndicator={false}
@@ -540,6 +544,7 @@ export function FuelingForm({
         {detailsBlock}
         {resultBlock}
         {notesBlock}
+        {locationBlock}
       </ScrollView>
       {footerBlock}
     </View>

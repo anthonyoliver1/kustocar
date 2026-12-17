@@ -139,7 +139,9 @@ describe('csvExpenses', () => {
         },
       ],
       expenseItems: [],
-      fuelings: [{ id: 9, expenseId: 1, fullTank: true, discountCents: 0 }],
+      fuelings: [
+        { id: 9, expenseId: 1, fullTank: true, discountCents: 0, latitude: null, longitude: null },
+      ],
       fuelingLines: [
         { id: 1, fuelingId: 9, fuelType: 'etanol', quantity: 10, pricePerUnitMilli: 4_390 },
         { id: 2, fuelingId: 8, fuelType: 'gnv', quantity: 5, pricePerUnitMilli: 4_000 },

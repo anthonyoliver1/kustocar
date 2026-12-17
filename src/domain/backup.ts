@@ -75,6 +75,9 @@ const fuelingSchema = z.object({
   expenseId: id,
   fullTank: z.boolean(),
   discountCents: integer,
+  // Backups antigos não têm a localização.
+  latitude: z.number().nullable().default(null),
+  longitude: z.number().nullable().default(null),
 });
 
 const fuelingLineSchema = z.object({

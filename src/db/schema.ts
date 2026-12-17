@@ -118,6 +118,9 @@ export const fuelings = sqliteTable('fuelings', {
     .references(() => expenses.id, { onDelete: 'cascade' }),
   fullTank: integer('full_tank', { mode: 'boolean' }).notNull(),
   discountCents: integer('discount_cents').notNull().default(0),
+  /** Onde foi abastecido, confirmado no mapa; null sem localização. */
+  latitude: real('latitude'),
+  longitude: real('longitude'),
 });
 
 export const fuelingLines = sqliteTable('fueling_lines', {

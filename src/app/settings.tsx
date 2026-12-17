@@ -12,10 +12,12 @@ import { ThemeCard } from '@/components/settings/ThemeCard';
 import { Card } from '@/components/ui/Card';
 import { Chip } from '@/components/ui/Chip';
 import { Screen } from '@/components/ui/Screen';
+import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Text } from '@/components/ui/Text';
 import { SectionTitle } from '@/components/ui/SectionTitle';
 import { vehiclesQuery } from '@/db/repositories/vehicles';
 import { vehicleName } from '@/domain/labels';
+import { locationModeHints, locationModeLabels, locationModes } from '@/domain/location';
 import { parseTime } from '@/domain/notificationPlan';
 import { exportBackup, exportCsv, pickBackup, restoreBackup } from '@/export/dataTransfer';
 import { useIsWide } from '@/hooks/useLayout';
@@ -30,11 +32,12 @@ const themeOptions: { mode: ThemeMode; label: string }[] = [
   { mode: 'dark', label: 'Escuro' },
 ];
 
-type SectionId = 'appearance' | 'notifications' | 'data' | 'about';
+type SectionId = 'appearance' | 'notifications' | 'location' | 'data' | 'about';
 
 const sections: { id: SectionId; label: string }[] = [
   { id: 'appearance', label: 'Aparência' },
   { id: 'notifications', label: 'Avisos' },
+  { id: 'location', label: 'Localização' },
   { id: 'data', label: 'Seus dados' },
   { id: 'about', label: 'Sobre o app' },
 ];
@@ -55,6 +58,7 @@ export default function SettingsScreen() {
       >
         <AppearanceSection />
         <NotificationSection />
+        <LocationSection />
         <DataSection />
 
         <View style={styles.section}>
@@ -118,6 +122,7 @@ function WideSettings({
         >
           {current === 'appearance' ? <AppearanceSection /> : null}
           {current === 'notifications' ? <NotificationSection /> : null}
+          {current === 'location' ? <LocationSection /> : null}
           {current === 'data' ? <DataSection /> : null}
           {current === 'about' ? (
             <>
@@ -200,6 +205,26 @@ function NotificationSection() {
       <Text variant="caption" color="textMuted">
         Os vencimentos por data avisam 7 dias e 1 dia antes, neste horário. Os por km avisam ao
         registrar o odômetro.
+      </Text>
+    </View>
+  );
+}
+
+function LocationSection() {
+  const locationMode = useSettingsStore((state) => state.locationMode);
+  const setLocationMode = useSettingsStore((state) => state.setLocationMode);
+  const options = locationModes.map((value) => ({ value, label: locationModeLabels[value] }));
+
+  return (
+    <View style={styles.section}>
+      <SectionTitle>Localização</SectionTitle>
+      <SegmentedControl options={options} value={locationMode} onChange={setLocationMode} />
+      <Text variant="caption" color="textMuted">
+        {locationModeHints[locationMode]}
+      </Text>
+      <Text variant="caption" color="textMuted">
+        Usada nos abastecimentos e nas recargas. A permissão do sistema é pedida ao usar a
+        localização pela primeira vez, e o local fica só no aparelho.
       </Text>
     </View>
   );

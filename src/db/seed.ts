@@ -88,6 +88,7 @@ export function seedIfEmpty() {
       fullTank: !partial,
       discountCents: 0,
       lines,
+      location: null,
     });
   }
 

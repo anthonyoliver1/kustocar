@@ -19,6 +19,8 @@ export type NewFueling = {
   fullTank: boolean;
   discountCents: number;
   lines: NewFuelingLine[];
+  /** Onde foi abastecido; null sem localização. */
+  location: { latitude: number; longitude: number } | null;
 };
 
 export function fuelingByExpenseQuery(expenseId: number) {
@@ -60,12 +62,19 @@ export function createFueling({
   fullTank,
   discountCents,
   lines,
+  location,
 }: NewFueling): number {
   return db.transaction((tx) => {
     const expenseId = insertExpense(tx, { ...expense, category }, []);
     const { id } = tx
       .insert(fuelings)
-      .values({ expenseId, fullTank, discountCents })
+      .values({
+        expenseId,
+        fullTank,
+        discountCents,
+        latitude: location?.latitude ?? null,
+        longitude: location?.longitude ?? null,
+      })
       .returning({ id: fuelings.id })
       .get();
     tx.insert(fuelingLines)
@@ -78,7 +87,7 @@ export function createFueling({
 /** Atualiza a despesa, o abastecimento e troca as linhas, numa única transação. */
 export function updateFueling(
   expenseId: number,
-  { expense, category, fullTank, discountCents, lines }: NewFueling,
+  { expense, category, fullTank, discountCents, lines, location }: NewFueling,
 ) {
   db.transaction((tx) => {
     const previousKm = expenseOdometer(tx, expenseId);
@@ -88,7 +97,12 @@ export function updateFueling(
       .run();
     const fueling = tx
       .update(fuelings)
-      .set({ fullTank, discountCents })
+      .set({
+        fullTank,
+        discountCents,
+        latitude: location?.latitude ?? null,
+        longitude: location?.longitude ?? null,
+      })
       .where(eq(fuelings.expenseId, expenseId))
       .returning({ id: fuelings.id })
       .get();

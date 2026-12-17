@@ -57,6 +57,13 @@
       "when": 1797453504242,
       "tag": "0007_expense_recurrence_cursor",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1797513249495,
+      "tag": "0008_fueling_location",
+      "breakpoints": true
     }
   ]
 }

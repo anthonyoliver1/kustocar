@@ -40,6 +40,10 @@ export const fuelingFormSchema = z
     fullTank: z.boolean(),
     notes: optionalText,
     receiptUri: z.string().nullable(),
+    /** "Usar localização": ligado, grava a posição confirmada no mapa. */
+    useLocation: z.boolean(),
+    latitude: z.number().nullable(),
+    longitude: z.number().nullable(),
   })
   .superRefine((values, ctx) => {
     values.lines.forEach((line, index) => {
@@ -132,6 +136,10 @@ export function duplicateFuelingValues(
     odometerKm: String(vehicle.odometerKm),
     lines: linesForFuels(values.lines, fuels),
     date,
+    // A localização é do abastecimento original: o novo captura a sua.
+    useLocation: false,
+    latitude: null,
+    longitude: null,
   };
 }
 
@@ -159,5 +167,8 @@ export function fuelingToFormValues(
     fullTank: fueling.fullTank,
     notes: expense.notes ?? '',
     receiptUri: expense.receiptUri,
+    useLocation: fueling.latitude !== null && fueling.longitude !== null,
+    latitude: fueling.latitude,
+    longitude: fueling.longitude,
   };
 }

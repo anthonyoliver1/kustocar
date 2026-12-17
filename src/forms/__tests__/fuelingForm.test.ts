@@ -21,6 +21,9 @@ const base: FuelingFormInput = {
   fullTank: true,
   notes: '',
   receiptUri: null,
+  useLocation: false,
+  latitude: null,
+  longitude: null,
 };
 
 const paths = (result: { error?: { issues: { path: PropertyKey[] }[] } }) =>
@@ -110,7 +113,7 @@ describe('fuelingToFormValues', () => {
     });
     const values = fuelingToFormValues(
       saved,
-      { id: 3, expenseId: 7, fullTank: true, discountCents: 500 },
+      { id: 3, expenseId: 7, fullTank: true, discountCents: 500, latitude: null, longitude: null },
       [line(6200), line(5999)],
     );
     expect(values.discount).toBe('5,00');
@@ -139,7 +142,14 @@ describe('duplicateFuelingValues', () => {
     recurringFromId: null,
     createdAt: '2026-10-01 08:00:00',
   };
-  const fueling: Fueling = { id: 3, expenseId: 7, fullTank: true, discountCents: 500 };
+  const fueling: Fueling = {
+    id: 3,
+    expenseId: 7,
+    fullTank: true,
+    discountCents: 500,
+    latitude: null,
+    longitude: null,
+  };
   const lines: FuelingLine[] = [
     { id: 9, fuelingId: 3, fuelType: 'etanol', quantity: 40, pricePerUnitMilli: 4190 },
   ];

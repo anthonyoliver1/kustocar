@@ -16,6 +16,7 @@ import {
   type NewFueling,
 } from '@/db/repositories/fuelings';
 import { vehicleQuery } from '@/db/repositories/vehicles';
+import { toCoordinates } from '@/domain/location';
 import { energyCategories, energyOptions, type EnergyKind } from '@/domain/fueling';
 import { usesCharging, usesFuel } from '@/domain/powertrain';
 import { cleanUnusedImages } from '@/files/images';
@@ -51,6 +52,10 @@ function toNewFueling(
     fullTank: values.fullTank,
     discountCents,
     lines,
+    location: toCoordinates(
+      values.useLocation ? values.latitude : null,
+      values.useLocation ? values.longitude : null,
+    ),
   };
 }
 
@@ -134,6 +139,9 @@ export function NewFuelingScreen({
                   fullTank: true,
                   notes: '',
                   receiptUri: null,
+                  useLocation: false,
+                  latitude: null,
+                  longitude: null,
                 }
           }
           onSave={save}
