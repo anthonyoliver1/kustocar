@@ -9,9 +9,11 @@ type SwitchRowProps = {
   description?: string;
   value: boolean;
   onChange: (value: boolean) => void;
+  /** Travado: mostra o valor, mas a pessoa não muda. */
+  disabled?: boolean;
 };
 
-export function SwitchRow({ label, description, value, onChange }: SwitchRowProps) {
+export function SwitchRow({ label, description, value, onChange, disabled }: SwitchRowProps) {
   const { colors } = useTheme();
 
   return (
@@ -27,6 +29,7 @@ export function SwitchRow({ label, description, value, onChange }: SwitchRowProp
       <Switch
         accessibilityLabel={label}
         value={value}
+        disabled={disabled}
         onValueChange={onChange}
         trackColor={{ true: colors.primary, false: colors.border }}
         thumbColor="#FFFFFF"
