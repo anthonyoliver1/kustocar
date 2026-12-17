@@ -7,6 +7,7 @@ import {
   ipvaPayments,
   paymentMethods,
   powertrains,
+  recurrences,
   reminderKinds,
   reminderStatuses,
   vehicleTypes,
@@ -55,6 +56,10 @@ const expenseSchema = z.object({
   paymentMethod: z.enum(paymentMethods).nullable(),
   notes: text,
   receiptUri: text,
+  // Backups antigos não têm estes campos.
+  recurrence: z.enum(recurrences).nullable().default(null),
+  recurringFromId: id.nullable().default(null),
+  recurrenceGeneratedUntil: z.string().nullable().default(null),
   createdAt: z.string(),
 });
 
@@ -148,6 +153,22 @@ export function imageName(uri: string | null): string | null {
   return imageNameSchema.safeParse(name).success ? name : null;
 }
 
+/**
+ * Desfaz o vínculo das cópias cuja despesa recorrente original não está na lista. Acontece quando a
+ * original muda de veículo e só o veículo das cópias é exportado: sem isso, a chave estrangeira
+ * recusaria a restauração inteira.
+ */
+export function withoutMissingRecurrenceSource<
+  T extends { id: number; recurringFromId: number | null },
+>(expenses: readonly T[]): T[] {
+  const ids = new Set(expenses.map((expense) => expense.id));
+  return expenses.map((expense) =>
+    expense.recurringFromId !== null && !ids.has(expense.recurringFromId)
+      ? { ...expense, recurringFromId: null }
+      : expense,
+  );
+}
+
 /** Monta o backup com os dados e as fotos já lidas em base64. */
 export function buildBackup(data: BackupData, images: Record<string, string>, now: Date): Backup {
   return {
@@ -186,7 +207,8 @@ export function restoredData(backup: Backup, imageUri: (name: string) => string)
       ...vehicle,
       photoUri: restoreUri(vehicle.photoUri),
     })),
-    expenses: backup.expenses.map((expense) => ({
+    // Arquivos exportados antes da correção podem trazer o vínculo para uma original ausente.
+    expenses: withoutMissingRecurrenceSource(backup.expenses).map((expense) => ({
       ...expense,
       receiptUri: restoreUri(expense.receiptUri),
     })),

@@ -1,7 +1,13 @@
 import { format } from 'date-fns';
 import { z } from 'zod';
 
-import { expenseCategories, type Expense, type ExpenseItem, type Vehicle } from '@/db/schema';
+import {
+  expenseCategories,
+  recurrences,
+  type Expense,
+  type ExpenseItem,
+  type Vehicle,
+} from '@/db/schema';
 import { formatInputKm, formatInputMoney } from '@/domain/format';
 import { parseCents } from '@/domain/input';
 import { compatibleCategory } from '@/domain/powertrain';
@@ -34,6 +40,8 @@ export const expenseFormSchema = z
     remindDate: z.string().nullable(),
     /** Daqui a quantos km. */
     remindKm: optionalInteger,
+    /** Despesa recorrente: a frequência; null = avulsa. */
+    recurrence: z.enum(recurrences).nullable(),
     receiptUri: z.string().nullable(),
     items: z.array(itemInput),
   })
@@ -132,6 +140,7 @@ export function emptyExpenseForm(vehicleId: number): ExpenseFormInput {
     odometerKm: '',
     place: '',
     ...reminderOff,
+    recurrence: null,
     receiptUri: null,
     items: [],
   };
@@ -151,6 +160,7 @@ export function expenseToFormValues(
     odometerKm: expense.odometerKm === null ? '' : formatInputKm(expense.odometerKm),
     place: expense.place ?? '',
     ...reminderOff,
+    recurrence: expense.recurrence,
     receiptUri: expense.receiptUri,
     items: items.map((item) => ({
       description: item.description,
@@ -175,5 +185,7 @@ export function duplicateExpenseValues(
     category: compatibleCategory(expense.category, vehicle.powertrain),
     date,
     odometerKm: '',
+    // A cópia é avulsa: recorrente só se a pessoa ligar de novo.
+    recurrence: null,
   };
 }

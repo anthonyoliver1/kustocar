@@ -109,6 +109,9 @@ describe('csvExpenses', () => {
       paymentMethod: null,
       notes: null,
       receiptUri: null,
+      recurrence: null,
+      recurrenceGeneratedUntil: null,
+      recurringFromId: null,
       createdAt: '',
     };
     const result = csvExpenses({

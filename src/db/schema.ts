@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { integer, real, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { integer, real, sqliteTable, text, type AnySQLiteColumn } from 'drizzle-orm/sqlite-core';
 
 // Datas são texto em horário local: 'yyyy-MM-dd' (dia) ou "yyyy-MM-dd'T'HH:mm" (dia e hora).
 // Valores em dinheiro são inteiros em centavos.
@@ -32,6 +32,8 @@ export const expenseCategories = [
   'outros',
 ] as const;
 export const paymentMethods = ['pix', 'credito', 'debito', 'dinheiro', 'app_posto'] as const;
+/** Frequência de uma despesa recorrente. */
+export const recurrences = ['mensal', 'trimestral', 'anual'] as const;
 export const reminderKinds = ['ipva', 'licenciamento', 'seguro', 'revisao', 'outro'] as const;
 export const reminderStatuses = ['pendente', 'pago', 'adiado'] as const;
 
@@ -42,6 +44,7 @@ export type FuelType = (typeof fuelTypes)[number];
 export type EnergyType = (typeof energyTypes)[number];
 export type ExpenseCategory = (typeof expenseCategories)[number];
 export type PaymentMethod = (typeof paymentMethods)[number];
+export type Recurrence = (typeof recurrences)[number];
 export type ReminderKind = (typeof reminderKinds)[number];
 export type ReminderStatus = (typeof reminderStatuses)[number];
 
@@ -87,6 +90,14 @@ export const expenses = sqliteTable('expenses', {
   paymentMethod: text('payment_method', { enum: paymentMethods }),
   notes: text('notes'),
   receiptUri: text('receipt_uri'),
+  /** Despesa recorrente: repete nesta frequência a partir da data dela. Null nas avulsas e nas cópias geradas. */
+  recurrence: text('recurrence', { enum: recurrences }),
+  /** Data da última repetição já lançada; as próximas contam a partir dela, então apagar uma cópia não a recria. */
+  recurrenceGeneratedUntil: text('recurrence_generated_until'),
+  /** Cópia gerada por uma despesa recorrente; excluir a original só desfaz o vínculo. */
+  recurringFromId: integer('recurring_from_id').references((): AnySQLiteColumn => expenses.id, {
+    onDelete: 'set null',
+  }),
   createdAt: createdAt(),
 });
 

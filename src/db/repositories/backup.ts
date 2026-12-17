@@ -1,6 +1,6 @@
 import { inArray } from 'drizzle-orm';
 
-import type { BackupData } from '@/domain/backup';
+import { withoutMissingRecurrenceSource, type BackupData } from '@/domain/backup';
 
 import { db } from '../client';
 import { expenseItems, expenses, fuelingLines, fuelings, reminders, vehicles } from '../schema';
@@ -18,7 +18,7 @@ export function backupData(vehicleIds: readonly number[]): BackupData {
     .all();
   return {
     vehicles: vehicleRows,
-    expenses: expenseRows,
+    expenses: withoutMissingRecurrenceSource(expenseRows),
     expenseItems: db
       .select()
       .from(expenseItems)

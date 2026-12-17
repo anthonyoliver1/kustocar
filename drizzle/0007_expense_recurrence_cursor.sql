@@ -1,0 +1,1 @@
+ALTER TABLE `expenses` ADD `recurrence_generated_until` text;

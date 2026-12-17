@@ -4,6 +4,7 @@ import {
   isBase64,
   parseBackup,
   restoredData,
+  withoutMissingRecurrenceSource,
   type BackupData,
 } from '../backup';
 
@@ -45,6 +46,9 @@ const data: BackupData = {
       paymentMethod: 'pix',
       notes: null,
       receiptUri: 'file:///data/Documents/images/nota.jpg',
+      recurrence: null,
+      recurrenceGeneratedUntil: null,
+      recurringFromId: null,
       createdAt: '2026-10-10 09:00:00',
     },
   ],
@@ -173,5 +177,35 @@ describe('restoredData', () => {
       now,
     );
     expect(restoredData(backup, (name) => name).vehicles[0].photoUri).toBeNull();
+  });
+
+  it('desfaz o vínculo de cópias recorrentes cuja original não veio no backup', () => {
+    const original = data.expenses[0];
+    const backup = buildBackup(
+      {
+        ...data,
+        expenses: [
+          { ...original, recurrence: 'mensal' },
+          // Cópia da original que está no backup: o vínculo fica.
+          { ...original, id: 8, recurringFromId: 7 },
+          // Cópia de uma original de outro veículo, não exportada.
+          { ...original, id: 9, recurringFromId: 42 },
+        ],
+      },
+      {},
+      now,
+    );
+    const restored = restoredData(backup, (name) => name);
+    expect(restored.expenses.map((expense) => expense.recurringFromId)).toEqual([null, 7, null]);
+  });
+});
+
+describe('withoutMissingRecurrenceSource', () => {
+  it('mantém a lista como está quando todas as originais estão nela', () => {
+    const rows = [
+      { id: 1, recurringFromId: null },
+      { id: 2, recurringFromId: 1 },
+    ];
+    expect(withoutMissingRecurrenceSource(rows)).toEqual(rows);
   });
 });

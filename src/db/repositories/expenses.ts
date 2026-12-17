@@ -1,9 +1,18 @@
-import { and, desc, eq, lt, max, ne } from 'drizzle-orm';
+import { format } from 'date-fns';
+import { and, desc, eq, isNotNull, lt, max, ne } from 'drizzle-orm';
 
+import { dueOccurrences } from '@/domain/recurrence';
 import type { ReminderDraft } from '@/domain/reminders';
 
 import { db } from '../client';
-import { expenseItems, expenses, reminders, vehicles, type NewExpense } from '../schema';
+import {
+  expenseItems,
+  expenses,
+  reminders,
+  vehicles,
+  type Expense,
+  type NewExpense,
+} from '../schema';
 
 export type Tx = Parameters<Parameters<typeof db.transaction>[0]>[0];
 
@@ -60,7 +69,21 @@ export function updateExpense(
         .values({ ...nextReminder, vehicleId: data.vehicleId, expenseId: id })
         .run();
     }
-    tx.update(expenses).set(data).where(eq(expenses.id, id)).run();
+    const previous = tx
+      .select({ recurrence: expenses.recurrence, until: expenses.recurrenceGeneratedUntil })
+      .from(expenses)
+      .where(eq(expenses.id, id))
+      .get();
+    // Ligar a recorrência numa despesa que não era recorrente só vale daqui para a frente: não
+    // lança de uma vez os meses que passaram desde a data dela.
+    const resumedFrom =
+      data.recurrence && previous && !previous.recurrence
+        ? format(new Date(), "yyyy-MM-dd'T'HH:mm")
+        : undefined;
+    tx.update(expenses)
+      .set(resumedFrom ? { ...data, recurrenceGeneratedUntil: resumedFrom } : data)
+      .where(eq(expenses.id, id))
+      .run();
     tx.delete(expenseItems).where(eq(expenseItems.expenseId, id)).run();
     if (items.length > 0) {
       tx.insert(expenseItems)
@@ -157,5 +180,67 @@ export function odometerBefore(
         ),
       )
       .get()?.km ?? null
+  );
+}
+
+/**
+ * Gera as repetições vencidas das despesas recorrentes: cada uma vira uma despesa comum, ligada à
+ * original, sem odômetro nem comprovante (que são do dia da original). Roda ao abrir o app e é
+ * segura de repetir: parte do marcador de data da original (`recurrenceGeneratedUntil`), não de
+ * uma contagem de cópias. Devolve quantas criou.
+ */
+export function generateRecurringExpenses(now: Date = new Date()): number {
+  return db.transaction((tx) => {
+    const sources = tx.select().from(expenses).where(isNotNull(expenses.recurrence)).all();
+    let created = 0;
+    for (const source of sources) {
+      const dates = dueOccurrences(
+        source.date,
+        source.recurrence!,
+        lastGeneratedDate(tx, source),
+        now,
+      );
+      if (dates.length === 0) continue;
+      const items = tx
+        .select()
+        .from(expenseItems)
+        .where(eq(expenseItems.expenseId, source.id))
+        .all();
+      for (const date of dates) {
+        insertExpense(
+          tx,
+          {
+            vehicleId: source.vehicleId,
+            category: source.category,
+            description: source.description,
+            amountCents: source.amountCents,
+            date,
+            place: source.place,
+            paymentMethod: source.paymentMethod,
+            notes: source.notes,
+            recurringFromId: source.id,
+          },
+          items.map(({ description, amountCents }) => ({ description, amountCents })),
+        );
+        created++;
+      }
+      tx.update(expenses)
+        .set({ recurrenceGeneratedUntil: dates[dates.length - 1] })
+        .where(eq(expenses.id, source.id))
+        .run();
+    }
+    return created;
+  });
+}
+
+/** Última repetição lançada: o marcador da original ou, nas anteriores a ele, a cópia mais recente. */
+function lastGeneratedDate(tx: Tx, source: Expense): string | null {
+  if (source.recurrenceGeneratedUntil) return source.recurrenceGeneratedUntil;
+  return (
+    tx
+      .select({ date: max(expenses.date) })
+      .from(expenses)
+      .where(eq(expenses.recurringFromId, source.id))
+      .get()?.date ?? null
   );
 }

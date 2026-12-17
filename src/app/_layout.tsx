@@ -18,6 +18,7 @@ import migrations from '../../drizzle/migrations';
 import { Screen } from '@/components/ui/Screen';
 import { Text } from '@/components/ui/Text';
 import { db } from '@/db/client';
+import { generateRecurringExpenses } from '@/db/repositories/expenses';
 import { seedIfEmpty } from '@/db/seed';
 import { cleanUnusedImages } from '@/files/images';
 import { useOrientationPolicy } from '@/hooks/useLayout';
@@ -58,6 +59,8 @@ export default function RootLayout() {
   useEffect(() => {
     if (!migration.success) return;
     if (__DEV__) seedIfEmpty();
+    // Lança as repetições vencidas das despesas recorrentes.
+    generateRecurringExpenses();
     // Ao abrir, reagenda os avisos (o dia mudou, algum pode ter passado).
     void syncReminderNotifications();
     // Imagens de formulários cancelados ou de registros apagados ficam sem uso.

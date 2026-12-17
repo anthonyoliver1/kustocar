@@ -134,6 +134,9 @@ describe('duplicateFuelingValues', () => {
     paymentMethod: 'credito',
     notes: null,
     receiptUri: null,
+    recurrence: null,
+    recurrenceGeneratedUntil: null,
+    recurringFromId: null,
     createdAt: '2026-10-01 08:00:00',
   };
   const fueling: Fueling = { id: 3, expenseId: 7, fullTank: true, discountCents: 500 };

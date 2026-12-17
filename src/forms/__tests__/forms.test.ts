@@ -137,6 +137,7 @@ describe('expenseFormSchema', () => {
     remindBy: null,
     remindDate: null,
     remindKm: '10.000',
+    recurrence: null,
     receiptUri: null,
     items: [],
   };
@@ -223,6 +224,9 @@ describe('itens da despesa', () => {
         paymentMethod: null,
         notes: null,
         receiptUri: null,
+        recurrence: null,
+        recurrenceGeneratedUntil: null,
+        recurringFromId: null,
         createdAt: '2026-11-18 10:00:00',
       },
       [
@@ -310,6 +314,9 @@ describe('veículo da despesa', () => {
     paymentMethod: 'credito',
     notes: null,
     receiptUri: 'recibo.jpg',
+    recurrence: null,
+    recurrenceGeneratedUntil: null,
+    recurringFromId: null,
     createdAt: '2026-10-01 08:00:00',
   };
   const items = [{ id: 1, expenseId: 7, description: 'Energia', amountCents: 4590 }];

@@ -5,6 +5,7 @@ import { Controller, useFieldArray, useForm, useWatch } from 'react-hook-form';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { NextReminderFields } from '@/components/expenses/NextReminderFields';
+import { RecurrenceFields } from '@/components/expenses/RecurrenceFields';
 import { confirmOdometerJump } from '@/components/form/confirmOdometerJump';
 import { DateField } from '@/components/form/DateField';
 import { FieldGroup, FieldRow } from '@/components/form/FieldGroup';
@@ -264,6 +265,8 @@ export function ExpenseForm({
             label="Local / fornecedor (opcional)"
           />
         </FieldGroup>
+
+        <RecurrenceFields control={control} />
 
         {hasReminder ? null : <NextReminderFields control={control} vehicle={vehicle} />}
 
