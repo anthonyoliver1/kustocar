@@ -1,4 +1,4 @@
-import { asc, eq } from 'drizzle-orm';
+import { asc, desc, eq } from 'drizzle-orm';
 
 import { db } from '../client';
 import { expenses, fuelingLines, fuelings, type EnergyType, type NewExpense } from '../schema';
@@ -48,6 +48,23 @@ export function fuelingHistoryQuery() {
     .from(fuelings)
     .innerJoin(expenses, eq(fuelings.expenseId, expenses.id))
     .orderBy(asc(expenses.date), asc(expenses.id));
+}
+
+/** Cada linha de abastecimento do veículo com a data e o local, para o histórico de preços. */
+export function fuelPriceHistoryQuery(vehicleId: number) {
+  return db
+    .select({
+      id: fuelingLines.id,
+      fuelType: fuelingLines.fuelType,
+      pricePerUnitMilli: fuelingLines.pricePerUnitMilli,
+      date: expenses.date,
+      place: expenses.place,
+    })
+    .from(fuelingLines)
+    .innerJoin(fuelings, eq(fuelingLines.fuelingId, fuelings.id))
+    .innerJoin(expenses, eq(fuelings.expenseId, expenses.id))
+    .where(eq(expenses.vehicleId, vehicleId))
+    .orderBy(desc(expenses.date), desc(fuelingLines.id));
 }
 
 /** Linhas de combustível de todos os abastecimentos. */

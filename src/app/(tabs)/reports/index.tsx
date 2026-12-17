@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 
 import { ScreenAction } from '@/components/navigation/ScreenAction';
+import { FuelPriceHistory } from '@/components/reports/FuelPriceHistory';
 import { MonthComparison } from '@/components/reports/MonthComparison';
 import { MonthlyBarChart } from '@/components/reports/MonthlyBarChart';
 import { Card } from '@/components/ui/Card';
@@ -16,9 +17,12 @@ import { Screen } from '@/components/ui/Screen';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import { Text } from '@/components/ui/Text';
 import { expensesQuery } from '@/db/repositories/expenses';
+import { fuelPriceHistoryQuery } from '@/db/repositories/fuelings';
 import type { Vehicle } from '@/db/schema';
 import { groupColors, groupLabels } from '@/domain/categories';
 import { formatKm, formatPercent } from '@/domain/format';
+import type { FuelPricePoint } from '@/domain/fuelPrices';
+import { usesFuel } from '@/domain/powertrain';
 import { vehicleName } from '@/domain/labels';
 import { reportPeriodLabel } from '@/domain/reportHtml';
 import { buildReport, compareMonth, type ReportMonths } from '@/domain/reports';
@@ -43,6 +47,9 @@ export default function RelatoriosScreen() {
   const [period, setPeriod] = useState<`${ReportMonths}`>('6');
   // Sem veículo, a consulta usa um id que não existe e volta vazia.
   const { data: expenses } = useLiveQuery(expensesQuery(vehicle?.id ?? -1), [vehicle?.id]);
+  const { data: fuelPrices } = useLiveQuery(fuelPriceHistoryQuery(vehicle?.id ?? -1), [
+    vehicle?.id,
+  ]);
   const months = Number(period) as ReportMonths;
   const report = buildReport(expenses, today, months);
 
@@ -97,6 +104,7 @@ export default function RelatoriosScreen() {
             showName={vehicles.length <= 1}
             report={report}
             expenses={expenses}
+            fuelPrices={fuelPrices}
             today={today}
             wide={wide}
             period={period}
@@ -135,6 +143,7 @@ type ReportProps = {
   showName: boolean;
   report: ReturnType<typeof buildReport>;
   expenses: ReportExpenses;
+  fuelPrices: readonly FuelPricePoint[];
   today: Date;
   wide: boolean;
   period: `${ReportMonths}`;
@@ -146,6 +155,7 @@ function Report({
   showName,
   report,
   expenses,
+  fuelPrices,
   today,
   wide,
   period,
@@ -170,6 +180,7 @@ function Report({
       ) : (
         <ReportContent report={report} expenses={expenses} today={today} wide={wide} />
       )}
+      {usesFuel(vehicle.powertrain) ? <FuelPriceHistory points={fuelPrices} /> : null}
     </>
   );
 }
