@@ -17,6 +17,19 @@ export type ReleaseNote = {
  */
 export const releaseNotes: readonly ReleaseNote[] = [
   {
+    version: '1.3.0',
+    date: '2026-12-17',
+    summary:
+      'Despesas recorrentes, localização nos abastecimentos e o histórico do preço do combustível.',
+    highlights: [
+      'Novo interruptor "Despesa recorrente" ao criar ou editar uma despesa',
+      'Frequência mensal, trimestral ou anual',
+      'As repetições aparecem sozinhas ao abrir o app; apagar uma delas não a recria',
+      'Registre onde você abasteceu, com mapa para confirmar o local (Ajustes › Localização)',
+      'Relatórios mostram o histórico do preço do combustível e o menor preço que você pagou',
+    ],
+  },
+  {
     version: '1.2.0',
     date: '2026-12-10',
     summary: 'Compare os gastos de cada mês com os do mês anterior nos relatórios.',

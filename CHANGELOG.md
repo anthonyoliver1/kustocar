@@ -4,6 +4,25 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/spec/v2.0.0.html).
 
+## [1.3.0] - 2026-12-17
+
+### Adicionado
+
+- Despesa recorrente: em Nova despesa (e na edição), o interruptor "Despesa recorrente" permite escolher a frequência (mensal, trimestral ou anual). Ao abrir o app, as repetições que já venceram são lançadas como despesas comuns, com a mesma categoria, descrição, valor, itens, local, forma de pagamento e observações da original, sem odômetro nem comprovante. Desligar a recorrência interrompe novas repetições e mantém as já lançadas; apagar a original também mantém as cópias. Apagar uma repetição não a recria nem duplica outra, e mudar a data da original continua a partir da última repetição lançada. Ligar a recorrência numa despesa antiga, na edição, vale só daqui para a frente. Duplicar uma despesa recorrente cria uma despesa avulsa.
+- Histórico do preço do combustível nos Relatórios: para cada combustível abastecido no veículo (escolhido por chips quando há mais de um), mostra o menor preço pago por litro (ou m³) com data e local, o último preço com a variação em relação à compra anterior, a média, o maior e a lista das compras. Considera todo o histórico, sem depender do período escolhido. A recarga elétrica fica de fora.
+- Localização no abastecimento e na recarga: em Ajustes › Localização, a opção Desativado, Opcional ou Sempre. No fim do formulário, o botão "Usar localização" começa conforme o ajuste (desligado no Desativado, ligado no Sempre e, no Opcional, como você o deixou da última vez) e pode ser ligado ou desligado em qualquer modo; só o Opcional lembra a escolha. Ao ligar, o app pede a permissão do sistema, mostra um mapa com o ponto atual para você confirmar e deixa tocar no mapa para ajustar. O local fica só no aparelho e entra no backup. Duplicar um abastecimento não copia o local.
+
+### Alterado
+
+- iOS 17 passa a ser o mínimo (o mapa usa o Apple Maps pelo `expo-maps`).
+- Backups e banco de dados ganham três campos nas despesas (recorrência, vínculo com a original e data da última repetição lançada) e dois nos abastecimentos (latitude e longitude). Backups antigos continuam sendo importados. Num backup de um só veículo, uma repetição cuja original está em outro veículo é restaurada sem o vínculo, em vez de impedir a restauração.
+
+### Validação pendente
+
+- Localização no abastecimento: mapa no iOS (Apple Maps) e no Android (com a chave do Google Maps já em `android.config.googleMaps.apiKey`; conferir no Google Cloud a restrição ao pacote e ao certificado do app), permissão negada e bloqueada, os três modos, edição, recarga, telas largas, tema escuro e leitor de tela. Exige novo development build.
+- Histórico do preço do combustível nos Relatórios, em iOS e Android, no tema escuro, em telas largas e com leitor de tela.
+- Despesa recorrente no iOS e no Android, com o app aberto em dias diferentes, no tema escuro e com leitor de tela. Conferida apenas por testes automatizados e verificação de tipos.
+
 ## [1.2.0] - 2026-12-10
 
 ### Adicionado
