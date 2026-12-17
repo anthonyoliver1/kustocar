@@ -15,6 +15,7 @@ O KustoCar controla os gastos com veículos: despesas, abastecimentos e recargas
 | [state.md](state.md)                         | Onde cada tipo de estado fica: banco, stores, formulários e tela                        |
 | [business-rules.md](business-rules.md)       | Motorização, consumo, vencimentos, relatórios e categorias                              |
 | [notifications.md](notifications.md)         | Avisos de vencimento: plano, agendamento e permissões                                   |
+| [location.md](location.md)                   | Localização no abastecimento: ajustes, permissão, mapa e chave do Google Maps           |
 | [export-and-backup.md](export-and-backup.md) | CSV, backup JSON, restauração, PDF do relatório e imagens                               |
 | [build-eas.md](build-eas.md)                 | Checklist de build e publicação com o EAS                                               |
 

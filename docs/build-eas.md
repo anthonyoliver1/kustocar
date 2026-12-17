@@ -24,6 +24,11 @@ Os comandos usam `pnpm dlx eas-cli@latest`, sem instalar nada globalmente.
   - Guarde a chave fora do Git: acrescente o nome do arquivo ao `.gitignore`.
   - Aponte para ela em `submit.production.android.serviceAccountKeyPath` no `eas.json`.
 
+- [ ] **Chave do Google Maps (Android).** O mapa da localização usa o Google Maps.
+  - Cadastre, na restrição da chave, o SHA-1 do keystore de release e o do Play App Signing, além do de debug.
+  - Sem isso, o app instalado pela loja mostra o mapa em branco.
+  - Passo a passo e SHA-1 atuais: [location.md](location.md#google-maps-no-android).
+
 ## 2. Antes de cada build
 
 - [ ] **Verificações:**
@@ -79,5 +84,6 @@ Estes pontos não dão para conferir por completo no Expo Go:
   - iOS: `kustocar.icon`, nas variações claro, escuro e tingido.
   - Android: ícone adaptativo e monocromático.
 - [ ] **Câmera e galeria:** textos de permissão em português.
+- [ ] **Localização:** permissão "em uso" em português; o mapa aparece com o pino (Android com a chave de release); negar a permissão não impede salvar o abastecimento.
 - [ ] **Exportar CSV, backup JSON e restaurar backup** num aparelho real.
 - [ ] **Instalação limpa:** sem os dados de exemplo, que só entram em desenvolvimento (`__DEV__`).

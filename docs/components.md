@@ -111,6 +111,8 @@ Os formulários usam `react-hook-form` com `zodResolver` (veja [state.md](state.
   - tanque cheio ou carga completa;
   - desconto, odômetro, data, local, pagamento e observações.
 - **`FuelLineCard`:** uma linha: tipo, quantidade ou valor, e preço. Mostra a variação do preço em relação ao último abastecimento do mesmo combustível.
+- **`LocationField`:** "Usar localização", no fim do formulário. O botão começa conforme o ajuste de Localização e nunca fica travado; pede a permissão ao ligar, lê a posição e mostra o mapa. Estados: lendo, pronto, negado, bloqueado e erro (com "Tentar de novo"). Detalhes em [location.md](location.md).
+- **`LocationMap`:** mapa de 220 de altura com um pino: `AppleMaps.View` no iOS e `GoogleMaps.View` no Android (`expo-maps`). Tocar no mapa move o pino.
 - **`OdometerField`:** odômetro em destaque, com ponto de milhar e os km rodados desde o abastecimento anterior. Usa o `HiddenDigitsInput`.
 - **`FuelingResultCard`:** prévia do resultado (consumo, custo por km, autonomia e comparação com a média). Só aparece com tanque cheio ou carga completa.
 - **`EthanolGasolineCard`:** comparação etanol × gasolina, com a barra de 50% a 90% e o limite de 70%. Aparece se o veículo aceita os dois.
@@ -126,6 +128,7 @@ Os formulários usam `react-hook-form` com `zodResolver` (veja [state.md](state.
   - "Lembrar da próxima" (`NextReminderFields`). Não aparece na edição de uma despesa que já tem lembrete ligado.
 
   Ao criar com Combustível ou Recarga, um atalho abre o formulário de abastecimento ou de recarga, no veículo escolhido.
+- **`RecurrenceFields`:** "Despesa recorrente": botão e frequência (Mensal, Trimestral, Anual) com o texto "Repete todo mês, a partir de …". Fica antes do "Lembrar da próxima" no `ExpenseForm` (regras em [business-rules.md](business-rules.md#despesa-recorrente)).
 - **`NextReminderFields`:** cartão de "Lembrar da próxima". Com a opção ligada, mostra Data, Km ou Os dois, os campos do modo escolhido, quando vence e se haverá aviso (regras em [business-rules.md](business-rules.md#lembrar-da-próxima-nextreminderfor)).
 - **`ExpenseDetail`:** `ExpenseDetailContent` (valor, dados, abastecimento, itens, observações, comprovante e lembrete) e `useExpenseActions` (editar, excluir, duplicar). Usados pela rota `/expense/[id]` e pelo painel de Despesas na tela larga.
 - **`CategoryTile`:** ícone da categoria na cor do grupo.
@@ -142,7 +145,9 @@ Os três mostram um `EmptyState` compacto quando não há dados.
 
 - **`reminders/DueCard`:** card de Vencimentos com título, veículo, prazo, valor e selo. Agrupa as parcelas do IPVA. Os atrasados e os que vencem em até 60 dias mostram as ações "Marcar como pago" e "Adiar".
 - **`reminders/PaidSection`:** "Pagos recentemente" no fim de Vencimentos. Fechada por padrão; o título mostra quantos são. Cada linha tem o veículo, o dia do pagamento, o valor e "Reabrir".
+- **`reports/FuelPriceHistory`:** histórico do preço pago por litro, com chips por combustível, o menor preço, Último, Média e Maior e a lista das compras (regras em [business-rules.md](business-rules.md#histórico-do-preço-do-combustível-fuelpricesummaries)). Só aparece para veículos que usam combustível.
 - **`reports/MonthlyBarChart`:** barras mensais em SVG (`react-native-svg`). O mês atual fica em destaque; a largura é medida com `onLayout`.
+- **`settings/LocationSection`** (em `src/app/settings.tsx`): seção Localização, com os modos Desativado, Opcional e Sempre e o texto de cada um.
 - **`settings/SettingsRow`:** linha de Ajustes com ícone, título, descrição e seta.
 - **`settings/AboutContent`:** conteúdo de Sobre o app, usado na tela `/about` e no painel de Ajustes na tela larga.
 - **`settings/ThemeCard`:** opção de tema com miniatura. "Automático" mostra metade clara e metade escura.

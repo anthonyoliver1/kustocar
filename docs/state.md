@@ -42,13 +42,15 @@ O `persist` usa a API **síncrona** do `expo-sqlite/kv-store`, então o estado s
 
 ### `useSettingsStore` (chave `settings`)
 
-| Campo              | Padrão    | Uso                                                                                             |
-| ------------------ | --------- | ----------------------------------------------------------------------------------------------- |
-| `themeMode`        | `'auto'`  | `'auto'`, `'light'` ou `'dark'`; lido por `useTheme()` e aplicado na UI nativa pelo layout raiz |
-| `notificationTime` | `'09:00'` | Horário (`"HH:mm"`) dos avisos de vencimento                                                    |
-| `welcomeSeen`      | `false`   | Boas-vindas já vistas ou puladas; não abrem mais sozinhas                                       |
+| Campo              | Padrão    | Uso                                                                                                                            |
+| ------------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `themeMode`        | `'auto'`  | `'auto'`, `'light'` ou `'dark'`; lido por `useTheme()` e aplicado na UI nativa pelo layout raiz                                |
+| `notificationTime` | `'09:00'` | Horário (`"HH:mm"`) dos avisos de vencimento                                                                                   |
+| `welcomeSeen`      | `false`   | Boas-vindas já vistas ou puladas; não abrem mais sozinhas                                                                      |
+| `locationMode`     | `'off'`   | `'off'`, `'optional'` ou `'always'`: como o botão "Usar localização" do abastecimento começa (veja [location.md](location.md)) |
+| `lastUseLocation`  | `false`   | Última escolha do botão; vale no modo Opcional                                                                                 |
 
-Cada campo tem o seu setter: `setThemeMode`, `setNotificationTime`, `setWelcomeSeen`.
+Cada campo tem o seu setter: `setThemeMode`, `setNotificationTime`, `setWelcomeSeen`, `setLocationMode`, `setLastUseLocation`.
 
 ### `useVehicleStore` (chave `vehicle`)
 

@@ -73,20 +73,23 @@ erDiagram
 
 Toda despesa pertence a um veículo. Abastecimentos e recargas também são despesas, das categorias `combustivel` e `recarga`, com uma linha em `fuelings`.
 
-| Coluna           | Tipo                       | Observação                                                                                                                           |
-| ---------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `id`             | integer PK                 |                                                                                                                                      |
-| `vehicle_id`     | integer FK → `vehicles.id` | `ON DELETE CASCADE`                                                                                                                  |
-| `category`       | text enum                  | `combustivel`, `recarga`, `manutencao`, `seguro`, `ipva`, `licenciamento`, `multa`, `estacionamento`, `pedagio`, `lavagem`, `outros` |
-| `description`    | text                       |                                                                                                                                      |
-| `amount_cents`   | integer                    | total pago (no abastecimento, já com o desconto)                                                                                     |
-| `date`           | text                       | `"yyyy-MM-dd'T'HH:mm"`                                                                                                               |
-| `odometer_km`    | integer?                   | obrigatório no abastecimento e na recarga                                                                                            |
-| `place`          | text?                      |                                                                                                                                      |
-| `payment_method` | text enum?                 | `pix`, `credito`, `debito`, `dinheiro`, `app_posto`                                                                                  |
-| `notes`          | text?                      |                                                                                                                                      |
-| `receipt_uri`    | text?                      | comprovante na pasta `images`                                                                                                        |
-| `created_at`     | text                       |                                                                                                                                      |
+| Coluna                       | Tipo                        | Observação                                                                                                                                   |
+| ---------------------------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                         | integer PK                  |                                                                                                                                              |
+| `vehicle_id`                 | integer FK → `vehicles.id`  | `ON DELETE CASCADE`                                                                                                                          |
+| `category`                   | text enum                   | `combustivel`, `recarga`, `manutencao`, `seguro`, `ipva`, `licenciamento`, `multa`, `estacionamento`, `pedagio`, `lavagem`, `outros`         |
+| `description`                | text                        |                                                                                                                                              |
+| `amount_cents`               | integer                     | total pago (no abastecimento, já com o desconto)                                                                                             |
+| `date`                       | text                        | `"yyyy-MM-dd'T'HH:mm"`                                                                                                                       |
+| `odometer_km`                | integer?                    | obrigatório no abastecimento e na recarga                                                                                                    |
+| `place`                      | text?                       |                                                                                                                                              |
+| `payment_method`             | text enum?                  | `pix`, `credito`, `debito`, `dinheiro`, `app_posto`                                                                                          |
+| `notes`                      | text?                       |                                                                                                                                              |
+| `receipt_uri`                | text?                       | comprovante na pasta `images`                                                                                                                |
+| `recurrence`                 | text enum?                  | despesa recorrente: `mensal`, `trimestral` ou `anual`; `null` se não repete (veja [business-rules.md](business-rules.md#despesa-recorrente)) |
+| `recurrence_generated_until` | text?                       | marcador: data da última repetição já lançada; só a original recorrente usa                                                                  |
+| `recurring_from_id`          | integer? FK → `expenses.id` | nas cópias geradas, a original; `ON DELETE SET NULL`                                                                                         |
+| `created_at`                 | text                        |                                                                                                                                              |
 
 ### `expense_items`
 
@@ -96,10 +99,12 @@ Itens de uma despesa (descrição e valor), com `expense_id` em cascata. São op
 
 Um por despesa de combustível ou recarga (`expense_id` é `UNIQUE`, em cascata).
 
-| Coluna           | Tipo              | Observação                                                  |
-| ---------------- | ----------------- | ----------------------------------------------------------- |
-| `full_tank`      | integer boolean   | tanque cheio (ou carga completa); fecha um ciclo de consumo |
-| `discount_cents` | integer, padrão 0 | desconto ou cashback                                        |
+| Coluna           | Tipo              | Observação                                                                         |
+| ---------------- | ----------------- | ---------------------------------------------------------------------------------- |
+| `full_tank`      | integer boolean   | tanque cheio (ou carga completa); fecha um ciclo de consumo                        |
+| `discount_cents` | integer, padrão 0 | desconto ou cashback                                                               |
+| `latitude`       | real?             | onde abasteceu, em graus; `null` sem localização (veja [location.md](location.md)) |
+| `longitude`      | real?             | idem                                                                               |
 
 ### `fueling_lines`
 
@@ -152,28 +157,30 @@ As funções que **leem** devolvem a consulta Drizzle sem executar. A tela decid
 
 ### `expenses.ts`
 
-| Função                                                                                               | O que faz                                                                                                                      |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `expensesQuery(vehicleId)`, `allExpensesQuery()`, `expenseQuery(id)`, `expenseItemsQuery(expenseId)` | Consultas                                                                                                                      |
-| `createExpense(data, items, nextReminder)`                                                           | Despesa, itens e o lembrete "Lembrar da próxima" numa transação                                                                |
-| `updateExpense(id, data, items, nextReminder)`                                                       | Atualiza, troca os itens e pode criar o lembrete. Se o odômetro baixou, corrige o do veículo (`lowerVehicleOdometerAfterEdit`) |
-| `expenseReminderQuery(expenseId)`                                                                    | Lembrete criado por essa despesa                                                                                               |
-| `deleteExpense(id)`                                                                                  | Remove                                                                                                                         |
-| `insertExpense(tx, data, items)`                                                                     | Usada dentro de transações (também pelo abastecimento). Sobe o odômetro do veículo                                             |
-| `raiseVehicleOdometer(tx, vehicleId, km)`                                                            | Sobe o odômetro só se o novo valor for maior                                                                                   |
-| `expenseOdometer(tx, expenseId)`                                                                     | Odômetro gravado na despesa, lido antes da edição; `null` se ela não tem ou não existe                                         |
-| `lowerVehicleOdometerAfterEdit(tx, vehicleId, previousKm)`                                           | Na edição: se o veículo estava no odômetro antigo da despesa e o maior registrado agora é menor, volta para ele                |
-| `odometerBefore(vehicleId, date, excludeId)`                                                         | Maior odômetro das outras despesas anteriores à data; é o "último registro" da edição                                          |
+| Função                                                                                               | O que faz                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `expensesQuery(vehicleId)`, `allExpensesQuery()`, `expenseQuery(id)`, `expenseItemsQuery(expenseId)` | Consultas                                                                                                                                                                                                                                                      |
+| `createExpense(data, items, nextReminder)`                                                           | Despesa, itens e o lembrete "Lembrar da próxima" numa transação                                                                                                                                                                                                |
+| `updateExpense(id, data, items, nextReminder)`                                                       | Atualiza, troca os itens e pode criar o lembrete. Se o odômetro baixou, corrige o do veículo (`lowerVehicleOdometerAfterEdit`). Ao ligar a recorrência numa despesa que não era recorrente, grava o marcador em "agora": só valem as repetições dali em diante |
+| `generateRecurringExpenses(now)`                                                                     | Cria, numa transação, as repetições vencidas das despesas recorrentes (veja [business-rules.md](business-rules.md#despesa-recorrente)). Devolve quantas criou. Roda ao abrir o app, depois das migrações                                                       |
+| `expenseReminderQuery(expenseId)`                                                                    | Lembrete criado por essa despesa                                                                                                                                                                                                                               |
+| `deleteExpense(id)`                                                                                  | Remove                                                                                                                                                                                                                                                         |
+| `insertExpense(tx, data, items)`                                                                     | Usada dentro de transações (também pelo abastecimento). Sobe o odômetro do veículo                                                                                                                                                                             |
+| `raiseVehicleOdometer(tx, vehicleId, km)`                                                            | Sobe o odômetro só se o novo valor for maior                                                                                                                                                                                                                   |
+| `expenseOdometer(tx, expenseId)`                                                                     | Odômetro gravado na despesa, lido antes da edição; `null` se ela não tem ou não existe                                                                                                                                                                         |
+| `lowerVehicleOdometerAfterEdit(tx, vehicleId, previousKm)`                                           | Na edição: se o veículo estava no odômetro antigo da despesa e o maior registrado agora é menor, volta para ele                                                                                                                                                |
+| `odometerBefore(vehicleId, date, excludeId)`                                                         | Maior odômetro das outras despesas anteriores à data; é o "último registro" da edição                                                                                                                                                                          |
 
 ### `fuelings.ts`
 
-| Função                                                                 | O que faz                                                                                                      |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| `fuelingByExpenseQuery`, `fuelingLinesQuery`                           | Abastecimento de uma despesa e suas linhas                                                                     |
-| `fuelingHistoryQuery()`                                                | Abastecimentos e recargas de todos os veículos com os dados da despesa, em ordem cronológica (base do consumo) |
-| `fuelingHistoryLinesQuery()`                                           | Todas as linhas                                                                                                |
-| `createFueling({ expense, category, fullTank, discountCents, lines })` | Despesa, abastecimento e linhas numa transação; devolve o id da despesa                                        |
-| `updateFueling(expenseId, …)`                                          | Atualiza e troca as linhas numa transação                                                                      |
+| Função                                                                           | O que faz                                                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `fuelingByExpenseQuery`, `fuelingLinesQuery`                                     | Abastecimento de uma despesa e suas linhas                                                                     |
+| `fuelingHistoryQuery()`                                                          | Abastecimentos e recargas de todos os veículos com os dados da despesa, em ordem cronológica (base do consumo) |
+| `fuelingHistoryLinesQuery()`                                                     | Todas as linhas                                                                                                |
+| `createFueling({ expense, category, fullTank, discountCents, location, lines })` | Despesa, abastecimento (com a localização, se houver) e linhas numa transação; devolve o id da despesa         |
+| `updateFueling(expenseId, …)`                                                    | Atualiza e troca as linhas numa transação                                                                      |
+| `fuelPriceHistoryQuery(vehicleId)`                                               | Linhas de combustível do veículo com a data e o local da despesa; base do histórico de preço dos Relatórios    |
 
 ### `reminders.ts`
 
@@ -205,21 +212,26 @@ As funções que **leem** devolvem a consulta Drizzle sem executar. A tela decid
 
 As migrações são geradas a partir do schema e aplicadas na abertura do app por `useMigrations(db, migrations)` em `src/app/_layout.tsx`. O `metro.config.js` aceita `.sql` e o `babel.config.js` usa `inline-import` para importar os arquivos como texto.
 
-| Arquivo                     | Mudança                                                             |
-| --------------------------- | ------------------------------------------------------------------- |
-| `0000_init.sql`             | Tabelas iniciais                                                    |
-| `0001_vehicle_photo.sql`    | `vehicles.photo_uri`                                                |
-| `0002_reminder_expense.sql` | `reminders.expense_id` (`ON DELETE SET NULL`)                       |
-| `0003_price_milli.sql`      | `price_per_unit_cents` → `price_per_unit_milli` (valores × 10)      |
-| `0004_powertrain.sql`       | `vehicles.powertrain` (padrão `combustao`) e `battery_capacity_kwh` |
+| Arquivo                              | Mudança                                                                     |
+| ------------------------------------ | --------------------------------------------------------------------------- |
+| `0000_init.sql`                      | Tabelas iniciais                                                            |
+| `0001_vehicle_photo.sql`             | `vehicles.photo_uri`                                                        |
+| `0002_reminder_expense.sql`          | `reminders.expense_id` (`ON DELETE SET NULL`)                               |
+| `0003_price_milli.sql`               | `price_per_unit_cents` → `price_per_unit_milli` (valores × 10)              |
+| `0004_powertrain.sql`                | `vehicles.powertrain` (padrão `combustao`) e `battery_capacity_kwh`         |
+| `0005_reminder_paid_at.sql`          | `reminders.paid_at`                                                         |
+| `0006_expense_recurrence.sql`        | `expenses.recurrence` e `expenses.recurring_from_id` (`ON DELETE SET NULL`) |
+| `0007_expense_recurrence_cursor.sql` | `expenses.recurrence_generated_until` (marcador de data)                    |
+| `0008_fueling_location.sql`          | `fuelings.latitude` e `fuelings.longitude`                                  |
 
 ### Como mudar o schema
 
 1. Altere `src/db/schema.ts`.
 2. Rode `pnpm db:generate`. O `drizzle-kit` cria o `.sql`, o snapshot em `drizzle/meta` e atualiza o `_journal.json`.
 3. Confira se `drizzle/migrations.js` importa o novo arquivo. O `drizzle-kit` com `driver: 'expo'` gera esse arquivo.
-4. Se a mudança converte dados (como na `0003`), escreva o `UPDATE` no `.sql` gerado, com um comentário explicando.
-5. Atualize o backup (`src/domain/backup.ts`) se a nova coluna precisar ir para o arquivo, e os testes.
+4. **Confira o `.sql` de toda chave estrangeira nova:** o `ON DELETE` do schema precisa estar no `REFERENCES` (como em `0002` e `0006`). Sem ele o SQLite usa `NO ACTION` e, com `PRAGMA foreign_keys = ON`, excluir a linha referenciada falha. O snapshot pode estar certo e o SQL não: o banco do aparelho só recebe o SQL.
+5. Se a mudança converte dados (como na `0003`), escreva o `UPDATE` no `.sql` gerado, com um comentário explicando.
+6. Atualize o backup (`src/domain/backup.ts`) se a nova coluna precisar ir para o arquivo, e os testes.
 
 ## Dados de exemplo
 

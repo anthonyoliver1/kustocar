@@ -66,6 +66,7 @@ Em Ajustes › Seus dados, a pessoa marca de quais veículos exportar. Todos com
 4. **Banco:** `restoredData()` prepara os dados.
    - Cada foto e comprovante passa a apontar para a pasta `images` do app, ou fica `null` se a imagem não veio no backup.
    - `notification_id` é limpo.
+   - Uma repetição de despesa recorrente cuja original não veio no backup fica com `recurringFromId` nulo (`withoutMissingRecurrenceSource`).
 5. `replaceAllData()` apaga todos os veículos (o resto vai em cascata) e grava o backup **numa transação**, em lotes de 500 linhas. Se uma referência estiver quebrada, as chaves estrangeiras derrubam a transação, a pasta temporária é apagada e nada muda.
 6. **Troca das imagens:** só depois do banco gravado, a pasta `images` é apagada e a temporária é renomeada para `images`.
 7. **Veículo ativo:** passa a ser o primeiro do backup.
@@ -76,7 +77,9 @@ Em Ajustes › Seus dados, a pessoa marca de quais veículos exportar. Todos com
 - **Esquema:** `backupSchema` (zod) confere formato, versão, enums e tipos de cada tabela.
 - **Nomes de imagem:** precisam ser um nome simples de arquivo, sem `/`, `\`, `\0`, `.` ou `..`. Assim uma imagem do backup só pode ser gravada dentro da pasta `images`.
 - **Conteúdo das imagens:** precisa ser base64 válido (`isBase64`). Sem isso o Android grava bytes sem sentido sem acusar erro e a foto volta quebrada; com a validação, o arquivo é recusado como "Arquivo inválido" antes de qualquer mudança. A verificação é um laço, não regex, porque uma foto tem megabytes de texto.
-- **Backups antigos:** backups de antes da motorização são aceitos. `powertrain` vira `combustao` e `batteryCapacityKwh` vira `null` (`.default` no schema).
+- **Backups antigos:** backups de antes da motorização são aceitos. `powertrain` vira `combustao` e `batteryCapacityKwh` vira `null` (`.default` no schema). O mesmo vale para os campos de recorrência das despesas (`recurrence`, `recurringFromId`, `recurrenceGeneratedUntil`) e para a localização dos abastecimentos (`latitude`, `longitude`): faltando, viram `null`.
+- **Repetições sem a original:** se a original de uma despesa recorrente mudou de veículo, as repetições já lançadas continuam no veículo antigo. Num backup só desse veículo, elas apontariam para uma despesa que não está no arquivo, e a chave estrangeira derrubaria a restauração inteira. Por isso `withoutMissingRecurrenceSource` zera esse vínculo na exportação (`backupData`) e, para arquivos antigos, na restauração (`restoredData`). A repetição volta como despesa comum, sem o vínculo.
+- **Localização no backup:** as coordenadas dos abastecimentos vão no JSON, em texto claro. Quem compartilhar o arquivo compartilha os locais. O CSV de despesas não traz a localização.
 
 ### Ao mudar o banco
 

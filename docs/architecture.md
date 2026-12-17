@@ -14,22 +14,23 @@ Toda a interface está em português do Brasil.
 
 ## Stack
 
-| Área           | Biblioteca                                                                                        |
-| -------------- | ------------------------------------------------------------------------------------------------- |
-| Framework      | `expo` ~58.1, `react-native` 0.88, `react` 19.3                                                   |
-| Navegação      | `expo-router` (rotas por arquivo), abas nativas `expo-router/native-tabs`, `react-native-screens` |
-| Banco de dados | `expo-sqlite` + `drizzle-orm` (consultas e `useLiveQuery`), `drizzle-kit` (migrações)             |
-| Estado global  | `zustand` com `persist`, gravado no `expo-sqlite/kv-store`                                        |
-| Formulários    | `react-hook-form` + `zod` 4 (`@hookform/resolvers/zod`)                                           |
-| Datas          | `date-fns` 4 com locale `pt-BR`                                                                   |
-| UI nativa      | `@expo/ui` (menu SwiftUI no iOS e Jetpack Compose no Android), `expo-symbols`                     |
-| Ícones         | `expo-symbols`: SF Symbols no iOS e Material Symbols no Android, nas telas e nas abas             |
-| Fontes         | `@expo-google-fonts/inter` e `@expo-google-fonts/space-grotesk`                                   |
-| Gráficos       | `react-native-svg` (barras mensais)                                                               |
-| Arquivos       | `expo-file-system`, `expo-document-picker`, `expo-image-picker`, `expo-sharing`, `expo-print`     |
-| Avisos         | `expo-notifications` (só notificações locais)                                                     |
-| Orientação     | `expo-screen-orientation` no Android (gira só em tela grande, veja [foldables.md](foldables.md))  |
-| Testes         | `jest` + `jest-expo`, `@testing-library/react-native`                                             |
+| Área           | Biblioteca                                                                                                            |
+| -------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Framework      | `expo` ~58.1, `react-native` 0.88, `react` 19.3                                                                       |
+| Navegação      | `expo-router` (rotas por arquivo), abas nativas `expo-router/native-tabs`, `react-native-screens`                     |
+| Banco de dados | `expo-sqlite` + `drizzle-orm` (consultas e `useLiveQuery`), `drizzle-kit` (migrações)                                 |
+| Estado global  | `zustand` com `persist`, gravado no `expo-sqlite/kv-store`                                                            |
+| Formulários    | `react-hook-form` + `zod` 4 (`@hookform/resolvers/zod`)                                                               |
+| Datas          | `date-fns` 4 com locale `pt-BR`                                                                                       |
+| UI nativa      | `@expo/ui` (menu SwiftUI no iOS e Jetpack Compose no Android), `expo-symbols`                                         |
+| Ícones         | `expo-symbols`: SF Symbols no iOS e Material Symbols no Android, nas telas e nas abas                                 |
+| Fontes         | `@expo-google-fonts/inter` e `@expo-google-fonts/space-grotesk`                                                       |
+| Gráficos       | `react-native-svg` (barras mensais)                                                                                   |
+| Arquivos       | `expo-file-system`, `expo-document-picker`, `expo-image-picker`, `expo-sharing`, `expo-print`                         |
+| Avisos         | `expo-notifications` (só notificações locais)                                                                         |
+| Localização    | `expo-location` (posição em primeiro plano) e `expo-maps` (Apple Maps e Google Maps), veja [location.md](location.md) |
+| Orientação     | `expo-screen-orientation` no Android (gira só em tela grande, veja [foldables.md](foldables.md))                      |
+| Testes         | `jest` + `jest-expo`, `@testing-library/react-native`                                                                 |
 
 ## Pastas
 
@@ -142,7 +143,10 @@ flowchart TD
 - **Plugins:**
   - `expo-image-picker`, com os textos de permissão de fotos e câmera (sem microfone);
   - `expo-notifications`, sem notificações remotas;
+  - `expo-location`, com o texto de permissão "em uso" (declara as permissões de localização), e `expo-maps`, sem opções;
   - `expo-sqlite`, `expo-font`, `expo-sharing`, `@react-native-community/datetimepicker`.
+- **iOS 17:** `ios.deploymentTarget: "17.0"`, exigido pelo `expo-maps`.
+- **Google Maps no Android:** a chave fica em `android.config.googleMaps.apiKey`. Sem ela, ou com uma restrição que não bate com o app instalado, o mapa fica em branco (veja [location.md](location.md#google-maps-no-android)).
 - **Rotas tipadas:** `experiments.typedRoutes: true`. Os tipos são gerados em `.expo/types` pelo servidor de desenvolvimento.
 - **SQL nas migrações:** `metro.config.js` aceita a extensão `.sql` e `babel.config.js` usa `inline-import` para importar as migrações como texto.
 

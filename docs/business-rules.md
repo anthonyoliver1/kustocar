@@ -6,6 +6,9 @@ As regras ficam em `src/domain/`, em funções puras: recebem dados e devolvem r
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `powertrain.ts`                        | O que cada motorização usa                                                                                   |
 | `fueling.ts`                           | Abastecimento, recarga, consumo, autonomia, etanol × gasolina                                                |
+| `fuelPrices.ts`                        | Histórico do preço pago por litro, menor e maior preço (Relatórios)                                          |
+| `location.ts`                          | Modos de localização, valor inicial do botão e validação das coordenadas (veja [location.md](location.md))   |
+| `recurrence.ts`                        | Despesa recorrente: datas das repetições e texto de apoio                                                    |
 | `odometer.ts`                          | Validação do odômetro e km rodados                                                                           |
 | `reminders.ts`                         | Lembretes automáticos, "Lembrar da próxima", edição de datas, selo do veículo                                |
 | `dueItems.ts`                          | Agrupamento e textos da tela Vencimentos                                                                     |
@@ -51,6 +54,7 @@ O que muda conforme a motorização:
 - **Modo "Valor pago":** a quantidade é o valor ÷ o preço por unidade (`litersFromAmount`).
 - **Total pago:** soma das linhas (quantidade × preço, arredondado) menos o desconto ou cashback (`totalPaidCents`).
 - **Variação de preço:** compara com o último abastecimento do mesmo combustível (`lastPriceOf`, `priceVariation`).
+- **Localização:** opcional; guarda latitude e longitude de onde a pessoa abasteceu ou recarregou. As regras estão em [location.md](location.md).
 
 ### Consumo
 
@@ -175,6 +179,34 @@ O lembrete fica ligado à despesa (`expense_id`). Na edição de uma despesa que
   - grupos de categoria com a participação de cada um, do maior para o menor;
   - km rodados e custo por km.
 - **Exportação:** a tela exporta exatamente esse relatório em PDF (veja [export-and-backup.md](export-and-backup.md#pdf-do-relatório)).
+
+### Histórico do preço do combustível (`fuelPriceSummaries`)
+
+Aparece em Relatórios, para veículos que usam combustível (`usesFuel`). Vale para **todo o histórico** do veículo, sem seguir o período de 3, 6 ou 12 meses.
+
+- **Quem entra:** linhas de combustível com preço maior que zero. A eletricidade (kWh) fica de fora: o histórico é do preço por litro (ou m³ no GNV).
+- **Por combustível:** cada tipo (gasolina comum, etanol, diesel…) tem o seu resumo, do mais usado ao menos usado.
+- **Valores calculados:** menor preço (`lowest`), maior (`highest`), último (`latest`), média simples (`averageMilli`) e variação da última compra contra a anterior (`changeMilli`; sem valor com uma compra só). Em empate de preço, o menor é o da compra mais recente.
+- **Tela:** `FuelPriceHistory` mostra chips para escolher o combustível, o card do menor preço com data e posto, Último, Média e Maior, e a lista das 5 compras mais recentes, com "Ver as N compras".
+- **Dados:** `fuelPriceHistoryQuery(vehicleId)` (veja [database.md](database.md#fuelingsts)). Os preços ficam em milésimos de real.
+
+## Despesa recorrente
+
+Em Nova despesa, a opção **Despesa recorrente** (`RecurrenceFields`) repete a despesa todo mês, a cada 3 meses ou todo ano (`mensal`, `trimestral`, `anual`). Serve para parcelas de financiamento, mensalidades e seguros.
+
+- **Original e cópias:** a despesa criada com a repetição ligada é a **original** e guarda `recurrence`. Cada repetição vencida vira uma despesa comum, a **cópia**, com `recurring_from_id` apontando para a original. A cópia repete veículo, categoria, descrição, valor, local, pagamento, observações e itens. Não repete odômetro nem comprovante, que são do dia da original.
+- **Quando gera:** `generateRecurringExpenses` roda ao abrir o app, depois das migrações. Não há agendamento em segundo plano: se o app ficou meses fechado, as repetições atrasadas entram todas na próxima abertura. Só entram as que já venceram, até o momento atual.
+- **Datas** (`occurrenceDate`): contadas sempre da data da original (original + n × intervalo), para o dia não "escorregar" (31/01 → 28/02 → 31/03, e não 28/02 → 28/03).
+- **Marcador** (`recurrence_generated_until`): a original guarda a data da última repetição lançada, e `dueOccurrences` gera as datas depois dele. Por isso:
+  - apagar uma cópia **não** faz o app recriá-la;
+  - editar a data da original não duplica nem pula repetições;
+  - ligar a recorrência numa despesa antiga só vale daqui para frente (o marcador começa em "agora"), sem lançar o passado.
+- **Criar com data no passado:** é diferente de ligar na edição. Uma despesa nova já recorrente começa sem marcador, então todas as repetições desde a data dela entram na próxima abertura do app (por exemplo, um seguro mensal cadastrado com data de março lança abril, maio… até hoje).
+- **Limite:** no máximo 1.200 repetições por execução (`MAX_OCCURRENCES`), como trava contra uma data muito antiga.
+- **Para parar:** edite a original e desligue a opção. As cópias já lançadas continuam como despesas normais.
+- **Excluir a original:** as cópias ficam, como despesas comuns; o vínculo vira `null` (`ON DELETE SET NULL`).
+- **Trocar o veículo da original:** as cópias já lançadas ficam no veículo antigo e as próximas entram no novo. No backup de um veículo só, o vínculo de uma cópia sem a original é desfeito (veja [export-and-backup.md](export-and-backup.md#validação-e-segurança)).
+- **Backup e duplicar:** os três campos vão no backup (`.default(null)` nos backups antigos). Duplicar uma despesa não copia a recorrência.
 
 ## Categorias
 

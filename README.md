@@ -11,10 +11,10 @@ Feito com Expo (SDK 58) e React Native, para iOS e Android. A interface é toda 
 ## Funcionalidades
 
 - Carros, motos e utilitários a combustão, híbridos, híbridos plug-in e elétricos, com foto, documentos e vencimentos.
-- Despesas em 11 categorias, com comprovante, local, odômetro e itens.
-- Abastecimentos e recargas com consumo médio, custo por km, autonomia e comparação etanol × gasolina.
+- Despesas em 11 categorias, com comprovante, local, odômetro e itens. Contas que se repetem (mensal, trimestral ou anual) são lançadas sozinhas ao abrir o app.
+- Abastecimentos e recargas com consumo médio, custo por km, autonomia e comparação etanol × gasolina, e a localização opcional de onde você abasteceu, com mapa para confirmar.
 - Vencimentos com "Lembrar da próxima" por data ou por km e avisos locais antes do prazo.
-- Relatórios de 3, 6 ou 12 meses com gastos por mês e por categoria, comparação com o mês anterior, km rodados e custo por km, exportados em PDF.
+- Relatórios de 3, 6 ou 12 meses com gastos por mês e por categoria, comparação com o mês anterior, km rodados e custo por km, exportados em PDF. Também mostram o histórico do preço pago por litro e o menor preço.
 - Planilha CSV das despesas e backup completo em JSON, com as fotos.
 - Tema claro, escuro ou automático e layout em duas colunas em tablets e dobráveis abertos.
 
@@ -22,16 +22,17 @@ O histórico de cada versão está no [CHANGELOG.md](CHANGELOG.md).
 
 ## Stack
 
-| Área        | Biblioteca                                            |
-| ----------- | ----------------------------------------------------- |
-| Framework   | Expo SDK 58, React Native 0.88, React 19, TypeScript  |
-| Navegação   | Expo Router, com abas nativas                         |
-| Dados       | `expo-sqlite` + Drizzle ORM (migrações em `drizzle/`) |
-| Estado      | Zustand, persistido no `expo-sqlite/kv-store`         |
-| Formulários | React Hook Form + Zod                                 |
-| Gráficos    | `react-native-svg`                                    |
-| Avisos      | `expo-notifications` (só notificações locais)         |
-| Testes      | Jest com `jest-expo` e Testing Library                |
+| Área        | Biblioteca                                               |
+| ----------- | -------------------------------------------------------- |
+| Framework   | Expo SDK 58, React Native 0.88, React 19, TypeScript     |
+| Navegação   | Expo Router, com abas nativas                            |
+| Dados       | `expo-sqlite` + Drizzle ORM (migrações em `drizzle/`)    |
+| Estado      | Zustand, persistido no `expo-sqlite/kv-store`            |
+| Formulários | React Hook Form + Zod                                    |
+| Gráficos    | `react-native-svg`                                       |
+| Avisos      | `expo-notifications` (só notificações locais)            |
+| Localização | `expo-location` e `expo-maps` (Apple Maps e Google Maps) |
+| Testes      | Jest com `jest-expo` e Testing Library                   |
 
 A lista completa e as convenções estão em [docs/architecture.md](docs/architecture.md).
 
@@ -108,7 +109,7 @@ docs/             documentação do projeto
 
 ## Documentação
 
-A pasta [docs/](docs/README.md) tem a arquitetura, a navegação, o design system, o banco de dados, as regras de negócio, os avisos, a exportação e o checklist de build e publicação.
+A pasta [docs/](docs/README.md) tem a arquitetura, a navegação, o design system, o banco de dados, as regras de negócio, os avisos, a localização, a exportação e o checklist de build e publicação.
 
 ## Versões e publicação
 
